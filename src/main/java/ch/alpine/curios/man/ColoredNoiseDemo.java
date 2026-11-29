@@ -10,8 +10,8 @@ import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.Spectrogram;
 import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldPreferredWidth;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -32,8 +32,7 @@ public class ColoredNoiseDemo implements ManipulateProvider {
   public Scalar alpha = RealScalar.of(2);
   @FieldPreferredWidth(150)
   public Integer length = 300;
-  @FieldFuse
-  public transient Boolean generate = true;
+  public transient Fuse generate = new Fuse(true);
 
   @Override
   public JComponent getContainer() {

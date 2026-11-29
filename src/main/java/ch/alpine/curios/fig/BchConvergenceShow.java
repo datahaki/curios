@@ -9,8 +9,8 @@ import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.grd.AxisMaps;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophus.lie.MatrixAlgebra;
@@ -34,8 +34,7 @@ class BchConvergenceShow implements ManipulateProvider {
   @FieldSlider
   @FieldClip(min = "1", max = "12")
   public Integer depth = 1;
-  @FieldFuse
-  public transient Boolean shuffle = false;
+  public transient Fuse shuffle = Fuse.init();
 
   Showable add(String name, MatrixAlgebra matrixAlgebra) {
     Tensor tensor = err(matrixAlgebra);

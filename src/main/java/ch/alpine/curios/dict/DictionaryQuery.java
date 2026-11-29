@@ -23,8 +23,8 @@ import javax.swing.text.StyledDocument;
 
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.FieldsEditorParam;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -48,10 +48,8 @@ class DictionaryQuery implements ManipulateProvider {
   @FieldClip(min = "1", max = "5")
   @FieldSlider(showValue = true)
   public Integer d_max = 2;
-  @FieldFuse
-  public transient Boolean close = false;
-  @FieldFuse
-  public transient Boolean info = false;
+  public transient Fuse close = Fuse.init();
+  public transient Fuse info = Fuse.init();
   // ---
   private final JScrollPane jScrollPane;
   private final JTextPane jTextPane = new JTextPane();
@@ -75,7 +73,7 @@ class DictionaryQuery implements ManipulateProvider {
     } catch (BadLocationException e) {
       e.printStackTrace();
     }
-    if (close) {
+    if (close.getAndClear()) {
       // int total = 0;
       // Timing timing = Timing.started();
       for (Dict dict : dictCollection.filter(section).toList()) {
@@ -92,16 +90,14 @@ class DictionaryQuery implements ManipulateProvider {
         }
       }
       // IO.println(timing.seconds() + " " + total);
-      close = false;
     } else //
-    if (info) {
+    if (info.getAndClear()) {
       String collect = dictCollection.filter("").map(dict -> dict.toString()).collect(Collectors.joining("\n"));
       try {
         styledDocument.insertString(styledDocument.getLength(), collect, null);
       } catch (BadLocationException e) {
         e.printStackTrace();
       }
-      info = false;
     } else {
       if (dictCollection.filter(section).count() == 0) {
         try {

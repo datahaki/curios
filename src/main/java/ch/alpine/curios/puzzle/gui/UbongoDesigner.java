@@ -33,8 +33,8 @@ import ch.alpine.bridge.gfx.PvmBuilder;
 import ch.alpine.bridge.gfx.RenderInterface;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.pro.WindowProvider;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.FieldsEditor;
 import ch.alpine.bridge.ref.util.ToolbarFieldsEditor;
@@ -75,15 +75,11 @@ class UbongoDesigner implements WindowProvider, RenderInterface {
   static class Param {
     @FieldClip(min = "1", max = "12")
     public Integer num = 4;
-    @FieldFuse
-    public transient Boolean solve = false;
-    @FieldFuse
-    public transient Boolean rotCw = false;
-    @FieldFuse
-    public transient Boolean reset = false;
+    public transient Fuse solve = Fuse.init();
+    public transient Fuse rotCw = Fuse.init();
+    public transient Fuse reset = Fuse.init();
     public String string = "UNTITLED";
-    @FieldFuse
-    public transient Boolean print = false;
+    public transient Fuse print = Fuse.init();
   }
 
   @ReflectionMarker
@@ -206,16 +202,13 @@ class UbongoDesigner implements WindowProvider, RenderInterface {
   }
 
   public void run2() {
-    if (param.reset) {
-      param.reset = false;
+    if (param.reset.getAndClear()) {
       template.set(Scalar::zero, Tensor.ALL, Tensor.ALL);
     }
-    if (param.rotCw) {
-      param.rotCw = false;
+    if (param.rotCw.getAndClear()) {
       template = ImageRotate.CW.apply(template);
     }
-    if (param.solve) {
-      param.solve = false;
+    if (param.solve.getAndClear()) {
       if (Objects.isNull(solveThread)) {
         try {
           Export.of(FILE, template);
@@ -229,8 +222,7 @@ class UbongoDesigner implements WindowProvider, RenderInterface {
         System.out.println("cancel issued");
       }
     }
-    if (param.print) {
-      param.print = false;
+    if (param.print.getAndClear()) {
       System.out.println("=".repeat(32));
       int use = param.num;
       Tensor result = ImageCrop.eq(RealScalar.ZERO).apply(template);

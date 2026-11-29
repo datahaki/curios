@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 import javax.swing.JTextPane;
 
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.ext.HomeDirectory;
 
@@ -22,8 +22,7 @@ class Quiz implements ManipulateProvider {
   private final List<String> list;
   private final JTextPane jTextPane = new JTextPane();
   public String answer = "";
-  @FieldFuse
-  public transient Boolean next = false;
+  public transient Fuse next = Fuse.init();
   private Integer index = null;
 
   public Quiz(Dict dict, List<String> list) {
@@ -33,8 +32,7 @@ class Quiz implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    if (next) {
-      next = false;
+    if (next.getAndClear()) {
       index = null;
     }
     if (index == null) {
