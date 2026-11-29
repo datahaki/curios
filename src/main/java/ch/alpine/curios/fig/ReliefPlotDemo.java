@@ -50,7 +50,7 @@ class ReliefPlotDemo implements ManipulateProvider {
   public Container getContainer() {
     CoordinateBoundingBox cbb = CoordinateBoundingBox.of(ranx, rany);
     ScalarBinaryOperator sbo = (x, y) -> Sin.FUNCTION.apply(Vector2NormSquared.of(Tensors.of(x, y)));
-    Tensor matrix = new Meshgrid(cbb, width, height).image(sbo);
+    Tensor matrix = new Meshgrid(cbb, width, height).image(true, sbo);
     Show showR = new Show();
     showR.setShowLabel("ReliefPlot");
     ReliefImage.REF = NORMALIZE_UNLESS_ZERO.apply(vec);
