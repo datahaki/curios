@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.curios.fig;
 
+import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.Plot;
 import ch.alpine.bridge.pro.ShowProvider;
@@ -13,8 +14,8 @@ class ShannonEntropyDemo implements ShowProvider {
   public Show getShow() {
     Show show = new Show();
     Clip clip = Clips.unit();
-    show.add(Plot.of(ShannonEntropy.BITS, clip)).setLabel("bits");
-    show.add(Plot.of(ShannonEntropy.NATS, clip)).setLabel("nats");
+    show.add(Plot.of(ShannonEntropy.BITS, clip, PlotOption.STRICT)).setLabel("bits");
+    show.add(Plot.of(ShannonEntropy.NATS, clip, PlotOption.STRICT)).setLabel("nats");
     show.setAspectRatioOne();
     return show;
   }

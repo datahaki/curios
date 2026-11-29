@@ -14,23 +14,24 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.TableBuilder;
+import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class TimeIntegratorsDemo implements ManipulateProvider {
   public DEqs dEqs = DEqs.EXP_DECAY;
+  public Scalar h = RealScalar.of(0.1);
+  public Clip clip = Clips.positive(10);
 
   @Override
   public Container getContainer() {
     Show show = new Show();
     show.add(Plot.of(dEqs.exact(), Clips.positive(10))).setLabel("exact");
-    ;
-    final Scalar h = RealScalar.of(0.1);
     for (TimeIntegrators ti : TimeIntegrators.values()) {
       TableBuilder tableBuilder = new TableBuilder();
-      Tensor x = RealScalar.of(1);
-      Scalar t = RealScalar.ZERO;
-      for (int c = 0; c < 100; ++c) {
+      Tensor x = dEqs.start();
+      Scalar t = clip.min();
+      while (clip.isInside(t)) {
         tableBuilder.appendRow(t, x);
         x = ti.step(dEqs, x, null, h);
         t = t.add(h);
