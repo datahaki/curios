@@ -22,6 +22,7 @@ import ch.alpine.tensor.ext.HomeDirectory;
 class TypeDialogDemo implements ManipulateProvider {
   public Font font = new Font(Font.DIALOG, Font.PLAIN, 12);
   public Integer integer = 123;
+  public String string = "text";
   public LocalDate localDate = LocalDate.now();
   public LocalTime localTime = LocalTime.now();
   public LocalDateTime localDateTime = LocalDateTime.now();

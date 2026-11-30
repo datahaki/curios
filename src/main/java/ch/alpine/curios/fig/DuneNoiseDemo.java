@@ -41,9 +41,7 @@ class DuneNoiseDemo implements ShowProvider {
   @Override
   public Show getShow() {
     Show show = new Show();
-    DensityPlot densityPlot = densityPlot();
-    densityPlot.setPlotPoints(200);
-    show.add(densityPlot);
+    show.add(densityPlot());
     return show;
   }
 

@@ -3,6 +3,7 @@ package ch.alpine.curios.man;
 
 import java.awt.Container;
 
+import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.plt.Spectrogram;
 import ch.alpine.bridge.pro.ManipulateProvider;
@@ -23,10 +24,11 @@ public class CepstrogramDemo implements ManipulateProvider {
   @Override
   public Container getContainer() {
     Tensor signal = Subdivide.of(0, 1, 10000).maps(chirpFunctions.of(f0, p1));
-    return ShowGridComponent.of( //
-        Spectrogram.of(SpectrogramArrays.FOURIER.operator(), signal, RealScalar.ONE).asShow(), //
-        Spectrogram.of(SpectrogramArrays.REAL1.operator(), signal, RealScalar.ONE).asShow() //
-    );
+    Show show1 = new Show();
+    show1.add(Spectrogram.of(SpectrogramArrays.FOURIER.operator(), signal, RealScalar.ONE));
+    Show show2 = new Show();
+    show2.add(Spectrogram.of(SpectrogramArrays.REAL1.operator(), signal, RealScalar.ONE));
+    return ShowGridComponent.of(show1, show2);
   }
 
   static void main() {
