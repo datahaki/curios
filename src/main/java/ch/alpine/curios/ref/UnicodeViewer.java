@@ -23,15 +23,15 @@ class UnicodeViewer implements ManipulateProvider {
   @FieldSelectionCallback("dynamic")
   public String hex = "27";
   public Font font = new Font(Font.DIALOG, Font.PLAIN, 40);
+  public Color color = Color.DARK_GRAY;
 
   @ReflectionMarker
   public List<String> dynamic() {
     int i = parse();
-    List<String> list = IntStream.range(i - 2, i + 3) //
+    return IntStream.range(i - 2, i + 3) //
         .filter(j -> 0 <= j) //
         .mapToObj(k -> HexFormat.of().toHexDigits((byte) k)) //
         .toList();
-    return list;
   }
 
   public Point grid(int x, int y) {
@@ -49,10 +49,10 @@ class UnicodeViewer implements ManipulateProvider {
       RenderQuality.setQuality(graphics);
       graphics.setColor(Color.BLACK);
       for (int i = 0; i < 16; ++i) {
-        TextAlign.CENTER.draw(graphics, HexFormat.of().toHexDigits((byte) i).substring(1), grid(i, -1));
-        TextAlign.CENTER.draw(graphics, HexFormat.of().toHexDigits((byte) i).substring(1), grid(-1, i));
+        TextAlign.CENTER.draw(graphics, "_" + HexFormat.of().toHexDigits((byte) i).substring(1), grid(i, -1));
+        TextAlign.CENTER.draw(graphics, HexFormat.of().toHexDigits((byte) i).substring(1) + "_", grid(-1, i));
       }
-      graphics.setColor(Color.DARK_GRAY);
+      graphics.setColor(color);
       graphics.setFont(font);
       int ofs = parse() * 256;
       for (int i = 0; i < 16; ++i)
