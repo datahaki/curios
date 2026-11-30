@@ -35,8 +35,8 @@ public class ImageFiltersDemo implements ManipulateProvider {
     image.set(imageFilters.filter(image.get(Tensor.ALL, Tensor.ALL, index), width), //
         Tensor.ALL, Tensor.ALL, index));
     Show show = new Show();
-    show.showOptions.axisOptionsX.set(AxisOption.GRID, false);
-    show.showOptions.axisOptionsY.set(AxisOption.GRID, false);
+    show.showOptions.axisOptionsX.flags.set(AxisOption.GRID, false);
+    show.showOptions.axisOptionsY.flags.set(AxisOption.GRID, false);
     show.setShowLabel(Dimensions.of(image).toString());
     show.add(ImagePlot.of(ImageFormat.of(image)));
     return ShowGridComponent.of(show);
