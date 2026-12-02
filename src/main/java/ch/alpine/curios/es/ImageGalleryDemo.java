@@ -121,7 +121,8 @@ class ImageGalleryDemo {
               Math.multiplyExact(bufferedImage.getHeight(), bufferedImage.getWidth()));
           Scalar factor = Sqrt.FUNCTION.apply(pixels);
           double doubleValue = factor.number().doubleValue();
-          BufferedImage result = ASIS ? bufferedImage
+          BufferedImage result = ASIS
+              ? bufferedImage
               : ImageResize.DEGREE_3.of(bufferedImage, //
                   (int) Math.round(bufferedImage.getWidth() * doubleValue), //
                   (int) Math.round(bufferedImage.getHeight() * doubleValue));
