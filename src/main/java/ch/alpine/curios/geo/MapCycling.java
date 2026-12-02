@@ -7,11 +7,7 @@ import java.awt.Container;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
 import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -123,10 +119,10 @@ class MapCycling implements ManipulateProvider {
       }
     };
   };
-  private final List<RouteRecord> segments = StaticHelper.segments();
+  private final List<RouteRecord> segments = RouteDatabase.segments();
   private final ResourceLocator resourceLocator = ResourceLocator.of(MapCycling.class);
   private final Path properties = resourceLocator.properties(MapParam.class);
-  private final Path path = resourceLocator.resolve("francetours.properties");
+  private final Path path = resourceLocator.resolve("routedesign.properties");
   private final MapParam mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
   private final GeoPath geoPath = new GeoPath();
 
@@ -158,24 +154,12 @@ class MapCycling implements ManipulateProvider {
   @Override
   public Container getContainer() {
     geoComponent.tileServer = tileServers;
-    if (append.getAndClear()) {
+    if (append.getAndClear())
       if (1 < geoPath.pathSeq.length()) {
-        String line = routeParam.line(geoPath.pathSeq);
-        IO.println(line);
-        Path user_dir = Path.of(System.getProperty("user.dir"));
-        Path path = user_dir.resolve("src/main/resources/ch/alpine/ascona/geo/2024_routes.csv");
-        path.toAbsolutePath().normalize();
-        try {
-          Files.writeString(path, line + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-        } catch (IOException e) {
-          throw new UncheckedIOException(e);
-        }
-        segments.add(routeParam.rec(geoPath.pathSeq));
+        segments.add(RouteDatabase.append(routeParam, geoPath.pathSeq));
         geoPath.pathSeq = Tensors.empty();
-      } else {
+      } else
         JOptionPane.showMessageDialog(geoComponent, "path too short");
-      }
-    }
     return geoComponent;
   }
 

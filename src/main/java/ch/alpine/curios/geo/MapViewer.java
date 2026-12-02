@@ -56,7 +56,7 @@ class MapViewer implements ManipulateProvider {
   public Color marker = Color.BLUE;
   public String pathName = "glbe";
   public Boolean pathAdd = false;
-  private final List<RouteRecord> segments = StaticHelper.segments();
+  private final List<RouteRecord> segments = RouteDatabase.segments();
   public transient Fuse pathClear = Fuse.init();
   private GeoPath geoPath = new GeoPath();
   // ---
@@ -187,13 +187,14 @@ class MapViewer implements ManipulateProvider {
   };
   final ResourceLocator resourceLocator = ResourceLocator.of(MapViewer.class);
   Path properties = resourceLocator.properties(MapParam.class);
-  Path path = HomeDirectory.Database.resolve("francetours.properties");
+
+  Path MAYBE = HomeDirectory.Database.resolve("francetours.properties");
   MapParam mapParam;
 
   public MapViewer() {
     mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
     geoComponent.setTilePixel(mapParam.prod());
-    ObjectProperties.tryLoad(geoPath, path);
+    ObjectProperties.tryLoad(geoPath, MAYBE);
     LazyMouseListener lml = new LazyMouseListener() {
       @Override
       public void lazyClicked(MouseEvent mouseEvent) {
@@ -250,7 +251,7 @@ class MapViewer implements ManipulateProvider {
 
   @Override
   public void windowClosed() {
-    ObjectProperties.trySave(geoPath, path);
+    ObjectProperties.trySave(geoPath, MAYBE);
     // FIXME This design is bad if multiple viewers are using the static queue!!!!
     geoComponent.tileServer.cache().clearQueue();
     mapParam.read(geoComponent.getTilePixel());

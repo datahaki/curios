@@ -19,7 +19,7 @@ import ch.alpine.tensor.io.MathematicaFormat;
 class Dict {
   private static final int HEADER = 200;
 
-  /** @param path to index-file
+  /** @param DONE to index-file
    * @param charset
    * @return
    * @throws IOException */
