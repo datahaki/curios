@@ -2,6 +2,7 @@
 package ch.alpine.curios.fig;
 
 import java.awt.Color;
+import java.awt.Container;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -10,10 +11,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javax.swing.JOptionPane;
+
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowComponent;
 import ch.alpine.bridge.fig.plt.ImagePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -31,11 +37,14 @@ import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.ImageFormat;
 
 /** export of available {@link ColorDataGradients} to a single image */
-class ColorDataGradientsDemo implements ShowProvider {
+@ReflectionMarker
+class ColorDataGradientsDemo implements ManipulateProvider {
   private static final Scalar TFF = RealScalar.of(255);
+  private final ShowComponent showComponent = new ShowComponent();
+  private final Tensor res;
+  public Fuse export = Fuse.init();
 
-  @Override
-  public Show getShow() {
+  public ColorDataGradientsDemo() {
     int spa = 0;
     int hei = 15 + spa;
     int wid = 256 - 15;
@@ -68,16 +77,23 @@ class ColorDataGradientsDemo implements ShowProvider {
     int half = image.length() / 2;
     Tensor top = image.extract(0, half);
     Tensor bot = image.extract(half, image.length());
-    Tensor res = Join.of(1, top, bot);
-    Path file = HomeDirectory.Pictures.resolve(ColorDataGradients.class.getSimpleName().toLowerCase() + ".png");
-    try {
-      Export.of(file, res);
-    } catch (IOException ioException) {
-      ioException.printStackTrace();
-    }
+    res = Join.of(1, top, bot);
     Show show = new Show();
     show.add(ImagePlot.of(ImageFormat.of(res)));
-    return show;
+    showComponent.setShow(show);
+  }
+
+  @Override
+  public Container getContainer() {
+    if (export.getAndClear())
+      try {
+        Path path = HomeDirectory.Pictures.resolve(ColorDataGradients.class.getSimpleName().toLowerCase() + ".png");
+        Export.of(path, res);
+        JOptionPane.showMessageDialog(showComponent, "exported\n" + path);
+      } catch (IOException ioException) {
+        ioException.printStackTrace();
+      }
+    return showComponent;
   }
 
   static void main() {
