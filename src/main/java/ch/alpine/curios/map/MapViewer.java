@@ -18,6 +18,7 @@ import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
+import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.geo.GeoComponent;
 import ch.alpine.bridge.geo.Sunpoint;
@@ -34,11 +35,10 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
-import ch.alpine.tensor.sca.Clips;
+import ch.alpine.tensor.sca.Clip;
 
 @ReflectionMarker
 class MapViewer implements ManipulateProvider {
-  private static final int DAYLINE_RES = 100;
   public TileServers tileServers = TileServers.OpenStreetMap;
   @FieldSlider
   @FieldClip(min = "0", max = "5")
@@ -59,44 +59,45 @@ class MapViewer implements ManipulateProvider {
       Dimension dimension = getSize();
       if (twilight_zone) {
         Sunpoint sunpoint = now ? Sunpoint.now() : Sunpoint.of(utc);
-        Tensor list = Tensors.empty();
-        for (Tensor x : Subdivide.intermediate_increasing(Clips.absolute(Math.PI), DAYLINE_RES)) {
+        int res = showableConfig.rectangle().width / 2 + 1;
+        Tensor list = Tensors.reserve(res);
+        Clip clip = showableConfig.cbb().clip(0);
+        for (Tensor x : Subdivide.increasing(clip, res)) {
           Scalar lat = sunpoint.fromLongitude((Scalar) x);
           if (TilePixel.LAT_DOMAIN.isInside(lat))
             list.append(Tensors.of(x, lat));
         }
-        Show show = new Show();
-        show.showOptions.flags.clear();
+        Show show = Shows.undecorated(new Show());
         Showable showable = show.add(ListLinePlot.of(list));
         showable.setColor(new Color(0, 128, 128, 128));
-        try {
-          show.showRender(graphics, showableConfig);
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
+        show.showRender(graphics, showableConfig);
       }
       if (4 < getTilePixel().tile().z() && minizoom != 0) {
         int inset = 50;
-        GeoComponent submap = new GeoComponent();
         Optional<TilePixel> optional = getTilePixel().widIncr(-minizoom * 256, tileServer.z_max());
         if (optional.isPresent()) {
-          submap.setTilePixel(optional.orElseThrow());
-          submap.tileServer = geoComponent.tileServer;
-          submap.setSize(new Dimension(minilen, minilen));
-          graphics.setColor(Color.RED);
+          TilePixel minitile = optional.orElseThrow();
           Graphics2D gfx = (Graphics2D) graphics.create(dimension.width - minilen - inset, 0, minilen, minilen);
-          Shape shape = new Ellipse2D.Double(0, 0, minilen, minilen);
-          gfx.setClip(shape);
-          submap.printAll(gfx);
-          gfx.setColor(Color.RED);
-          gfx.setStroke(new BasicStroke(3f));
-          gfx.draw(shape);
+          {
+            Shape shape = new Ellipse2D.Double(0, 0, minilen, minilen);
+            gfx.setClip(shape);
+            minimap.setTilePixel(minitile);
+            minimap.tileServer = geoComponent.tileServer;
+            minimap.setSize(new Dimension(minilen, minilen));
+            minimap.printAll(gfx); // causes enforeBounds!
+            // minitile = minimap.getTilePixel();
+            gfx.setClip(null);
+            RenderQuality.setQuality(gfx);
+            gfx.setColor(new Color(128, 128, 128, 128));
+            gfx.setStroke(new BasicStroke(3f));
+            gfx.draw(shape);
+          }
           Optional<TilePixel> zoomIncr = origin().widIncr(-minizoom * 256, tileServer.z_max());
           if (zoomIncr.isPresent()) {
             TilePixel zoom = zoomIncr.orElseThrow();
-            Point point = zoom.offsetTo(submap.getTilePixel());
+            Point point = zoom.offsetTo(minitile);
             gfx.setColor(new Color(0, 0, 0, 128));
-            gfx.setStroke(new BasicStroke(1));
+            gfx.setStroke(new BasicStroke());
             // TODO wrong
             gfx.drawRect(minilen / 2 - point.x, minilen / 2 - point.y, 2 * point.x, 2 * point.y);
           }
@@ -105,9 +106,10 @@ class MapViewer implements ManipulateProvider {
       }
     };
   };
-  final ResourceLocator resourceLocator = ResourceLocator.of(MapViewer.class);
-  Path properties = resourceLocator.properties(MapParam.class);
-  MapParam mapParam;
+  private final GeoComponent minimap = new GeoComponent();
+  private final ResourceLocator resourceLocator = ResourceLocator.of(MapViewer.class);
+  private final Path properties = resourceLocator.properties(MapParam.class);
+  private final MapParam mapParam;
 
   public MapViewer() {
     mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
