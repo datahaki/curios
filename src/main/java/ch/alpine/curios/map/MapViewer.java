@@ -45,6 +45,8 @@ class MapViewer implements ManipulateProvider {
   public Integer minizoom = 3;
   @FieldSelectionArray({ "128", "256", "384", "512" })
   public Integer minilen = 256;
+  public Boolean axis_x = true;
+  public Boolean axis_y = true;
   public Boolean twilight_zone = true;
   public LocalDateTime utc = LocalDateTime.now(ZoneOffset.UTC).withNano(0);
   public Boolean now = true;
@@ -58,7 +60,7 @@ class MapViewer implements ManipulateProvider {
       if (twilight_zone) {
         Sunpoint sunpoint = now ? Sunpoint.now() : Sunpoint.of(utc);
         Tensor list = Tensors.empty();
-        for (Tensor x : Subdivide.intermediate_increasing(Clips.absolute( Math.PI), DAYLINE_RES)) {
+        for (Tensor x : Subdivide.intermediate_increasing(Clips.absolute(Math.PI), DAYLINE_RES)) {
           Scalar lat = sunpoint.fromLongitude((Scalar) x);
           if (TilePixel.LAT_DOMAIN.isInside(lat))
             list.append(Tensors.of(x, lat));
@@ -72,48 +74,6 @@ class MapViewer implements ManipulateProvider {
         } catch (Exception e) {
           e.printStackTrace();
         }
-      }
-      // if (showGlobe && 4 < getTilePixel().tile().z()) {
-      // ManifoldDisplay manifoldDisplay = S2Display.INSTANCE;
-      // Tensor pvm = PvmBuilder.rot().setOffset(100, 100).setPerPixel(100).digest();
-      // GeometricLayer geometricLayer = new GeometricLayer(pvm);
-      // manifoldDisplay.background().render(geometricLayer, graphics);
-      // {
-      // TilePixel p00 = getTilePixel().shift(-center.x, -center.y);
-      // TilePixel p10 = getTilePixel().shift(+center.x, -center.y);
-      // TilePixel p11 = getTilePixel().shift(+center.x, +center.y);
-      // TilePixel p01 = getTilePixel().shift(-center.x, +center.y);
-      // List<TilePixel> list = List.of(p00, p10, p11, p01);
-      // Tensor tensor = Tensor.of(list.stream().map(TilePixel::lon_lat).map(GeoPosition::of));
-      // new PathRender(ColorStroke.CURVE, Slash.of(tensor, manifoldDisplay.point2xy()), true) //
-      // .render(geometricLayer, graphics);
-      // manifoldDisplay.showPoints(ColorPairs.CONTROL_POINTS, RealScalar.ONE, tensor) //
-      // .render(geometricLayer, graphics);
-      // }
-      // final Scalar d_lat;
-      // {
-      // TilePixel pp0 = getTilePixel().shift(-center.x, 0);
-      // TilePixel pm0 = getTilePixel().shift(+center.x, 0);
-      // Tensor tensor = Tensor.of(Stream.of(pp0, pm0) //
-      // .map(TilePixel::lon_lat).map(GeoPosition::xyz));
-      // d_lat = Vector2Norm.between(tensor.get(0), tensor.get(1));
-      // }
-      // final Scalar d_lon;
-      // {
-      // TilePixel pp0 = getTilePixel().shift(0, -center.y);
-      // TilePixel pm0 = getTilePixel().shift(0, +center.y);
-      // Tensor tensor = Tensor.of(Stream.of(pp0, pm0) //
-      // .map(TilePixel::lon_lat).map(GeoPosition::xyz));
-      // d_lon = Vector2Norm.between(tensor.get(0), tensor.get(1));
-      // }
-      // textContour.draw("" + Tensors.of(d_lat, d_lon).maps(Round._2), 0, dimension.height - 40);
-      // }
-      if (8 <= getTilePixel().tile().z()) {
-        // graphics.setStroke(new BasicStroke(2f));
-        // Path2D path2d = geoLayer.toPath2D(geoPath.pathSeq);
-        // graphics.setColor(Color.RED);
-        // graphics.draw(path2d);
-        // textContour.draw("" + geoPath.distance().maps(Round.FUNCTION), 0, 50);
       }
       if (4 < getTilePixel().tile().z() && minizoom != 0) {
         int inset = 50;
@@ -131,15 +91,14 @@ class MapViewer implements ManipulateProvider {
           gfx.setColor(Color.RED);
           gfx.setStroke(new BasicStroke(3f));
           gfx.draw(shape);
-          {
-            gfx.setColor(Color.BLACK);
+          Optional<TilePixel> zoomIncr = origin().widIncr(-minizoom * 256, tileServer.z_max());
+          if (zoomIncr.isPresent()) {
+            TilePixel zoom = zoomIncr.orElseThrow();
+            Point point = zoom.offsetTo(submap.getTilePixel());
+            gfx.setColor(new Color(0, 0, 0, 128));
             gfx.setStroke(new BasicStroke(1));
-            Optional<TilePixel> zoomIncr = origin().widIncr(-minizoom * 256, tileServer.z_max());
-            if (zoomIncr.isPresent()) {
-              TilePixel zoom = zoomIncr.orElseThrow();
-              Point point = zoom.offsetTo(submap.getTilePixel());
-              gfx.drawRect(minilen / 2 - point.x, minilen / 2 - point.y, 2 * point.x, 2 * point.y);
-            }
+            // TODO wrong
+            gfx.drawRect(minilen / 2 - point.x, minilen / 2 - point.y, 2 * point.x, 2 * point.y);
           }
           gfx.dispose();
         }
@@ -153,11 +112,15 @@ class MapViewer implements ManipulateProvider {
   public MapViewer() {
     mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
     geoComponent.setTilePixel(mapParam.load());
+    geoComponent.axis_x = false;
+    geoComponent.axis_y = false;
   }
 
   @Override
   public Container getContainer() {
     geoComponent.tileServer = tileServers;
+    geoComponent.axis_x = axis_x;
+    geoComponent.axis_y = axis_y;
     return geoComponent;
   }
 

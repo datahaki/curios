@@ -96,7 +96,7 @@ class MapBoundaries implements ManipulateProvider {
         switch (button) {
         case 1:
           TilePixel tilePixel = geoComponent.fromPoint(mouseEvent.getPoint());
-          Tensor lon_lat = tilePixel.lon_lat();
+          Tensor lon_lat = tilePixel.lon_lat_center();
           GeometryFactory gf = new GeometryFactory();
           ScalarUnaryOperator suo = QuantityMagnitude.SI().in("deg");
           Coordinate cd = new Coordinate( //

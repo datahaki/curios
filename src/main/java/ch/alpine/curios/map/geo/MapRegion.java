@@ -81,7 +81,7 @@ class MapRegion implements ManipulateProvider {
         switch (button) {
         case 1:
           TilePixel tilePixel = geoComponent.fromPoint(mouseEvent.getPoint());
-          geoPath.pathSeq.append(tilePixel.lon_lat());
+          geoPath.pathSeq.append(tilePixel.lon_lat_center());
           geoComponent.repaint();
           break;
         case 3:

@@ -17,7 +17,7 @@ public class MapParam {
     return Tensors.of( //
         RealScalar.of(tilePixel.tile().z()), //
         RealScalar.of(tilePixel.wid()), //
-        tilePixel.lon_lat());
+        tilePixel.lon_lat_center());
   }
 
   public Tensor center = encode(DEFAULT);

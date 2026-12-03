@@ -101,7 +101,7 @@ class MapViewer implements ManipulateProvider {
         int button = mouseEvent.getButton();
         switch (button) {
         case 1:
-          geoPath.pathSeq.append(tilePixel.lon_lat());
+          geoPath.pathSeq.append(tilePixel.lon_lat_center());
           geoComponent.repaint();
           break;
         // case 3:

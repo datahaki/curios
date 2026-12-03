@@ -10,15 +10,17 @@ import ch.alpine.bridge.fig.plt.Plot;
 import ch.alpine.bridge.geo.Tile;
 import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.Floor;
+import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 class MercatorShow implements ManipulateProvider {
+  @FieldClip(min = "0", max = "19")
   public Integer z = 3;
 
   @Override
@@ -31,7 +33,7 @@ class MercatorShow implements ManipulateProvider {
     Show show2 = new Show();
     {
       Clip interval = Clips.interval(0, Tile.maxExclusive(z) * 256 - 1);
-      ScalarUnaryOperator suo = s -> TilePixel.of(z, 256, 0, Floor.intValueExact(s)).lon_lat().Get(1);
+      ScalarUnaryOperator suo = s -> TilePixel.of(z, 256, 0, Round.intValueExact(s)).lon_lat_center().Get(1);
       show2.add(Plot.of(suo, interval, PlotOption.STRICT));
     }
     return ShowGridComponent.of(show1, show2);
