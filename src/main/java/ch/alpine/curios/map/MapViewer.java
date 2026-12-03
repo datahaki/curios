@@ -34,6 +34,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
+import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class MapViewer implements ManipulateProvider {
@@ -44,7 +45,7 @@ class MapViewer implements ManipulateProvider {
   public Integer minizoom = 3;
   @FieldSelectionArray({ "128", "256", "384", "512" })
   public Integer minilen = 256;
-  public Boolean dayline = true;
+  public Boolean twilight_zone = true;
   public LocalDateTime utc = LocalDateTime.now(ZoneOffset.UTC).withNano(0);
   public Boolean now = true;
   // ---
@@ -54,10 +55,10 @@ class MapViewer implements ManipulateProvider {
       RenderQuality.setQuality(graphics);
       RenderQuality.smoothLine(graphics, false);
       Dimension dimension = getSize();
-      if (dayline) {
+      if (twilight_zone) {
         Sunpoint sunpoint = now ? Sunpoint.now() : Sunpoint.of(utc);
         Tensor list = Tensors.empty();
-        for (Tensor x : Subdivide.of(-Math.PI, Math.PI, DAYLINE_RES)) {
+        for (Tensor x : Subdivide.intermediate_increasing(Clips.absolute( Math.PI), DAYLINE_RES)) {
           Scalar lat = sunpoint.fromLongitude((Scalar) x);
           if (TilePixel.LAT_DOMAIN.isInside(lat))
             list.append(Tensors.of(x, lat));
