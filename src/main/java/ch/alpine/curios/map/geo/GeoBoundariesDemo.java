@@ -12,7 +12,6 @@ import java.util.Objects;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
-import ch.alpine.bridge.fig.GeoGraphics;
 import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowGridComponent;
@@ -21,6 +20,8 @@ import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
 import ch.alpine.bridge.fig.plt.StringPlot;
 import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
+import ch.alpine.bridge.fig.plt.TileBackgroundPlot;
+import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.crv.d2.PolygonArea;
@@ -48,7 +49,7 @@ class GeoBoundariesDemo implements ManipulateProvider {
       Scalar area = PolygonArea.of(path);
       // ---
       Show show = new Show();
-      show.add(GeoGraphics.create());
+      show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
       // show.set(ShowOption.NON_LAT, false);
       {
         Showable showable = show.add(PolygonPlot.of(path, PlotOption.FILL));
