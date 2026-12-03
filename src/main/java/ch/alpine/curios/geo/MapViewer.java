@@ -12,14 +12,18 @@ import java.awt.geom.Ellipse2D;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.Optional;
 
 import ch.alpine.bridge.awt.RenderQuality;
+import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.fig.Shows;
-import ch.alpine.bridge.fig.plt.ListLinePlot;
+import ch.alpine.bridge.fig.plt.PolygonPlot;
+import ch.alpine.bridge.fig.plt.StringPlot;
+import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
 import ch.alpine.bridge.geo.GeoComponent;
 import ch.alpine.bridge.geo.Sunpoint;
 import ch.alpine.bridge.geo.TilePixel;
@@ -35,7 +39,9 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
+import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Clip;
+import ch.alpine.tensor.sca.Sign;
 
 @ReflectionMarker
 class MapViewer implements ManipulateProvider {
@@ -59,17 +65,24 @@ class MapViewer implements ManipulateProvider {
       Dimension dimension = getSize();
       if (twilight_zone) {
         Sunpoint sunpoint = now ? Sunpoint.now() : Sunpoint.of(utc);
-        int res = showableConfig.rectangle().width / 5 + 1;
-        Tensor list = Tensors.reserve(res);
-        Clip clip = showableConfig.cbb().clip(0);
-        for (Tensor x : Subdivide.increasing(clip, res)) {
-          Scalar lat = sunpoint.fromLongitude((Scalar) x);
-          if (TilePixel.LAT_DOMAIN.isInside(lat))
-            list.append(Tensors.of(x, lat));
+        int res = showableConfig.rectangle().width / 10 + 1;
+        Tensor list = Tensors.reserve(res + 5);
+        CoordinateBoundingBox cbb = showableConfig.cbb();
+        Clip lon_clip = cbb.clip(0);
+        Scalar sun_lat = Sign.isPositiveOrZero(sunpoint.lat()) //
+            ? cbb.clip(1).min()
+            : cbb.clip(1).max();
+        list.append(Tensors.of(lon_clip.min(), sun_lat));
+        for (Tensor _x : Subdivide.increasing(lon_clip, res)) {
+          Scalar lon = (Scalar) _x;
+          Scalar lat = sunpoint.fromLongitude(lon);
+          list.append(Tensors.of(lon, TilePixel.LAT_DOMAIN.apply(lat)));
         }
+        list.append(Tensors.of(lon_clip.max(), sun_lat));
         Show show = Shows.undecorated(new Show());
-        Showable showable = show.add(ListLinePlot.of(list));
-        showable.setColor(new Color(0, 128, 128, 128));
+        Showable showable = show.add(PolygonPlot.of(list, PlotOption.FILL));
+        showable.setColor(new Color(0, 128, 128, 32));
+        show.add(StringPlot.of(List.of(StringItem.of(sunpoint.lon_lat(), "\u26ed"))));
         show.showRender(graphics, showableConfig);
       }
       if (4 < getTilePixel().tile().z() && minizoom != 0) {
