@@ -156,6 +156,8 @@ class MapCycling implements ManipulateProvider {
         TilePixel tilePixel = geoComponent.fromPoint(mouseEvent.getPoint());
         int button = mouseEvent.getButton();
         switch (editMode) {
+        case ViewOnly:
+          break;
         case Finished:
           switch (button) {
           case MouseEvent.BUTTON1 -> routeEntry.pathSeq.append(tilePixel.lon_lat_center());

@@ -15,9 +15,9 @@ record RouteRecord(Scalar localDate, Scalar dist, Scalar up, Scalar dn, Tensor p
     // date, km, up, dn, path coordinates
     return new RouteRecord( //
         row.Get(0), //
-        row.Get(1), //
-        row.Get(2), //
-        row.Get(3), //
+        SI.KILOMETERS.equipWithUnit(row.Get(1)), //
+        SI.METERS.equipWithUnit(row.Get(2)), //
+        SI.METERS.equipWithUnit(row.Get(3)), //
         path);
   }
 
