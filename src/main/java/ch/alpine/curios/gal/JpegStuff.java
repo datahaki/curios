@@ -5,6 +5,7 @@ import java.awt.Container;
 import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
 import java.awt.image.BufferedImage;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,11 +14,11 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.pro.ShowWindow;
+import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Rescale;
 import ch.alpine.tensor.col.ColorDataGradients;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.ext.Jpeg;
 import ch.alpine.tensor.fft.FourierDCT;
 import ch.alpine.tensor.io.ImageFormat;
@@ -26,6 +27,7 @@ import ch.alpine.tensor.sca.Floor;
 
 @ReflectionMarker
 class JpegStuff implements ManipulateProvider {
+  @FieldClip(min = "1", max = "8")
   public Integer z = 6;
 
   @Override
@@ -34,17 +36,17 @@ class JpegStuff implements ManipulateProvider {
     Tensor image = Rescale.of(FourierDCT._1.matrix(1 << z)).maps(ColorDataGradients.HUE).maps(Floor.FUNCTION);
     // Tensor image = RandomVariate.of(UniformDistribution.unit(30), 10, 20).map(ColorDataGradients.HUE).map(Floor.FUNCTION);
     final BufferedImage bufferedImage = ImageFormat.of(image);
-    // TODO tempDir
-    Path file = HomeDirectory.Pictures.resolve("jpegStuff.jpg");
     try {
-      Jpeg.put(bufferedImage, file, 1f);
+      Path path = Files.createTempFile(JpegStuff.class.getSimpleName(), ".jpg");
+      IO.println(path);
+      Jpeg.put(bufferedImage, path, 1f);
       {
         Show show = new Show();
         show.add(ImagePlot.of(bufferedImage));
         list.add(show);
       }
       {
-        Tensor tensor = Import.of(file);
+        Tensor tensor = Import.of(path);
         Show show = new Show();
         BufferedImage restore = ImageFormat.of(tensor);
         show.add(ImagePlot.of(restore));
