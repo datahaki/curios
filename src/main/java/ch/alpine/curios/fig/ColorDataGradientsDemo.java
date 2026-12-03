@@ -2,7 +2,6 @@
 package ch.alpine.curios.fig;
 
 import java.awt.Color;
-import java.awt.Container;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -15,9 +14,8 @@ import javax.swing.JOptionPane;
 
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowComponent;
 import ch.alpine.bridge.fig.plt.ImagePlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.RealScalar;
@@ -38,11 +36,11 @@ import ch.alpine.tensor.io.ImageFormat;
 
 /** export of available {@link ColorDataGradients} to a single image */
 @ReflectionMarker
-class ColorDataGradientsDemo implements ManipulateProvider {
+class ColorDataGradientsDemo extends ShowManipulate {
   private static final Scalar TFF = RealScalar.of(255);
-  private final ShowComponent showComponent = new ShowComponent();
   private final Tensor res;
   public Fuse export = Fuse.init();
+  private final Show show = new Show();
 
   public ColorDataGradientsDemo() {
     int spa = 0;
@@ -78,22 +76,20 @@ class ColorDataGradientsDemo implements ManipulateProvider {
     Tensor top = image.extract(0, half);
     Tensor bot = image.extract(half, image.length());
     res = Join.of(1, top, bot);
-    Show show = new Show();
     show.add(ImagePlot.of(ImageFormat.of(res)));
-    showComponent.setShow(show);
   }
 
   @Override
-  public Container getContainer() {
+  protected Show getShow() {
     if (export.getAndClear())
       try {
         Path path = HomeDirectory.Pictures.resolve(ColorDataGradients.class.getSimpleName().toLowerCase() + ".png");
         Export.of(path, res);
-        JOptionPane.showMessageDialog(showComponent, "exported\n" + path);
+        JOptionPane.showMessageDialog(null, "exported\n" + path);
       } catch (IOException ioException) {
         ioException.printStackTrace();
       }
-    return showComponent;
+    return show;
   }
 
   static void main() {

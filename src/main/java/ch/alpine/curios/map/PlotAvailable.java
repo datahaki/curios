@@ -3,27 +3,24 @@ package ch.alpine.curios.map;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Container;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowComponent;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.geo.MapImagesCache;
 import ch.alpine.bridge.geo.Tile;
 import ch.alpine.bridge.geo.TileServers;
-import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
-class PlotAvailable implements ManipulateProvider {
-  private final ShowComponent showComponent = new ShowComponent();
+class PlotAvailable extends ShowManipulate {
   public Integer zpix = 4;
   public Integer delta = 4;
 
   @Override
-  public Container getContainer() {
+  public Show getShow() {
     MapImagesCache mapImagesCache = TileServers.OpenStreetMap.cache();
     long counted = 0;
     BufferedImage bufferedImage = WorldMapExport.world(zpix);
@@ -47,8 +44,7 @@ class PlotAvailable implements ManipulateProvider {
     }
     Show show = new Show("missing: " + counted);
     show.add(ImagePlot.of(bufferedImage));
-    showComponent.setShow(show);
-    return showComponent;
+    return show;
   }
 
   static void main() {

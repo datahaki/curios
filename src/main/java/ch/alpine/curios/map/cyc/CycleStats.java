@@ -1,13 +1,12 @@
+// code by jph
 package ch.alpine.curios.map.cyc;
 
-import java.awt.Container;
 import java.util.List;
 
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowComponent;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
@@ -17,7 +16,7 @@ import ch.alpine.tensor.pdf.UnivariateDistribution;
 import ch.alpine.tensor.pdf.c.HistogramDistribution;
 
 @ReflectionMarker
-class CycleStats implements ManipulateProvider {
+class CycleStats extends ShowManipulate {
   public Boolean groupByDate = false;
 
   enum PlotType {
@@ -26,23 +25,21 @@ class CycleStats implements ManipulateProvider {
   }
 
   enum DataType {
-    DIST,
-    UPDN;
+    Distance,
+    UpDn;
   }
 
   public PlotType plotType = PlotType.Distributions;
-  public DataType dataType = DataType.DIST;
-  // ---
-  private final ShowComponent showComponent = new ShowComponent();
+  public DataType dataType = DataType.Distance;
 
   @Override
-  public Container getContainer() {
+  protected Show getShow() {
     Show show = new Show();
     List<RouteRecord> list = groupByDate //
         ? RouteDatabase.INSTANCE.groupByDate()
         : RouteDatabase.INSTANCE.routeRecords();
     Tensor samples = Tensor.of(list.stream() //
-        .map(DataType.DIST.equals(dataType) ? r -> r.dist() : r -> r.updn()));
+        .map(DataType.Distance.equals(dataType) ? r -> r.dist() : r -> r.updn()));
     switch (plotType) {
     case Distributions: {
       for (BinningMethods binningMethods : BinningMethods.values()) {
@@ -59,8 +56,7 @@ class CycleStats implements ManipulateProvider {
       break;
     }
     }
-    showComponent.setShow(show);
-    return showComponent;
+    return show;
   }
 
   static void main() {

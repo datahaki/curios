@@ -8,6 +8,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Partition;
 import ch.alpine.tensor.qty.DateTime;
+import ch.alpine.tensor.sca.Chop;
 
 record RouteRecord(Scalar localDate, Scalar dist, Scalar up, Scalar dn, Tensor path) {
   static RouteRecord of(Tensor row) {
@@ -27,6 +28,15 @@ record RouteRecord(Scalar localDate, Scalar dist, Scalar up, Scalar dn, Tensor p
 
   public Scalar updn() {
     return up.add(dn);
+  }
+
+  public RouteRecord add(RouteRecord other) {
+    Chop.NONE.requireClose(localDate, other.localDate);
+    return new RouteRecord(localDate, //
+        other.dist.add(dist), //
+        other.up.add(up), //
+        other.dn.add(dn), //
+        null);
   }
 
   public String dateString(DateTimeFormatter dtf) {

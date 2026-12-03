@@ -7,7 +7,7 @@ import java.util.stream.Stream;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.ListPlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -18,12 +18,14 @@ import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.NormalDistribution;
 import ch.alpine.tensor.red.Tally;
 
-class NormalizeDemo implements ShowProvider {
+class NormalizeDemo extends ShowManipulate {
+  public Integer limit = 10000;
+
   @Override
   public Show getShow() {
     Distribution distribution = NormalDistribution.standard();
     Map<Scalar, Long> map = Tally.sorted(Stream.generate(() -> RandomVariate.of(distribution, 1000)) //
-        .limit(10000) //
+        .limit(limit) //
         .map(Vector2Norm.NORMALIZE) //
         .map(Vector2Norm::of));
     Tensor points = Tensor.of(map.entrySet().stream().map(e -> Tensors.of(e.getKey(), RealScalar.of(e.getValue()))));

@@ -62,10 +62,8 @@ enum RouteDatabase {
         .collect(Collectors.groupingBy(r -> r.localDate(), TreeMap::new, Collectors.toList()));
     List<RouteRecord> list = new ArrayList<>();
     for (var entry : map.entrySet()) {
-      Scalar dist = entry.getValue().stream().map(RouteRecord::dist).reduce(Scalar::add).orElseThrow();
-      Scalar up = entry.getValue().stream().map(RouteRecord::up).reduce(Scalar::add).orElseThrow();
-      Scalar dn = entry.getValue().stream().map(RouteRecord::dn).reduce(Scalar::add).orElseThrow();
-      RouteRecord routeRecord = new RouteRecord(entry.getKey(), dist, up, dn, null);
+      RouteRecord routeRecord = entry.getValue().stream() //
+          .reduce(RouteRecord::add).orElseThrow();
       list.add(routeRecord);
     }
     return list;
