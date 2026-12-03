@@ -12,13 +12,8 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowGridComponent;
-import ch.alpine.bridge.fig.grd.AxisMercator;
-import ch.alpine.bridge.fig.grd.AxisOption;
+import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
-import ch.alpine.bridge.fig.plt.TileBackgroundPlot;
-import ch.alpine.bridge.geo.Tile;
-import ch.alpine.bridge.geo.TilePixel;
-import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.curios.geo.GeoBoundaries;
@@ -43,15 +38,12 @@ class GeoDecimationDemo implements ManipulateProvider {
     List<Show> list = new ArrayList<>();
     for (Tensor path : tensor) {
       Tensor deci = curveDecimation.apply(path);
-      Show show = new Show();
-      show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
+      Show show = Shows.openStreetMap();
       {
         show.add(PolygonPlot.of(path)).setColor(Color.RED);
         show.add(PolygonPlot.of(deci)).setColor(Color.YELLOW);
       }
       show.setShowLabel(path.length() + " " + deci.length());
-      show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
-      show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       list.add(show);
     }
     return ShowGridComponent.of(list);

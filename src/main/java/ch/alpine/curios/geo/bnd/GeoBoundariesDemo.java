@@ -16,16 +16,11 @@ import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.Showable;
-import ch.alpine.bridge.fig.grd.AxisMercator;
-import ch.alpine.bridge.fig.grd.AxisOption;
+import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
 import ch.alpine.bridge.fig.plt.StringPlot;
 import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
-import ch.alpine.bridge.fig.plt.TileBackgroundPlot;
-import ch.alpine.bridge.geo.Tile;
-import ch.alpine.bridge.geo.TilePixel;
-import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.curios.geo.GeoBoundaries;
@@ -55,8 +50,7 @@ class GeoBoundariesDemo implements ManipulateProvider {
       Map<Tensor, Long> map = Tally.of(path);
       Scalar area = PolygonArea.of(path);
       // ---
-      Show show = new Show();
-      show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
+      Show show = Shows.openStreetMap();
       {
         Showable showable = show.add(PolygonPlot.of(path, PlotOption.FILL));
         int count2 = (int) map.values().stream().distinct().count();
@@ -73,8 +67,6 @@ class GeoBoundariesDemo implements ManipulateProvider {
         show.add(StringPlot.of(text));
       }
       show.setShowLabel("area=" + area + " " + path.length());
-      show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
-      show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       list.add(show);
     }
     return ShowGridComponent.of(list);
