@@ -6,9 +6,9 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
-import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
@@ -17,29 +17,38 @@ import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.io.StringScalarQ;
 
 enum RouteDatabase {
-  ;
-  private static final Path PATH = HomeDirectory.Documents.resolve("2024_routes.csv");
+  INSTANCE;
 
-  public static List<RouteRecord> segments() {
-    if (Files.exists(PATH))
+  private final Path path = HomeDirectory.Documents.resolve("2024_routes.csv");
+  private final List<RouteRecord> routeRecords = new LinkedList<>();
+
+  RouteDatabase() {
+    if (Files.exists(path))
       try {
-        Tensor tensor = Import.of(PATH);
+        Tensor tensor = Import.of(path);
         Throw.unless(!StringScalarQ.any(tensor));
-        return tensor.stream().map(RouteRecord::of).collect(Collectors.toList());
+        tensor.stream() //
+            .map(RouteRecord::of) //
+            .forEach(routeRecords::add);
       } catch (Exception e) {
         e.printStackTrace();
       }
-    return new ArrayList<>();
+    else
+      System.err.println("database not found");
   }
 
-  public static RouteRecord append(RouteParam routeParam, Tensor pathSeq) {
+  public void append(RouteParam routeParam, Tensor pathSeq) {
     String line = routeParam.line(pathSeq);
     IO.println(line);
     try {
-      Files.writeString(PATH, line + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+      Files.writeString(path, line + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+      routeRecords.add(routeParam.rec(pathSeq));
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     }
-    return routeParam.rec(pathSeq);
+  }
+
+  public List<RouteRecord> routeRecords() {
+    return Collections.unmodifiableList(routeRecords);
   }
 }

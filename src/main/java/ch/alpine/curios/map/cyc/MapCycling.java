@@ -21,6 +21,7 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowOption;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
+import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.StringPlot;
@@ -36,9 +37,12 @@ import ch.alpine.bridge.util.Fuse;
 import ch.alpine.curios.map.MapParam;
 import ch.alpine.curios.map.geo.GeoPath;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.alg.Drop;
+import ch.alpine.tensor.alg.ArrayReshape;
+import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorDataLists;
+import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.qty.DateTime;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Clip;
@@ -52,6 +56,7 @@ class MapCycling implements ManipulateProvider {
   public Color marker = Color.MAGENTA;
   public Color insert = Color.BLUE;
   public Integer width = 4;
+  public EditMode editMode = EditMode.Candidates;
   public final RouteParam routeParam = new RouteParam();
   public transient Fuse append = Fuse.init();
   // ---
@@ -62,29 +67,30 @@ class MapCycling implements ManipulateProvider {
       DateTime.of(2025, Month.JULY, 1, 0, 0), //
       DateTime.of(2027, Month.JULY, 1, 0, 0), //
   };
-  final GeoComponent geoComponent = new GeoComponent() {
+  private final GeoComponent geoComponent = new GeoComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
       RenderQuality.smoothLine(graphics, false);
       {
-        Show show = new Show(cdl.cyclic());
+        ColorDataIndexed cdi = cdl.cyclic().deriveWithAlpha(128 + 64);
+        Show show = new Show(cdi);
         show.showOptions.flags.clear();
         if (origin().tile().z() < 10) {
           for (int i = 0; i < LEGEND.length; ++i) {
             final int fi = i;
             Clip clip = Clips.interval(MARKS[i], MARKS[i + 1]);
-            segments.stream() //
+            RouteDatabase.INSTANCE.routeRecords().stream() //
                 .filter(seg -> clip.isInside(seg.localDate())) //
                 .map(seg -> seg.path()) //
                 .forEach(path -> {
                   Showable showable = show.add(ListLinePlot.of(path));
                   showable.setStroke(new BasicStroke(width));
-                  showable.setColor(cdl.cyclic().getColor(fi));
+                  showable.setColor(cdi.getColor(fi));
                 });
           }
         } else {
-          for (RouteRecord routeRecord : segments) {
+          for (RouteRecord routeRecord : RouteDatabase.INSTANCE.routeRecords()) {
             Showable showable = show.add(ListLinePlot.of(routeRecord.path()));
             showable.setStroke(new BasicStroke(width));
             showable.setColor(marker);
@@ -92,7 +98,7 @@ class MapCycling implements ManipulateProvider {
           DateTimeFormatter dtf = DateTimeFormatter.ofPattern("uuuu MMM dd");
           for (int i = 0; i < LEGEND.length; ++i) {
             Clip clip = Clips.interval(MARKS[i], MARKS[i + 1]);
-            List<StringItem> list = segments.stream() //
+            List<StringItem> list = RouteDatabase.INSTANCE.routeRecords().stream() //
                 .filter(seg -> clip.isInside(seg.localDate())) //
                 .map(seg -> StringItem.of( //
                     Mean.of(seg.path()), //
@@ -106,48 +112,64 @@ class MapCycling implements ManipulateProvider {
         }
         show.showRender(graphics, showableConfig);
       }
-      {
+      if (EditMode.Finished.equals(editMode)) {
+        Show show = Shows.undecorated(new Show());
+        Showable showable = show.add(ListLinePlot.of(routeEntry.pathSeq));
+        showable.setStroke(new BasicStroke(4f));
+        showable.setColor(insert);
+        show.add(ListPlot.of(routeEntry.pathSeq));
+        show.showRender(graphics, showableConfig);
+      }
+      if (EditMode.Candidates.equals(editMode)) {
+        graphics.setColor(marker);
+        graphics.setColor(Color.BLUE);
+        graphics.setStroke(new BasicStroke(4f));
+        int n = candidates.pathSeq.length() / 2;
+        Tensor segDes = ArrayReshape.of(candidates.pathSeq.stream().limit(n * 2), n, 2);
         Show show = new Show();
         show.showOptions.flags.clear();
-        {
-          Showable showable = show.add(ListLinePlot.of(geoPath.pathSeq));
-          showable.setStroke(new BasicStroke(4f));
-          showable.setColor(insert);
-        }
-        {
-          show.add(ListPlot.of(geoPath.pathSeq));
+        for (Tensor seg : segDes) {
+          Showable showable = show.add(ListLinePlot.of(seg));
+          showable.setStroke(new BasicStroke(3));
+          showable.setColor(new Color(0, 0, 255, 128));
         }
         show.showRender(graphics, showableConfig);
       }
     };
   };
-  private final List<RouteRecord> segments = RouteDatabase.segments();
   private final ResourceLocator resourceLocator = ResourceLocator.of(MapCycling.class);
-  private final Path properties = resourceLocator.properties(MapParam.class);
-  private final Path path = resourceLocator.resolve("routedesign.properties");
-  private final MapParam mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
-  private final GeoPath geoPath = new GeoPath();
+  // ---
+  private final Path properties_mapParam = resourceLocator.properties(MapParam.class);
+  private final MapParam mapParam = ObjectProperties.tryLoad(new MapParam(), properties_mapParam);
+  private final Path path_routeEntry = resourceLocator.resolve("routedesign.properties");
+  private final GeoPath routeEntry = new GeoPath();
+  private final Path path_candidates = HomeDirectory.Database.resolve("francetours.properties");
+  private GeoPath candidates = new GeoPath();
 
   public MapCycling() {
     geoComponent.setTilePixel(mapParam.load());
-    ObjectProperties.tryLoad(geoPath, path);
+    ObjectProperties.tryLoad(routeEntry, path_routeEntry);
+    ObjectProperties.tryLoad(candidates, path_candidates);
     LazyMouseListener lml = new LazyMouseListener() {
       @Override
       public void lazyClicked(MouseEvent mouseEvent) {
         TilePixel tilePixel = geoComponent.fromPoint(mouseEvent.getPoint());
         int button = mouseEvent.getButton();
-        switch (button) {
-        case 1:
-          geoPath.pathSeq.append(tilePixel.lon_lat_center());
-          geoComponent.repaint();
+        switch (editMode) {
+        case Finished:
+          switch (button) {
+          case MouseEvent.BUTTON1 -> routeEntry.pathSeq.append(tilePixel.lon_lat_center());
+          case MouseEvent.BUTTON3 -> routeEntry.dropTail();
+          }
           break;
-        case 3:
-          if (0 < geoPath.pathSeq.length()) {
-            geoPath.pathSeq = Drop.TAIL.of(geoPath.pathSeq, 1);
-            geoComponent.repaint();
+        case Candidates:
+          switch (button) {
+          case MouseEvent.BUTTON1 -> candidates.pathSeq.append(tilePixel.lon_lat_center());
+          case MouseEvent.BUTTON3 -> candidates.dropTail();
           }
           break;
         }
+        geoComponent.repaint();
       }
     };
     new LazyMouse(lml).addListenersTo(geoComponent);
@@ -156,10 +178,10 @@ class MapCycling implements ManipulateProvider {
   @Override
   public Container getContainer() {
     geoComponent.tileServer = tileServers;
-    if (append.getAndClear())
-      if (1 < geoPath.pathSeq.length()) {
-        segments.add(RouteDatabase.append(routeParam, geoPath.pathSeq));
-        geoPath.pathSeq = Tensors.empty();
+    if (append.getAndClear() && EditMode.Finished.equals(editMode))
+      if (1 < routeEntry.pathSeq.length()) {
+        RouteDatabase.INSTANCE.append(routeParam, routeEntry.pathSeq);
+        routeEntry.pathSeq = Tensors.empty();
       } else
         JOptionPane.showMessageDialog(geoComponent, "path too short");
     return geoComponent;
@@ -167,10 +189,11 @@ class MapCycling implements ManipulateProvider {
 
   @Override
   public void windowClosed() {
-    ObjectProperties.trySave(geoPath, path);
+    ObjectProperties.trySave(routeEntry, path_routeEntry);
+    ObjectProperties.trySave(candidates, path_candidates);
     geoComponent.tileServer.cache().clearQueue();
     mapParam.save(geoComponent.getTilePixel());
-    ObjectProperties.trySave(mapParam, properties);
+    ObjectProperties.trySave(mapParam, properties_mapParam);
   }
 
   static void main() {

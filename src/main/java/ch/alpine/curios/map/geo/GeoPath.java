@@ -9,6 +9,7 @@ import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.AdjacentReduce;
+import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.red.Total;
 
@@ -18,6 +19,11 @@ public class GeoPath {
 
   public boolean isEmpty() {
     return Tensors.isEmpty(pathSeq);
+  }
+
+  public void dropTail() {
+    if (Tensors.nonEmpty(pathSeq))
+      pathSeq = Drop.TAIL.of(pathSeq, 1);
   }
 
   public Scalar distance() {
