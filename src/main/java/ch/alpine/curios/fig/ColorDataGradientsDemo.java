@@ -39,7 +39,7 @@ import ch.alpine.tensor.io.ImageFormat;
 class ColorDataGradientsDemo extends ShowManipulate {
   private static final Scalar TFF = RealScalar.of(255);
   private final Tensor res;
-  public Fuse export = Fuse.init();
+  public transient Fuse export = Fuse.init();
   private final Show show = new Show();
 
   public ColorDataGradientsDemo() {

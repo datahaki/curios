@@ -32,7 +32,7 @@ import ch.alpine.tensor.sca.Ceiling;
 @ReflectionMarker
 class ColorDataListsDemo extends ShowManipulate {
   private final Tensor res;
-  public Fuse export = Fuse.init();
+  public transient Fuse export = Fuse.init();
   private final Show show = new Show();
 
   public ColorDataListsDemo() {
