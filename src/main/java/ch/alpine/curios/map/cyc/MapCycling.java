@@ -144,7 +144,7 @@ class MapCycling implements ManipulateProvider {
   private final Path path_routeEntry = resourceLocator.resolve("routedesign.properties");
   private final GeoPath routeEntry = new GeoPath();
   private final Path path_candidates = HomeDirectory.Database.resolve("francetours.properties");
-  private GeoPath candidates = new GeoPath();
+  private final GeoPath candidates = new GeoPath();
 
   public MapCycling() {
     geoComponent.setTilePixel(mapParam.load());
