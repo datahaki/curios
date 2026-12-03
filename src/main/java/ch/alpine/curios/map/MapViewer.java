@@ -59,7 +59,7 @@ class MapViewer implements ManipulateProvider {
       Dimension dimension = getSize();
       if (twilight_zone) {
         Sunpoint sunpoint = now ? Sunpoint.now() : Sunpoint.of(utc);
-        int res = showableConfig.rectangle().width / 2 + 1;
+        int res = showableConfig.rectangle().width / 5 + 1;
         Tensor list = Tensors.reserve(res);
         Clip clip = showableConfig.cbb().clip(0);
         for (Tensor x : Subdivide.increasing(clip, res)) {

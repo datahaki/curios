@@ -22,6 +22,7 @@ import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
+import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
 import ch.alpine.bridge.geo.GeoComponent;
 import ch.alpine.bridge.geo.TilePixel;
@@ -56,7 +57,7 @@ class MapBoundaries implements ManipulateProvider {
       {
         Tensor paths = GeoBoundaries.INSTANCE.cache_apply(boundariesParam.country);
         if (Objects.nonNull(paths)) {
-          Show show = new Show();
+          Show show = Shows.undecorated(new Show());
           show.showOptions.flags.clear();
           for (Tensor path : paths) {
             Showable showable = show.add(PolygonPlot.of(path));

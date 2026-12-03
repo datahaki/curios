@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.map.geo;
+package ch.alpine.curios.usr;
 
 import java.util.concurrent.CompletableFuture;
 

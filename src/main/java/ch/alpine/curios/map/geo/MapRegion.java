@@ -17,6 +17,7 @@ import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
+import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
 import ch.alpine.bridge.geo.GeoComponent;
@@ -52,7 +53,7 @@ class MapRegion implements ManipulateProvider {
   private final GeoComponent geoComponent = new GeoComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
-      Show show = new Show();
+      Show show = Shows.undecorated(new Show());
       show.showOptions.flags.clear();
       {
         Showable showable = show.add(PolygonPlot.of(geoPath.pathSeq, PlotOption.FILL));
