@@ -95,7 +95,7 @@ class MapRegion implements ManipulateProvider {
         }
       }
     };
-    new LazyMouse(lml).addListenersTo(geoComponent);
+    new LazyMouse(lml).attachTo(geoComponent);
   }
 
   @Override

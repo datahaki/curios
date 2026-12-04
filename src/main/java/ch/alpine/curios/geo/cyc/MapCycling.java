@@ -174,7 +174,7 @@ class MapCycling implements ManipulateProvider {
         geoComponent.repaint();
       }
     };
-    new LazyMouse(lml).addListenersTo(geoComponent);
+    new LazyMouse(lml).attachTo(geoComponent);
   }
 
   @Override

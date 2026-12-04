@@ -19,11 +19,13 @@ import ch.alpine.tensor.pdf.c.HistogramDistribution;
 class CycleStats extends ShowManipulate {
   public Boolean groupByDate = false;
 
+  @ReflectionMarker
   enum PlotType {
     Distributions,
     ScatterPlot,
   }
 
+  @ReflectionMarker
   enum DataType {
     Distance,
     UpDn;
@@ -45,7 +47,7 @@ class CycleStats extends ShowManipulate {
       for (BinningMethods binningMethods : BinningMethods.values()) {
         UnivariateDistribution distribution = //
             (UnivariateDistribution) HistogramDistribution.of(samples, binningMethods);
-        show.add(Plot.of(PDF.of(distribution)::at, distribution.support()));
+        show.add(Plot.of(PDF.of(distribution)::at, distribution.support())).setLabel(binningMethods.name());
       }
       show.setShowLabel("" + list.size());
       break;

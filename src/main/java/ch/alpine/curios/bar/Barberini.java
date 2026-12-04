@@ -173,7 +173,7 @@ public class Barberini {
       }
     };
     LazyMouse lazyMouse = new LazyMouse(lazyMouseListener);
-    lazyMouse.addListenersTo(jComponent);
+    lazyMouse.attachTo(jComponent);
     jComponent.setFocusable(true);
     jComponent.addKeyListener(new KeyAdapter() {
       @Override
