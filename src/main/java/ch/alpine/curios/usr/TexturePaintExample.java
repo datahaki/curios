@@ -16,7 +16,7 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.pro.WindowProvider;
 
-public class TexturePaintExample implements WindowProvider {
+class TexturePaintExample implements WindowProvider {
   @Override
   public Window getWindow() {
     JFrame jFrame = new JFrame();

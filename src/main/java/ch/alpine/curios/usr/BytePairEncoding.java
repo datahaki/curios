@@ -11,7 +11,7 @@ import java.util.Objects;
 
 import ch.alpine.bridge.pro.VoidProvider;
 
-public class BytePairEncoding implements VoidProvider {
+class BytePairEncoding implements VoidProvider {
   public static final String END_OF_WORD = "</w>";
   public static final String UNK_TOKEN = "<unk>";
 

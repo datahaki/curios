@@ -5,8 +5,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
-public class SingleTaskController {
-  public static void main(String[] args) {
+import ch.alpine.bridge.pro.VoidProvider;
+
+class SingleTaskController implements VoidProvider {
+  @Override
+  public Void runStandalone() {
     // 1. Create a single-thread executor (Enforces 1 task at a time)
     ExecutorService executor = Executors.newSingleThreadExecutor();
     // Keep track of the currently running task's Future
@@ -33,7 +36,7 @@ public class SingleTaskController {
       }
     });
     // Let Task 1 run for a little bit
-    sleep(1200);
+    StaticHelper.sleep(1200);
     // --- Step B: Prematurely terminate Task 1 to run Task 2 ---
     System.out.println("\n--- User requests to cancel Task 1 and run Task 2 ---");
     if (activeTaskHolder[0] != null && !activeTaskHolder[0].isDone()) {
@@ -51,15 +54,12 @@ public class SingleTaskController {
       }
     });
     // Keep main alive to watch output
-    sleep(1500);
+    StaticHelper.sleep(1500);
     executor.shutdownNow();
+    return null;
   }
 
-  private static void sleep(long millis) {
-    try {
-      Thread.sleep(millis);
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-    }
+  public static void main(String[] args) {
+    new SingleTaskController().runStandalone();
   }
 }

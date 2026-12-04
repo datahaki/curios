@@ -9,6 +9,7 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.Window;
 import java.awt.event.ContainerAdapter;
 import java.awt.event.ContainerEvent;
 import java.awt.event.MouseAdapter;
@@ -18,7 +19,10 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-public class DynamicResizeFrame extends JFrame {
+import ch.alpine.bridge.awt.AwtUtil;
+import ch.alpine.bridge.pro.WindowProvider;
+
+class DynamicResizeFrame extends JFrame implements WindowProvider {
   private static final int EDGE_MARGIN = 6;
   private static final int LEFT = 1;
   private static final int RIGHT = 2;
@@ -36,8 +40,8 @@ public class DynamicResizeFrame extends JFrame {
   private Point dragStartScreen;
   private Rectangle startBounds;
 
-  public DynamicResizeFrame(Dimension minSize) {
-    this.minSize = minSize;
+  public DynamicResizeFrame() {
+    this.minSize = new Dimension(240, 160);
     setUndecorated(true);
     setSize(480, 320);
     setLocationRelativeTo(null);
@@ -45,6 +49,7 @@ public class DynamicResizeFrame extends JFrame {
     root.setBackground(new Color(30, 39, 46));
     setContentPane(root);
     bind(root);
+    AwtUtil.ctrlW(this);
   }
 
   public void bind(Component comp) {
@@ -148,7 +153,12 @@ public class DynamicResizeFrame extends JFrame {
     }
   }
 
-  public static void main(String[] args) {
-    SwingUtilities.invokeLater(() -> new DynamicResizeFrame(new Dimension(240, 160)).setVisible(true));
+  @Override
+  public Window getWindow() {
+    return this;
+  }
+
+  static void main() {
+    new DynamicResizeFrame().runStandalone();
   }
 }

@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.curios.usr;
 
+import ch.alpine.bridge.pro.VoidProvider;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
@@ -14,9 +15,9 @@ import ch.alpine.tensor.pdf.d.BinomialDistribution;
 import ch.alpine.tensor.pdf.d.GeometricDistribution;
 import ch.alpine.tensor.sca.Round;
 
-enum PDFDemo {
-  ;
-  static void main() {
+class PDFDemo implements VoidProvider {
+  @Override
+  public Void runStandalone() {
     { // random variate from a distribution
       Distribution distribution = NormalDistribution.of(RealScalar.of(-2), RealScalar.of(3));
       System.out.println(distribution.getClass().getSimpleName());
@@ -35,5 +36,10 @@ enum PDFDemo {
       CDF cdf = CDF.of(distribution);
       System.out.println("P(X<14) = " + cdf.p_lessThan(RealScalar.of(14)));
     }
+    return null;
+  }
+
+  static void main() {
+    new PDFDemo().runStandalone();
   }
 }

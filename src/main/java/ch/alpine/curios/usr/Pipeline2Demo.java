@@ -4,12 +4,15 @@ package ch.alpine.curios.usr;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
-class Pipeline2Demo {
-  public static void main(String[] args) {
+import ch.alpine.bridge.pro.VoidProvider;
+
+class Pipeline2Demo implements VoidProvider {
+  @Override
+  public Void runStandalone() {
     System.out.println("Main thread starts: " + Thread.currentThread().getName());
     CompletableFuture<String> completableFuture = CompletableFuture.supplyAsync(() -> {
       // Stage 1: Fetch User ID
-      sleep(2000);
+      StaticHelper.sleep(2000);
       return "user_123";
     }) //
         .orTimeout(1, TimeUnit.SECONDS) //
@@ -19,13 +22,10 @@ class Pipeline2Demo {
     // completableFuture.get();
     String join = completableFuture.join();
     IO.println(join);
+    return null;
   }
 
-  private static void sleep(long millis) {
-    try {
-      Thread.sleep(millis);
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-    }
+  static void main() {
+    new Pipeline2Demo().runStandalone();
   }
 }

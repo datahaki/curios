@@ -11,7 +11,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
-public class SimpleBPE {
+import ch.alpine.bridge.pro.VoidProvider;
+
+class SimpleBPE implements VoidProvider {
   public record Pair(String s1, String s2) {
     public String merged() {
       return s1 + s2;
@@ -118,7 +120,8 @@ public class SimpleBPE {
     return merged;
   }
 
-  public static void main(String[] args) {
+  @Override
+  public Void runStandalone() {
     SimpleBPE bpe = new SimpleBPE();
     bpe.addWord("l o w </w>", 6);
     bpe.addWord("l o w e r </w>", 4);
@@ -132,5 +135,10 @@ public class SimpleBPE {
     System.out.println("Encode 'n e w e s t </w>': " + bpe.encode("n e w e s t </w>"));
     System.out.println("Encode 'l o w e r e s t </w>': " + bpe.encode("l o w e r e s t </w>"));
     System.out.println("Encode 's l o w e r </w>': " + bpe.encode("s l o w e r </w>"));
+    return null;
+  }
+
+  static void main() {
+    new SimpleBPE().runStandalone();
   }
 }
