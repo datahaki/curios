@@ -10,8 +10,6 @@ import java.awt.Point;
 import java.awt.Shape;
 import java.awt.geom.Ellipse2D;
 import java.nio.file.Path;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 
@@ -45,7 +43,7 @@ import ch.alpine.tensor.sca.Sign;
 
 @ReflectionMarker
 class MapViewer implements ManipulateProvider {
-  public TileServers tileServers = TileServers.OpenStreetMap;
+  public final TileServers tileServers = TileServers.OpenStreetMap;
   @FieldSlider
   @FieldClip(min = "0", max = "5")
   public Integer minizoom = 3;
@@ -53,18 +51,16 @@ class MapViewer implements ManipulateProvider {
   public Integer minilen = 256;
   public Boolean axis_x = true;
   public Boolean axis_y = true;
-  public Boolean twilight_zone = true;
-  public LocalDateTime utc = LocalDateTime.now(ZoneOffset.UTC).withNano(0);
-  public Boolean now = true;
+  public final Twilight twilight = new Twilight();
   // ---
-  final GeoComponent geoComponent = new GeoComponent() {
+  private final GeoComponent geoComponent = new GeoComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
       RenderQuality.smoothLine(graphics, false);
       Dimension dimension = getSize();
-      if (twilight_zone) {
-        Sunpoint sunpoint = now ? Sunpoint.now() : Sunpoint.of(utc);
+      if (twilight.display) {
+        Sunpoint sunpoint = twilight.sunpoint();
         int res = showableConfig.rectangle().width / 10 + 1;
         Tensor list = Tensors.reserve(res + 5);
         CoordinateBoundingBox cbb = showableConfig.cbb();
@@ -99,20 +95,20 @@ class MapViewer implements ManipulateProvider {
             minimap.setSize(new Dimension(minilen, minilen));
             minimap.printAll(gfx); // causes enforeBounds!
             // minitile = minimap.getTilePixel();
+            Optional<TilePixel> zoomIncr = origin().widIncr(-minizoom * 256, tileServer.z_max());
+            if (zoomIncr.isPresent()) {
+              TilePixel zoom = zoomIncr.orElseThrow();
+              Point point = zoom.offsetTo(minitile);
+              gfx.setColor(new Color(0, 0, 0, 128));
+              gfx.setStroke(new BasicStroke());
+              // TODO wrong
+              gfx.drawRect(minilen / 2 - point.x, minilen / 2 - point.y, 2 * point.x, 2 * point.y);
+            }
             gfx.setClip(null);
             RenderQuality.setQuality(gfx);
             gfx.setColor(new Color(128, 128, 128, 128));
             gfx.setStroke(new BasicStroke(3f));
             gfx.draw(shape);
-          }
-          Optional<TilePixel> zoomIncr = origin().widIncr(-minizoom * 256, tileServer.z_max());
-          if (zoomIncr.isPresent()) {
-            TilePixel zoom = zoomIncr.orElseThrow();
-            Point point = zoom.offsetTo(minitile);
-            gfx.setColor(new Color(0, 0, 0, 128));
-            gfx.setStroke(new BasicStroke());
-            // TODO wrong
-            gfx.drawRect(minilen / 2 - point.x, minilen / 2 - point.y, 2 * point.x, 2 * point.y);
           }
           gfx.dispose();
         }
@@ -133,6 +129,7 @@ class MapViewer implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
+    // GeoGraphics.DEBUG.set(true);
     geoComponent.tileServer = tileServers;
     geoComponent.axis_x = axis_x;
     geoComponent.axis_y = axis_y;

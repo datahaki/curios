@@ -21,7 +21,7 @@ import ch.alpine.bridge.geo.MapImagesCache;
 import ch.alpine.bridge.geo.Tile;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.math.SI;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -70,7 +70,7 @@ enum TileDiscovery {
       if (!missing.isEmpty()) {
         BufferedImage bufferedImage = coverageImage(prev, missing);
         String label = "missing: " + Round._2.apply(SI.PERCENT.unitConvert(Rational.of(missing.size(), prev.size())));
-        ShowProvider showProvider = new ShowProvider() {
+        ShowManipulate showProvider = new ShowManipulate() {
           @Override
           public Show getShow() {
             Show show = new Show();

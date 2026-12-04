@@ -3,7 +3,8 @@ package ch.alpine.curios.fig;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -14,7 +15,8 @@ import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.UniformDistribution;
 import ch.alpine.tensor.qty.Timing;
 
-class FoldListDemo implements ShowProvider {
+@ReflectionMarker
+class FoldListDemo extends ShowManipulate {
   private static final int NUMEL = 1_000_000;
 
   @Override

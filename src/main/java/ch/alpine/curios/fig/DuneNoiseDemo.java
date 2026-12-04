@@ -3,7 +3,8 @@ package ch.alpine.curios.fig;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.DensityPlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.noise.PerlinContinuousNoise;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.Scalar;
@@ -14,7 +15,8 @@ import ch.alpine.tensor.col.LinearColorDataGradient;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Clips;
 
-class DuneNoiseDemo implements ShowProvider {
+@ReflectionMarker
+class DuneNoiseDemo extends ShowManipulate {
   public static Scalar binOp(Scalar x, Scalar y) {
     double dx = x.number().doubleValue();
     double dy = y.number().doubleValue();

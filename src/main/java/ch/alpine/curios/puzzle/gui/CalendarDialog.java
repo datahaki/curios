@@ -9,10 +9,8 @@ import ch.alpine.bridge.fig.grd.AxisOption;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.fig.plt.StringPlot;
 import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
-import ch.alpine.bridge.pro.ShowProvider;
 import ch.alpine.curios.puzzle.CaesarPieces;
 import ch.alpine.curios.puzzle.CalendarBoard;
-import ch.alpine.curios.puzzle.CalendarBoards;
 import ch.alpine.curios.puzzle.PuzzlePiece;
 import ch.alpine.curios.puzzle.UbongoBoard;
 import ch.alpine.curios.puzzle.UbongoEntry;
@@ -24,12 +22,11 @@ import ch.alpine.tensor.ext.RomanNumeral;
 import ch.alpine.tensor.img.ImageResize;
 import ch.alpine.tensor.io.ImageFormat;
 
-record CalendarDialog(CalendarBoard calendarBoard, LocalDate localDate) implements ShowProvider {
+record CalendarDialog(CalendarBoard calendarBoard, LocalDate localDate) {
   static String pretty(LocalDate localDate) {
     return RomanNumeral.of(localDate.getYear()) + " " + localDate.getMonth() + " " + localDate.getDayOfMonth() + " " + localDate.getDayOfWeek();
   }
 
-  @Override
   public Show getShow() {
     UbongoBoard ubongoBoard = calendarBoard.of(localDate);
     List<PuzzlePiece> puzzlePieces = CaesarPieces.list();
@@ -45,9 +42,5 @@ record CalendarDialog(CalendarBoard calendarBoard, LocalDate localDate) implemen
     List<StringItem> list = calendarBoard.mapping().entrySet().stream().map(e -> StringItem.of(e.getKey(), e.getValue())).toList();
     show.add(StringPlot.of(list));
     return show;
-  }
-
-  static void main() {
-    new CalendarDialog(CalendarBoards.CAESAR.calendarBoard(), LocalDate.now()).runStandalone();
   }
 }

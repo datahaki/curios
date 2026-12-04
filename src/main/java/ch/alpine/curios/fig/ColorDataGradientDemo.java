@@ -3,7 +3,8 @@ package ch.alpine.curios.fig;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Flatten;
@@ -14,7 +15,8 @@ import ch.alpine.tensor.img.ImageResize;
 import ch.alpine.tensor.io.ImageFormat;
 import ch.alpine.tensor.sca.Clips;
 
-class ColorDataGradientDemo implements ShowProvider {
+@ReflectionMarker
+class ColorDataGradientDemo extends ShowManipulate {
   @Override
   public Show getShow() {
     Tensor domain = Subdivide.increasing(Clips.positive(1.0), 255).maps(Tensors::of);

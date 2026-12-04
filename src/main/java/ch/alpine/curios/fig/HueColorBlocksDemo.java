@@ -3,7 +3,8 @@ package ch.alpine.curios.fig;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Range;
@@ -11,10 +12,14 @@ import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.img.ImageResize;
 import ch.alpine.tensor.io.ImageFormat;
 
-class HueColorBlocksDemo implements ShowProvider {
+@ReflectionMarker
+class HueColorBlocksDemo extends ShowManipulate {
+  public Integer max = 10;
+  public Integer sep = 5;
+
   @Override
   public Show getShow() {
-    ColorDataIndexed colorDataIndexed = HueColorBlocks.of(10, 5);
+    ColorDataIndexed colorDataIndexed = HueColorBlocks.of(max, sep);
     Tensor tensor = Tensors.of(Range.of(0, colorDataIndexed.length())).maps(colorDataIndexed);
     Show show = new Show();
     show.add(ImagePlot.of(ImageFormat.of(tensor), ImageResize.DEGREE_0));

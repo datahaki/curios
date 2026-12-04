@@ -3,12 +3,14 @@ package ch.alpine.curios.fig;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.MatrixPlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.mat.GaussianMatrix;
 
-class GaussianMatrixDemo implements ShowProvider {
+@ReflectionMarker
+class GaussianMatrixDemo extends ShowManipulate {
   @Override
   public Show getShow() {
     Tensor tensor = GaussianMatrix.of(255);

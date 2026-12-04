@@ -4,12 +4,14 @@ package ch.alpine.curios.fig;
 import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.num.ShannonEntropy;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
-class ShannonEntropyDemo implements ShowProvider {
+@ReflectionMarker
+class ShannonEntropyDemo extends ShowManipulate {
   @Override
   public Show getShow() {
     Show show = new Show();
