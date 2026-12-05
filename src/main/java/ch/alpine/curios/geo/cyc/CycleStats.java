@@ -4,6 +4,7 @@ package ch.alpine.curios.geo.cyc;
 import java.util.List;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.Plot;
 import ch.alpine.bridge.pro.ShowManipulate;
@@ -40,6 +41,7 @@ class CycleStats extends ShowManipulate {
     List<RouteRecord> list = groupByDate //
         ? RouteDatabase.INSTANCE.groupByDate()
         : RouteDatabase.INSTANCE.routeRecords();
+    // ---
     Tensor samples = Tensor.of(list.stream() //
         .map(DataType.Distance.equals(dataType) ? r -> r.dist() : r -> r.updn()));
     switch (plotType) {
@@ -53,8 +55,19 @@ class CycleStats extends ShowManipulate {
       break;
     }
     case ScatterPlot: {
-      Tensor points = Tensor.of(list.stream().map(r -> Tensors.of(r.dist(), r.updn())));
-      show.add(ListPlot.of(points));
+      for (Splits splits : Splits.values()) {
+        Tensor points = Tensor.of(list.stream() //
+            .filter(splits::isInside) //
+            .map(r -> Tensors.of(r.dist(), r.updn())));
+        {
+          Showable showable = show.add(ListPlot.of(points));
+          showable.setLabel(splits.legend);
+        }
+        // {
+        // Tensor tensor = ConvexHull2D.of(points);
+        // show.add(PolygonPlot.of(tensor));
+        // }
+      }
       break;
     }
     }
