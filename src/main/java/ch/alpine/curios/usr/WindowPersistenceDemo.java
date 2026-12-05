@@ -1,7 +1,9 @@
+// code by chatgpt
 package ch.alpine.curios.usr;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
+import java.awt.Frame;
 import java.awt.Rectangle;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -11,6 +13,9 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
+
+import ch.alpine.bridge.awt.AwtUtil;
 
 public class WindowPersistenceDemo {
   private static final Preferences prefs = Preferences.userNodeForPackage(WindowPersistenceDemo.class);
@@ -25,7 +30,8 @@ public class WindowPersistenceDemo {
 
   private static void openWindow() {
     JFrame frame = new JFrame("Window Persistence Demo");
-    frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+    AwtUtil.ctrlW(frame);
+    frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     // Restore window size and position
     int x = prefs.getInt("windowX", DEFAULT_X);
     int y = prefs.getInt("windowY", DEFAULT_Y);
@@ -37,7 +43,7 @@ public class WindowPersistenceDemo {
     label.setFont(new Font("Arial", Font.PLAIN, 18));
     frame.add(label, BorderLayout.CENTER);
     // Restore maximized state
-    int state = prefs.getInt("windowState", JFrame.NORMAL);
+    int state = prefs.getInt("windowState", Frame.NORMAL);
     frame.setExtendedState(state);
     // Save window geometry when closing
     frame.addWindowListener(new WindowAdapter() {
@@ -54,7 +60,7 @@ public class WindowPersistenceDemo {
     int state = frame.getExtendedState();
     prefs.putInt("windowState", state);
     // Save geometry only when window is normal
-    if (state == JFrame.NORMAL) {
+    if (state == Frame.NORMAL) {
       Rectangle bounds = frame.getBounds();
       prefs.putInt("windowX", bounds.x);
       prefs.putInt("windowY", bounds.y);

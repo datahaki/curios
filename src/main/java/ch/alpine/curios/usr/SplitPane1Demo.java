@@ -1,4 +1,4 @@
-// code by jph
+// code by chatgpt
 package ch.alpine.curios.usr;
 
 import java.awt.BorderLayout;
@@ -6,7 +6,6 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.util.prefs.Preferences;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -18,9 +17,10 @@ import javax.swing.WindowConstants;
 import javax.swing.plaf.basic.BasicSplitPaneDivider;
 import javax.swing.plaf.basic.BasicSplitPaneUI;
 
+import ch.alpine.bridge.awt.AwtUtil;
+
 public class SplitPane1Demo {
   // Persistent preferences storage
-  private static final Preferences prefs = Preferences.userNodeForPackage(SplitPane1Demo.class);
   private static final String DIVIDER_LOCATION = "dividerLocation";
   private static final int DEFAULT_DIVIDER_LOCATION = 250;
 
@@ -30,6 +30,7 @@ public class SplitPane1Demo {
 
   private static void openFrame() {
     JFrame frame = new JFrame("JSplitPane Persistence Demo");
+    AwtUtil.ctrlW(frame);
     frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     // Left component
     JPanel leftPanel = new JPanel(new BorderLayout());
@@ -67,7 +68,7 @@ public class SplitPane1Demo {
     frame.addWindowListener(new WindowAdapter() {
       @Override
       public void windowOpened(WindowEvent e) {
-        int location = prefs.getInt(DIVIDER_LOCATION, DEFAULT_DIVIDER_LOCATION);
+        int location = StaticHelper.PREFERENCES.getInt(DIVIDER_LOCATION, DEFAULT_DIVIDER_LOCATION);
         splitPane.setDividerLocation(location);
       }
 
@@ -87,7 +88,7 @@ public class SplitPane1Demo {
   // Save divider position in persistent preferences
   private static void saveDividerLocation(JSplitPane splitPane) {
     int location = splitPane.getDividerLocation();
-    prefs.putInt(DIVIDER_LOCATION, location);
+    StaticHelper.PREFERENCES.putInt(DIVIDER_LOCATION, location);
     System.out.println("Saved divider location: " + location);
   }
 }

@@ -88,8 +88,9 @@ class MapViewer implements ManipulateProvider {
           TilePixel minitile = optional.orElseThrow();
           Graphics2D gfx = (Graphics2D) graphics.create(dimension.width - minilen - inset, 0, minilen, minilen);
           {
+            Shape clip = gfx.getClip();
             Shape shape = new Ellipse2D.Double(0, 0, minilen, minilen);
-            gfx.setClip(shape);
+            gfx.setClip(shape); // TODO need to cut with current clip
             minimap.setTilePixel(minitile);
             minimap.tileServer = geoComponent.tileServer;
             minimap.setSize(new Dimension(minilen, minilen));
@@ -104,7 +105,7 @@ class MapViewer implements ManipulateProvider {
               // TODO wrong
               gfx.drawRect(minilen / 2 - point.x, minilen / 2 - point.y, 2 * point.x, 2 * point.y);
             }
-            gfx.setClip(null);
+            gfx.setClip(clip);
             RenderQuality.setQuality(gfx);
             gfx.setColor(new Color(128, 128, 128, 128));
             gfx.setStroke(new BasicStroke(3f));
