@@ -22,8 +22,8 @@ import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
 import ch.alpine.bridge.fig.plt.StringPlot;
 import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
-import ch.alpine.bridge.geo.GeoComponent;
 import ch.alpine.bridge.geo.Sunpoint;
+import ch.alpine.bridge.geo.TileComponent;
 import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
@@ -53,7 +53,7 @@ class MapViewer implements ManipulateProvider {
   public Boolean axis_y = true;
   public final Twilight twilight = new Twilight();
   // ---
-  private final GeoComponent geoComponent = new GeoComponent() {
+  private final TileComponent geoComponent = new TileComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
@@ -83,40 +83,43 @@ class MapViewer implements ManipulateProvider {
       }
       if (4 < getTilePixel().tile().z() && minizoom != 0) {
         int inset = 50;
-        Optional<TilePixel> optional = getTilePixel().widIncr(-minizoom * 256, tileServer.z_max());
-        if (optional.isPresent()) {
-          TilePixel minitile = optional.orElseThrow();
-          Graphics2D gfx = (Graphics2D) graphics.create(dimension.width - minilen - inset, 0, minilen, minilen);
-          {
-            Shape clip = gfx.getClip();
-            Shape shape = new Ellipse2D.Double(0, 0, minilen, minilen);
-            gfx.setClip(shape); // TODO need to cut with current clip
-            minimap.setTilePixel(minitile);
-            minimap.tileServer = geoComponent.tileServer;
-            minimap.setSize(new Dimension(minilen, minilen));
-            minimap.printAll(gfx); // causes enforeBounds!
-            // minitile = minimap.getTilePixel();
-            Optional<TilePixel> zoomIncr = origin().widIncr(-minizoom * 256, tileServer.z_max());
-            if (zoomIncr.isPresent()) {
-              TilePixel zoom = zoomIncr.orElseThrow();
-              Point point = zoom.offsetTo(minitile);
-              gfx.setColor(new Color(0, 0, 0, 128));
-              gfx.setStroke(new BasicStroke());
-              // TODO wrong
-              gfx.drawRect(minilen / 2 - point.x, minilen / 2 - point.y, 2 * point.x, 2 * point.y);
+        int diamet = Math.min(minilen, dimension.width - inset);
+        if (5 < diamet) {
+          Optional<TilePixel> optional = getTilePixel().widIncr(-minizoom * 256, tileServer.z_max());
+          if (optional.isPresent()) {
+            TilePixel minitile = optional.orElseThrow();
+            Graphics2D gfx = (Graphics2D) graphics.create(dimension.width - diamet - inset, 0, diamet, diamet);
+            {
+              final Shape shape = new Ellipse2D.Double(0, 0, diamet, diamet);
+              Shape oldClip = gfx.getClip();
+              gfx.clip(shape); // intersection
+              minimap.setTilePixel(minitile);
+              minimap.tileServer = geoComponent.tileServer;
+              minimap.setSize(new Dimension(diamet, diamet));
+              minimap.printAll(gfx); // causes enforeBounds!
+              // minitile = minimap.getTilePixel();
+              Optional<TilePixel> zoomIncr = origin().widIncr(-minizoom * 256, tileServer.z_max());
+              if (zoomIncr.isPresent()) {
+                TilePixel zoom = zoomIncr.orElseThrow();
+                Point point = zoom.offsetTo(minitile);
+                gfx.setColor(new Color(0, 0, 0, 128));
+                gfx.setStroke(new BasicStroke());
+                // TODO wrong
+                gfx.drawRect(diamet / 2 - point.x, diamet / 2 - point.y, 2 * point.x, 2 * point.y);
+              }
+              gfx.setClip(oldClip);
+              RenderQuality.setQuality(gfx);
+              gfx.setColor(new Color(128, 128, 128, 128));
+              gfx.setStroke(new BasicStroke(3f));
+              gfx.draw(shape);
             }
-            gfx.setClip(clip);
-            RenderQuality.setQuality(gfx);
-            gfx.setColor(new Color(128, 128, 128, 128));
-            gfx.setStroke(new BasicStroke(3f));
-            gfx.draw(shape);
+            gfx.dispose();
           }
-          gfx.dispose();
         }
       }
     };
   };
-  private final GeoComponent minimap = new GeoComponent();
+  private final TileComponent minimap = new TileComponent();
   private final ResourceLocator resourceLocator = ResourceLocator.of(MapViewer.class);
   private final Path properties = resourceLocator.properties(MapParam.class);
   private final MapParam mapParam;

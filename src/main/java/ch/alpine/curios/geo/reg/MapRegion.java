@@ -20,7 +20,7 @@ import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
-import ch.alpine.bridge.geo.GeoComponent;
+import ch.alpine.bridge.geo.TileComponent;
 import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
@@ -51,7 +51,7 @@ class MapRegion implements ManipulateProvider {
   public String name = "name";
   public transient Fuse print = Fuse.init();
   // ---
-  private final GeoComponent geoComponent = new GeoComponent() {
+  private final TileComponent geoComponent = new TileComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       Show show = Shows.undecorated(new Show());
