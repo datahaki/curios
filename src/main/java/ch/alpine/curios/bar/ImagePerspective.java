@@ -6,8 +6,8 @@ import java.awt.image.BufferedImage;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.img.ImageResize;
@@ -32,7 +32,7 @@ public enum ImagePerspective {
 
     public Format(Tensor points, long pixels) {
       Tensor mean = Mean.of(points);
-      Tensor of = Slash.of(points, r -> r.subtract(mean));
+      Tensor of = TensorMap.of(r -> r.subtract(mean), points);
       values = SingularValueDecomposition.of(of).values();
       box = CoordinateBounds.of(points);
       boolean s1 = Scalars.lessEquals(box.clip(0).length(), box.clip(1).length());
@@ -67,7 +67,7 @@ public enum ImagePerspective {
         Ceiling.intValueExact(RealScalar.of(w).multiply(factor)) + 1, //
         Ceiling.intValueExact(RealScalar.of(h).multiply(factor)) + 1));
     Tensor sft = Tensors.vectorInt(y, x).negate();
-    Tensor pnu = Slash.of(points, sft::add).multiply(factor);
+    Tensor pnu = TensorMap.of(sft::add, points).multiply(factor);
     return ImageFormat.of(rectify(resized, pnu, format.w(), format.h()));
   }
 

@@ -48,7 +48,7 @@ public class WindowPersistenceDemo {
     // Save window geometry when closing
     frame.addWindowListener(new WindowAdapter() {
       @Override
-      public void windowClosing(WindowEvent e) {
+      public void windowClosed(WindowEvent e) {
         saveWindowState(frame);
       }
     });

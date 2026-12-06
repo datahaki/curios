@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.curios.geo.cyc;
 
 import java.time.Month;

@@ -5,8 +5,8 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.api.GeoPosition;
 import ch.alpine.sophus.hs.s.SnManifold;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.AdjacentReduce;
 import ch.alpine.tensor.alg.Drop;
@@ -28,7 +28,7 @@ public class GeoPath {
 
   public Scalar distance() {
     TensorUnaryOperator tuo = GeoPosition::of;
-    Tensor tensor = Slash.of(pathSeq, tuo);
+    Tensor tensor = TensorMap.of(tuo, pathSeq);
     SnManifold snManifold = SnManifold.INSTANCE;
     AdjacentReduce adjacentReduce = new AdjacentReduce((p, q) -> snManifold.bilinearForm(p).norm(snManifold.tangentSpace(p).log(q)));
     Tensor parts = adjacentReduce.apply(tensor);

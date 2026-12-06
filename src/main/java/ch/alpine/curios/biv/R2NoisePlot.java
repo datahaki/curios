@@ -10,7 +10,7 @@ import ch.alpine.sophis.noise.SimplexContinuousNoise;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.num.Boole;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Clip;
@@ -39,7 +39,7 @@ class R2NoisePlot extends DensityPlotProvider {
 
   @Override
   public Scalar apply(Scalar x, Scalar y) {
-    return Boole.of(Scalars.lessThan(thresh, noiseType.func.apply(Unprotect.byRef(x, y))));
+    return Boole.of(Scalars.lessThan(thresh, noiseType.func.apply(Tensors.byRef(x, y))));
   }
 
   @Override

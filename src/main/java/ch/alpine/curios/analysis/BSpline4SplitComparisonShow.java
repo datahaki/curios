@@ -9,7 +9,6 @@ import ch.alpine.sophus.lie.rn.RGroup;
 import ch.alpine.sophus.lie.se2.Se2CoveringGroup;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.ext.ArgMin;
@@ -52,7 +51,7 @@ enum BSpline4SplitComparisonShow {
       final Tensor p = RandomVariate.of(distribution, 3);
       final Tensor q = RandomVariate.of(distribution, 3);
       final Tensor r = RandomVariate.of(distribution, 3);
-      final Tensor sequence = Unprotect.byRef(p, q, r);
+      final Tensor sequence = Tensors.byRef(p, q, r);
       {
         Tensor m = biinvariantMean.mean(sequence, weights_lo);
         Tensor m1 = d1.lo(p, q, r);

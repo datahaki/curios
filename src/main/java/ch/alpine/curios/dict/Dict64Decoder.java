@@ -1,4 +1,4 @@
-// code by jph
+// code by chatgpt, jph
 package ch.alpine.curios.dict;
 
 import java.util.HashMap;

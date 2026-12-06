@@ -17,8 +17,8 @@ import ch.alpine.sophus.lie.MatrixAlgebra;
 import ch.alpine.sophus.lie.se.SeNGroup;
 import ch.alpine.sophus.lie.sl.SlNGroup;
 import ch.alpine.sophus.lie.so.SoNGroup;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Accumulate;
 import ch.alpine.tensor.alg.Range;
@@ -54,7 +54,7 @@ class BchConvergenceShow implements ManipulateProvider {
     Tensor Y = matrixAlgebra.toMatrix(y);
     Tensor Z = MatrixLog.of(MatrixExp.of(X).dot(MatrixExp.of(Y)));
     Tensor ref = matrixAlgebra.toVector(Z);
-    return Slash.of(Accumulate.of(series), val -> FrobeniusNorm.between(val, ref));
+    return TensorMap.of(val -> FrobeniusNorm.between(val, ref), Accumulate.of(series));
   }
 
   @Override

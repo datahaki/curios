@@ -6,7 +6,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Stream;
 
-public class DictCollection {
+class DictCollection {
   private final List<Dict> list;
 
   public DictCollection(List<Dict> list) {

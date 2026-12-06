@@ -6,8 +6,8 @@ import java.util.List;
 
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Ordering;
-import ch.alpine.tensor.alg.TensorMap;
 import ch.alpine.tensor.num.Boole;
 import ch.alpine.tensor.red.Total;
 
