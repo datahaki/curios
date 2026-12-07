@@ -82,6 +82,10 @@ class Dict {
     return map.keySet();
   }
 
+  public Stream<String> keySet_stream() {
+    return map.keySet().stream();
+  }
+
   @Override
   public String toString() {
     return MathematicaFormat.concise(name, map.size());

@@ -19,7 +19,7 @@ class DictDiscoveryTest {
     List<Dict> list = DictDiscovery.of(root).filter("").toList();
     for (Dict dict : list) {
       IO.println("\n\n" + dict + " -------------");
-      dict.keySet().stream().limit(10).forEach(IO::println);
+      dict.keySet_stream().limit(10).forEach(IO::println);
     }
   }
 }
