@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.dict;
+package ch.alpine.bridge.dict;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -10,7 +10,7 @@ import java.util.List;
 
 import ch.alpine.tensor.ext.HomeDirectory;
 
-class DictDiscovery {
+public class DictDiscovery {
   public static DictCollection of(Path root) {
     return new DictCollection(new DictDiscovery(root).list);
   }
@@ -40,7 +40,7 @@ class DictDiscovery {
     List<Dict> list = of(root).filter("").toList();
     for (Dict dict : list) {
       IO.println("\n\n" + dict + " -------------");
-      dict.keySet().stream().limit(10).forEach(IO::println);
+      dict.keySet_stream().limit(10).forEach(IO::println);
     }
   }
 }

@@ -1,10 +1,10 @@
 // code by jph
-package ch.alpine.curios.dict;
+package ch.alpine.bridge.dict;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-class StringMatcher {
+public class StringMatcher {
   ;
   public static void stream(Matcher matcher, MatchWrap matchWrap) {
     int pos = 0;

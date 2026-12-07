@@ -11,6 +11,8 @@ import java.util.stream.Collectors;
 
 import javax.swing.JTextPane;
 
+import ch.alpine.bridge.dict.Dict;
+import ch.alpine.bridge.dict.DictDiscovery;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
@@ -46,7 +48,7 @@ class Quiz implements ManipulateProvider {
 
   static void main() throws IOException {
     Path root = HomeDirectory.Database.resolve("freedict");
-    Dict dict = Dict.of(root.resolve("freedict-eng-spa-2025.11.23.dictd", "eng-spa", "eng-spa.index"));
+    Dict dict = DictDiscovery.of(root).filter("eng-spa").findFirst().orElseThrow();
     List<String> list = Files.lines(HomeDirectory.Database.resolve("500_english.vector")) //
         .filter(entry -> dict.lookup(entry.toLowerCase()).count() > 0) //
         .toList();

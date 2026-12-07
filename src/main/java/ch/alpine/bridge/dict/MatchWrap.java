@@ -1,9 +1,9 @@
 // code by jph
-package ch.alpine.curios.dict;
+package ch.alpine.bridge.dict;
 
 import java.util.regex.Matcher;
 
-interface MatchWrap {
+public interface MatchWrap {
   void handle(Matcher matcher);
 
   void handle(int beg, int end);

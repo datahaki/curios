@@ -17,6 +17,8 @@ import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class ColorDataGradientDemo extends ShowManipulate {
+  public ImageResize imageResize = ImageResize.DEGREE_0;
+
   @Override
   public Show getShow() {
     Tensor domain = Subdivide.increasing(Clips.positive(1.0), 255).maps(Tensors::of);
@@ -25,7 +27,7 @@ class ColorDataGradientDemo extends ShowManipulate {
       result.append(ImageResize.nearest(Transpose.of(domain.maps(colorDataGradients)), 1, 1));
     Tensor image = Flatten.of(result, 1);
     Show show = new Show();
-    show.add(ImagePlot.of(ImageFormat.of(image)));
+    show.add(ImagePlot.of(ImageFormat.of(image), imageResize));
     show.setAspectRatioMaxFit();
     return show;
   }

@@ -12,7 +12,6 @@ import ch.alpine.bridge.io.FileNames;
 import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.ext.PathName;
 
-// TODO ignore interfaces! use class discovery?
 class MainTestSync {
   static class JavaIndex {
     private final Path root;
@@ -78,7 +77,7 @@ class MainTestSync {
     // IO.println(cls);
     // }
     // });
-    Path path = HomeDirectory.Projects.resolve("subare");
+    Path path = HomeDirectory.Projects.resolve("sophus");
     MainTestSync mainTestSync = new MainTestSync(path);
     mainTestSync.showMissingTests();
     IO.println("---");

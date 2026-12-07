@@ -4,6 +4,7 @@ package ch.alpine.curios.col;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ImagePlot;
+import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
@@ -15,6 +16,7 @@ import ch.alpine.tensor.io.ImageFormat;
 @ReflectionMarker
 class HueColorBlocksDemo extends ShowManipulate {
   public Integer max = 10;
+  @FieldClip(min = "1", max = "10")
   public Integer sep = 5;
 
   @Override
