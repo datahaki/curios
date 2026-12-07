@@ -1,14 +1,12 @@
 // code by jph
 package ch.alpine.curios.col;
 
-import java.awt.Container;
 import java.util.Optional;
 
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
@@ -21,11 +19,12 @@ import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
-class ColorDataGradientsPlot implements ManipulateProvider {
+class ColorDataGradientsPlot extends ShowManipulate {
   public ColorDataGradients colorDataGradients = ColorDataGradients.CLASSIC;
+  public Boolean lines = true;
 
   @Override
-  public Container getContainer() {
+  protected Show getShow() {
     Show show = new Show(ColorDataLists._109.strict().deriveWithAlpha(192));
     Optional<Tensor> optional = colorDataGradients.queryTableRgba();
     int width = optional.map(Tensor::length).orElse(256) - 1;
@@ -35,12 +34,14 @@ class ColorDataGradientsPlot implements ManipulateProvider {
     if (optional.isPresent()) {
       Tensor rgba = optional.orElseThrow();
       show.setShowLabel(colorDataGradients.toString());
-      Tensor xs = Range.of(0, rgba.length());
-      show.add(ListLinePlot.of(xs, rgba.get(Tensor.ALL, 0))).setLabel("red");
-      show.add(ListLinePlot.of(xs, rgba.get(Tensor.ALL, 1))).setLabel("green");
-      show.add(ListLinePlot.of(xs, rgba.get(Tensor.ALL, 2))).setLabel("blue");
+      if (lines) {
+        Tensor xs = Range.of(0, rgba.length());
+        show.add(ListLinePlot.of(xs, rgba.get(Tensor.ALL, 0))).setLabel("red");
+        show.add(ListLinePlot.of(xs, rgba.get(Tensor.ALL, 1))).setLabel("green");
+        show.add(ListLinePlot.of(xs, rgba.get(Tensor.ALL, 2))).setLabel("blue");
+      }
     }
-    return ShowGridComponent.of(show);
+    return show;
   }
 
   static void main() {

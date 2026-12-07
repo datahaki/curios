@@ -4,10 +4,10 @@ package ch.alpine.curios.geo.cyc;
 import java.util.List;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;

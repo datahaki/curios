@@ -5,9 +5,9 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.ListPlot;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;

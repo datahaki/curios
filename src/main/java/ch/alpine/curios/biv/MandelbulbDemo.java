@@ -1,14 +1,9 @@
 // code by jph
 package ch.alpine.curios.biv;
 
-import java.util.List;
-
-import javax.swing.JComponent;
-
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.DensityPlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -27,7 +22,7 @@ import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
-class MandelbulbDemo implements ManipulateProvider {
+class MandelbulbDemo extends ShowManipulate {
   private static final CoordinateBoundingBox CBB = CoordinateBoundingBox.of(Clips.absolute(1), Clips.absolute(1));
   private static final Scalar THRESHOLD = RealScalar.of(5.0);
   public Boolean snapToInt = false;
@@ -43,7 +38,7 @@ class MandelbulbDemo implements ManipulateProvider {
   public ColorDataGradients cdg = ColorDataGradients.CLASSIC;
 
   @Override
-  public JComponent getContainer() {
+  protected Show getShow() {
     Scalar exp = snapToInt ? Round.FUNCTION.apply(exponent) : exponent;
     ScalarBinaryOperator sbo = (re, im) -> {
       Tensor c = Tensors.of(re, im, z);
@@ -57,7 +52,7 @@ class MandelbulbDemo implements ManipulateProvider {
     };
     Show show = new Show();
     show.add(DensityPlot.of(sbo, CBB, cdg));
-    return ShowGridComponent.of(List.of(show));
+    return show;
   }
 
   static void main() {

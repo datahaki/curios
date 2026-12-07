@@ -53,7 +53,7 @@ class MapViewer implements ManipulateProvider {
   public Boolean axis_y = true;
   public final Twilight twilight = new Twilight();
   // ---
-  private final TileComponent geoComponent = new TileComponent() {
+  private final TileComponent tileComponent = new TileComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
@@ -94,7 +94,7 @@ class MapViewer implements ManipulateProvider {
               Shape oldClip = gfx.getClip();
               gfx.clip(shape); // intersection
               minimap.setTilePixel(minitile);
-              minimap.tileServer = geoComponent.tileServer;
+              minimap.tileServer = tileComponent.tileServer;
               minimap.setSize(new Dimension(diamet, diamet));
               minimap.printAll(gfx); // causes enforeBounds!
               // minitile = minimap.getTilePixel();
@@ -126,25 +126,25 @@ class MapViewer implements ManipulateProvider {
 
   public MapViewer() {
     mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
-    geoComponent.setTilePixel(mapParam.load());
-    geoComponent.axis_x = false;
-    geoComponent.axis_y = false;
+    tileComponent.setTilePixel(mapParam.load());
+    tileComponent.axis_x = false;
+    tileComponent.axis_y = false;
   }
 
   @Override
   public Container getContainer() {
     // GeoGraphics.DEBUG.set(true);
-    geoComponent.tileServer = tileServers;
-    geoComponent.axis_x = axis_x;
-    geoComponent.axis_y = axis_y;
-    return geoComponent;
+    tileComponent.tileServer = tileServers;
+    tileComponent.axis_x = axis_x;
+    tileComponent.axis_y = axis_y;
+    return tileComponent;
   }
 
   @Override
   public void windowClosed() {
     // FIXME This design is bad if multiple viewers are using the static queue!!!!
-    geoComponent.tileServer.tileImageCache().clearQueue();
-    mapParam.save(geoComponent.getTilePixel());
+    tileComponent.tileServer.tileImageCache().clearQueue();
+    mapParam.save(tileComponent.getTilePixel());
     ObjectProperties.trySave(mapParam, properties);
   }
 

@@ -2,16 +2,14 @@
 package ch.alpine.curios.opt;
 
 import java.awt.Color;
-import java.awt.Container;
 
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.DensityPlot;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.VectorPlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
@@ -22,7 +20,7 @@ import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
-class RosenbrockDemo implements ManipulateProvider {
+class RosenbrockDemo extends ShowManipulate {
   public Tensor start = Tensors.vector(-2, 1);
   public Scalar tolerance = RealScalar.of(1E-8);
   public Integer max_epochs = 2000;
@@ -64,7 +62,7 @@ class RosenbrockDemo implements ManipulateProvider {
   }
 
   @Override
-  public Container getContainer() {
+  protected Show getShow() {
     Show show = new Show();
     show.setShowLabel(getClass().getSimpleName());
     {
@@ -110,7 +108,7 @@ class RosenbrockDemo implements ManipulateProvider {
         stringBuilder.append("(Adam: fail) ");
       }
     show.setShowLabel(stringBuilder.toString());
-    return ShowGridComponent.of(show);
+    return show;
   }
 
   static void main() {

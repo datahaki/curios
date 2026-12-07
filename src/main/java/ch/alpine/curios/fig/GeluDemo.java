@@ -2,8 +2,8 @@
 package ch.alpine.curios.fig;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;

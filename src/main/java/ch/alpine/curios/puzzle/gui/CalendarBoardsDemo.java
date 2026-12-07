@@ -4,7 +4,7 @@ package ch.alpine.curios.puzzle.gui;
 import java.time.LocalDate;
 
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.curios.puzzle.CalendarBoards;
 

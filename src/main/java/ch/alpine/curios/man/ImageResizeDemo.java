@@ -24,6 +24,17 @@ public class ImageResizeDemo implements ManipulateProvider {
   @FieldSlider
   @FieldClip(min = "0.1", max = "5")
   public Scalar magnify = RealScalar.of(1);
+  private final JComponent jComponent = new JComponent() {
+    @Override
+    protected void paintComponent(Graphics graphics) {
+      int piy = 0;
+      for (ImageResize imageResize : ImageResize.values()) {
+        BufferedImage bufferedImage = map.get(imageResize).getScaledInstance(imageResize, magnify);
+        graphics.drawImage(bufferedImage, 0, piy, null);
+        piy += bufferedImage.getHeight();
+      }
+    }
+  };
 
   public ImageResizeDemo() {
     BufferedImage bufferedImage = ResourceData.bufferedImage("ch/alpine/curios/man/vehicle_c.png");
@@ -33,17 +44,7 @@ public class ImageResizeDemo implements ManipulateProvider {
 
   @Override
   public JComponent getContainer() {
-    return new JComponent() {
-      @Override
-      protected void paintComponent(Graphics graphics) {
-        int piy = 0;
-        for (ImageResize imageResize : ImageResize.values()) {
-          BufferedImage bufferedImage = map.get(imageResize).getScaledInstance(imageResize, magnify);
-          graphics.drawImage(bufferedImage, 0, piy, null);
-          piy += bufferedImage.getHeight();
-        }
-      }
-    };
+    return jComponent;
   }
 
   static void main() {

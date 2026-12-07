@@ -1,15 +1,15 @@
 // code by jph
 package ch.alpine.curios.geo.reg;
 
+import java.awt.Container;
 import java.util.LinkedList;
 import java.util.List;
 
-import javax.swing.JDialog;
-
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowWindow;
+import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.curios.geo.GeoBoundaries;
 import ch.alpine.curios.geo.reg.RegionTiles.LevelSet;
 import ch.alpine.sophis.crv.d2.PolygonArea;
@@ -21,9 +21,9 @@ import ch.alpine.tensor.pdf.PDF;
 import ch.alpine.tensor.pdf.c.HistogramDistribution;
 import ch.alpine.tensor.sca.Abs;
 
-enum RegionTilesDemo {
-  ;
-  static void main() {
+class RegionTilesDemo implements ManipulateProvider {
+  @Override
+  public Container getContainer() {
     Tensor all = GeoBoundaries.INSTANCE.cache_apply("Albania");
     Integers.requireEquals(all.length(), 1);
     RegionTiles regionLoad = new RegionTiles(all, 13);
@@ -48,8 +48,10 @@ enum RegionTilesDemo {
           }
         }
       }
-    JDialog jDialog = ShowWindow.asDialog(list);
-    jDialog.setBounds(100, 100, 500, 500);
-    jDialog.setVisible(true);
+    return ShowGridComponent.of(list);
+  }
+
+  static void main() {
+    new RegionTilesDemo().runStandalone();
   }
 }

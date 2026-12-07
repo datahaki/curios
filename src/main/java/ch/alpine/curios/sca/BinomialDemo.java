@@ -1,12 +1,9 @@
 // code by jph
 package ch.alpine.curios.sca;
 
-import java.awt.Container;
-
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.MatrixPlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
@@ -19,13 +16,13 @@ import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.num.GaussScalar;
 
 @ReflectionMarker
-class BinomialDemo implements ManipulateProvider {
+class BinomialDemo extends ShowManipulate {
   @FieldSelectionArray({ "251", "653", "997" })
   public Integer prime = 251;
   public ColorDataGradients cdg = ColorDataGradients.CLASSIC;
 
   @Override
-  public Container getContainer() {
+  protected Show getShow() {
     Tensor tensor = Array.zeros(prime + 1, prime + 1);
     for (int i = 1; i < prime; ++i) {
       Scalar n = GaussScalar.of(i, prime);
@@ -35,7 +32,7 @@ class BinomialDemo implements ManipulateProvider {
     }
     Show show = new Show();
     show.add(MatrixPlot.of(tensor, cdg));
-    return ShowGridComponent.of(show);
+    return show;
   }
 
   static Tensor row(Scalar n) {

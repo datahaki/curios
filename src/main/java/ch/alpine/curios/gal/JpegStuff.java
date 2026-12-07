@@ -11,9 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.pro.ShowWindow;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
@@ -77,7 +77,7 @@ class JpegStuff implements ManipulateProvider {
     } catch (Exception e) {
       e.printStackTrace();
     }
-    return ShowWindow.createContainer(list);
+    return ShowGridComponent.of(list);
   }
 
   static void main() {

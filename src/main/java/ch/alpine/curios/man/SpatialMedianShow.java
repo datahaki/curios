@@ -2,17 +2,15 @@
 package ch.alpine.curios.man;
 
 import java.awt.Color;
-import java.awt.Container;
 import java.util.Optional;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.DensityPlot;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.ListPlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.fit.WeiszfeldMethod;
 import ch.alpine.tensor.Scalar;
@@ -27,7 +25,7 @@ import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
-class SpatialMedianShow implements ManipulateProvider {
+class SpatialMedianShow extends ShowManipulate {
   public Integer seed = 30;
   public ColorDataGradients cdg = ColorDataGradients.NEON;
   public Color colorP = Color.BLACK;
@@ -42,7 +40,7 @@ class SpatialMedianShow implements ManipulateProvider {
   }
 
   @Override
-  public Container getContainer() {
+  protected Show getShow() {
     Show show = new Show();
     RandomGenerator randomGenerator = new Random(seed);
     CoordinateBoundingBox cbb = CoordinateBoundingBox.of(Clips.unit(), Clips.unit());
@@ -57,7 +55,7 @@ class SpatialMedianShow implements ManipulateProvider {
       show.add(ListPlot.of(points)).setColor(colorP);
       show.add(ListPlot.of(Tensors.of(solution))).setColor(colorM);
     }
-    return ShowGridComponent.of(show);
+    return show;
   }
 
   static void main() {

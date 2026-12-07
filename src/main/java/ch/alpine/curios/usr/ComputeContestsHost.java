@@ -1,14 +1,11 @@
 // code by jph1
 package ch.alpine.curios.usr;
 
-import java.awt.Container;
-
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.math.SI;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
@@ -22,13 +19,13 @@ import ch.alpine.tensor.red.Total;
 import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
-class ComputeContestsHost implements ManipulateProvider {
+class ComputeContestsHost extends ShowManipulate {
   public ComputeContests computeContests = ComputeContests.MAT_VEC;
   @FieldSelectionArray({ "2[s]", "5[s]", "10[s]" })
   public Scalar timeout = Quantity.of(2, "s");
 
   @Override
-  public Container getContainer() {
+  protected Show getShow() {
     Tensor t_ser = Tensors.empty();
     Tensor t_par = Tensors.empty();
     Timing timing = Timing.started();
@@ -56,7 +53,7 @@ class ComputeContestsHost implements ManipulateProvider {
       Tensor rat2 = SI.PERCENT.unitConvert(t2.divide(t1)).maps(Round._2);
       show.setShowLabel(computeContests.toString() + " " + rat1 + " " + rat2);
     }
-    return ShowGridComponent.of(show);
+    return show;
   }
 
   static void main() {

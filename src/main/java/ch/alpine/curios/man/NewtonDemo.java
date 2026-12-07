@@ -1,14 +1,9 @@
 // code by jph
 package ch.alpine.curios.man;
 
-import java.util.List;
-
-import javax.swing.JComponent;
-
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.DensityPlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Complex;
@@ -24,20 +19,20 @@ import ch.alpine.tensor.sca.Clips;
 
 /** inspired by Mathematica's documentation of Gamma */
 @ReflectionMarker
-public class NewtonDemo implements ManipulateProvider {
+public class NewtonDemo extends ShowManipulate {
   @FieldClip(min = "1", max = "5")
   public Integer depth = 2;
   public Tensor coeffs = Tensors.vector(1, 5, 0, 1);
   public ColorDataGradients cdg = ColorDataGradients.PARULA;
 
   @Override
-  public JComponent getContainer() {
+  protected Show getShow() {
     Show show = new Show();
     ScalarUnaryOperator scalarUnaryOperator = NewtonScalarMethod.polynomial(coeffs).iteration;
     ScalarBinaryOperator sbo = (re, im) -> Arg.FUNCTION.apply(Nest.of(scalarUnaryOperator, Complex.of(re, im), depth));
     CoordinateBoundingBox cbb = CoordinateBoundingBox.of(Clips.absolute(2.0), Clips.absolute(2.0));
     show.add(DensityPlot.of(sbo, cbb, cdg));
-    return ShowGridComponent.of(List.of(show));
+    return show;
   }
 
   static void main() {

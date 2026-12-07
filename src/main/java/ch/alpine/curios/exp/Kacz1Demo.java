@@ -5,8 +5,9 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ListPlot;
-import ch.alpine.bridge.pro.ShowWindow;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -17,9 +18,10 @@ import ch.alpine.tensor.nrm.Vector2Norm;
 import ch.alpine.tensor.sca.N;
 import ch.alpine.tensor.sca.exp.Log10;
 
-public enum Kacz1Demo {
-  ;
-  static void main() {
+@ReflectionMarker
+class Kacz1Demo extends ShowManipulate {
+  @Override
+  protected Show getShow() {
     Tensor matrix = Tensors.fromString("{{3,2},{2,4}}");
     Tensor b = Tensors.vector(4, 7);
     Tensor sol = LinearSolve.of(matrix, b);
@@ -50,6 +52,10 @@ public enum Kacz1Demo {
       points.set(Log10.FUNCTION, Tensor.ALL, 1);
       show.add(ListPlot.of(points)).setLabel("random");
     }
-    ShowWindow.asDialog(show);
+    return show;
+  }
+
+  static void main() {
+    new Kacz1Demo().runStandalone();
   }
 }

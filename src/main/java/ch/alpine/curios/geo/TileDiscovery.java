@@ -16,12 +16,12 @@ import java.util.Set;
 import javax.swing.SwingUtilities;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.geo.Tile;
 import ch.alpine.bridge.geo.TileImageCache;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.math.SI;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;

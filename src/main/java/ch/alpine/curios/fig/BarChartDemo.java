@@ -6,9 +6,9 @@ import java.util.Random;
 
 import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.BarChart;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Scalar;

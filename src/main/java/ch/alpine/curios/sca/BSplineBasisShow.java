@@ -2,9 +2,9 @@
 package ch.alpine.curios.sca;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.itp.BSplineBasis;

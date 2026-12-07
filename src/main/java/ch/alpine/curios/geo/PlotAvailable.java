@@ -7,11 +7,11 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.geo.Tile;
 import ch.alpine.bridge.geo.TileImageCache;
 import ch.alpine.bridge.geo.TileServers;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker

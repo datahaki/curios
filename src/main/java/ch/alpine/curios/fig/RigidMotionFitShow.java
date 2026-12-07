@@ -4,12 +4,9 @@ package ch.alpine.curios.fig;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
-import javax.swing.JComponent;
-
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ArrayPlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.fit.RigidMotionFit;
 import ch.alpine.sophus.lie.so2.ArcTan2D;
@@ -27,17 +24,13 @@ import ch.alpine.tensor.pdf.c.NormalDistribution;
 import ch.alpine.tensor.red.Mean;
 
 @ReflectionMarker
-public class RigidMotionFitShow implements ManipulateProvider {
+public class RigidMotionFitShow extends ShowManipulate {
   public Integer seed = 13;
   public Integer n = 4;
   public Integer res = 64;
   public ColorDataGradients cdg = ColorDataGradients.CLASSIC;
 
   @Override
-  public JComponent getContainer() {
-    return ShowGridComponent.of(getShow());
-  }
-
   public Show getShow() {
     RandomGenerator randomGenerator = new Random(seed);
     Distribution distribution = NormalDistribution.standard();

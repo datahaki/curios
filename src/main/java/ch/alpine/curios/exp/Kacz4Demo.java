@@ -2,8 +2,9 @@
 package ch.alpine.curios.exp;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ListPlot;
-import ch.alpine.bridge.pro.ShowWindow;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -17,9 +18,10 @@ import ch.alpine.tensor.pdf.c.UniformDistribution;
 import ch.alpine.tensor.sca.N;
 import ch.alpine.tensor.sca.exp.Log10;
 
-public enum Kacz4Demo {
-  ;
-  static void main() {
+@ReflectionMarker
+class Kacz4Demo extends ShowManipulate {
+  @Override
+  protected Show getShow() {
     Distribution distribution = UniformDistribution.of(-2, 2);
     int n = 3;
     Tensor matrix = RandomVariate.of(distribution, n, n + 100);
@@ -40,6 +42,10 @@ public enum Kacz4Demo {
       points.set(Log10.FUNCTION, Tensor.ALL, 1);
       show.add(ListPlot.of(points)).setLabel("ordered");
     }
-    ShowWindow.asDialog(show);
+    return show;
+  }
+
+  static void main() {
+    new Kacz4Demo().runStandalone();
   }
 }

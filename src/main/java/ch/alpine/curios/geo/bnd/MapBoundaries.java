@@ -9,9 +9,6 @@ import java.awt.event.MouseEvent;
 import java.nio.file.Path;
 import java.util.Objects;
 
-import javax.swing.JDialog;
-import javax.swing.SwingUtilities;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.Point;
@@ -20,6 +17,7 @@ import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.fig.Shows;
@@ -30,7 +28,6 @@ import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.pro.ShowWindow;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.bridge.util.Fuse;
@@ -52,7 +49,7 @@ class MapBoundaries implements ManipulateProvider {
   public Integer depth = 6;
   public transient Fuse load = Fuse.init();
   // ---
-  private final TileComponent geoComponent = new TileComponent() {
+  private final TileComponent tileComponent = new TileComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
@@ -74,13 +71,9 @@ class MapBoundaries implements ManipulateProvider {
           Tensor all = GeoBoundaries.INSTANCE.cache_apply(boundariesParam.country);
           if (Objects.nonNull(all)) {
             RegionTiles regionTiles = new RegionTiles(all, depth);
-            {
-              JDialog jDialog = ShowWindow.asDialog(regionTiles.shows());
-              jDialog.setBounds(100, 100, 500, 500);
-              SwingUtilities.invokeLater(() -> jDialog.setVisible(true));
-            }
+            ShowGridComponent.asJFrame(regionTiles.shows());
             if (download)
-              regionTiles.stream().forEach(geoComponent.tileServer.tileImageCache()::getTile);
+              regionTiles.stream().forEach(tileComponent.tileServer.tileImageCache()::getTile);
           }
         }).start();
       }
@@ -91,14 +84,14 @@ class MapBoundaries implements ManipulateProvider {
   private final MapParam mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
 
   public MapBoundaries() {
-    geoComponent.setTilePixel(mapParam.load());
+    tileComponent.setTilePixel(mapParam.load());
     LazyMouseListener lml = new LazyMouseListener() {
       @Override
       public void lazyClicked(MouseEvent mouseEvent) {
         int button = mouseEvent.getButton();
         switch (button) {
         case 1:
-          TilePixel tilePixel = geoComponent.fromPoint(mouseEvent.getPoint());
+          TilePixel tilePixel = tileComponent.fromPoint(mouseEvent.getPoint());
           Tensor lon_lat = tilePixel.lon_lat_center();
           GeometryFactory gf = new GeometryFactory();
           ScalarUnaryOperator suo = SI.DEGREES.quantityMagnitude();
@@ -107,24 +100,24 @@ class MapBoundaries implements ManipulateProvider {
               suo.apply(lon_lat.Get(1)).number().doubleValue());
           Point point = gf.createPoint(cd);
           boundariesParam.country = GeoBoundaries.INSTANCE.inside(point);
-          geoComponent.repaint();
+          tileComponent.repaint();
           break;
         }
       }
     };
-    new LazyMouse(lml).attachTo(geoComponent);
+    new LazyMouse(lml).attachTo(tileComponent);
   }
 
   @Override
   public Container getContainer() {
-    geoComponent.tileServer = tileServers;
-    return geoComponent;
+    tileComponent.tileServer = tileServers;
+    return tileComponent;
   }
 
   @Override
   public void windowClosed() {
-    geoComponent.tileServer.tileImageCache().clearQueue();
-    mapParam.save(geoComponent.getTilePixel());
+    tileComponent.tileServer.tileImageCache().clearQueue();
+    mapParam.save(tileComponent.getTilePixel());
     ObjectProperties.trySave(mapParam, properties);
   }
 

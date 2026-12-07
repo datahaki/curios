@@ -1,25 +1,25 @@
 // code by jph
 package ch.alpine.curios.gal;
 
-import java.awt.Window;
+import java.awt.Container;
 import java.util.LinkedList;
 import java.util.List;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowWindow;
-import ch.alpine.bridge.pro.WindowProvider;
+import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.ply.Chebyshev;
 
-enum ChebyshevUTDemo implements WindowProvider {
-  INSTANCE;
-
+@ReflectionMarker
+class ChebyshevUTDemo implements ManipulateProvider {
   @Override
-  public Window getWindow() {
+  public Container getContainer() {
     LookAndFeels.autoDetect();
     List<Show> list = new LinkedList<>();
     for (Chebyshev chebyshev : Chebyshev.values()) {
@@ -32,10 +32,10 @@ enum ChebyshevUTDemo implements WindowProvider {
       }
       list.add(show);
     }
-    return ShowWindow.asFrame(list);
+    return ShowGridComponent.of(list);
   }
 
   static void main() {
-    INSTANCE.runStandalone();
+    new ChebyshevUTDemo().runStandalone();
   }
 }

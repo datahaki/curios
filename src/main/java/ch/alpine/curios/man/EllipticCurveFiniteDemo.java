@@ -1,12 +1,9 @@
 // code by jph
 package ch.alpine.curios.man;
 
-import javax.swing.JComponent;
-
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ListPlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Scalar;
@@ -19,14 +16,14 @@ import ch.alpine.tensor.mat.UpperEvaluation;
 import ch.alpine.tensor.num.GaussScalar;
 
 @ReflectionMarker
-public class EllipticCurveFiniteDemo implements ManipulateProvider {
+public class EllipticCurveFiniteDemo extends ShowManipulate {
   @FieldSelectionArray({ "61", "347", "1667" })
   public Integer prime = 61;
   public Integer a = 9;
   public Integer b = 1;
 
   @Override
-  public JComponent getContainer() {
+  protected Show getShow() {
     EllipticCurve ellipticCurve = EllipticCurve.of(GaussScalar.of(a, prime), GaussScalar.of(b, prime));
     Scalar discriminant = ellipticCurve.discriminant();
     Show show = new Show();
@@ -50,7 +47,7 @@ public class EllipticCurveFiniteDemo implements ManipulateProvider {
       show.add(ListPlot.of(list));
     }
     show.setAspectRatioOne();
-    return ShowGridComponent.of(show);
+    return show;
   }
 
   static void main() {

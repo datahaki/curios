@@ -8,13 +8,11 @@ import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 import java.nio.file.Path;
 
-import javax.swing.JDialog;
-import javax.swing.SwingUtilities;
-
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.fig.Shows;
@@ -26,7 +24,6 @@ import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.io.TensorToJavaArray;
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.pro.ShowWindow;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.bridge.util.Fuse;
@@ -51,7 +48,7 @@ class MapRegion implements ManipulateProvider {
   public String name = "name";
   public transient Fuse print = Fuse.init();
   // ---
-  private final TileComponent geoComponent = new TileComponent() {
+  private final TileComponent tileComponent = new TileComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       Show show = Shows.undecorated(new Show());
@@ -74,7 +71,7 @@ class MapRegion implements ManipulateProvider {
   private final MapParam mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
 
   public MapRegion() {
-    geoComponent.setTilePixel(mapParam.load());
+    tileComponent.setTilePixel(mapParam.load());
     ObjectProperties.tryLoad(geoPath, path);
     LazyMouseListener lml = new LazyMouseListener() {
       @Override
@@ -82,25 +79,25 @@ class MapRegion implements ManipulateProvider {
         int button = mouseEvent.getButton();
         switch (button) {
         case 1:
-          TilePixel tilePixel = geoComponent.fromPoint(mouseEvent.getPoint());
+          TilePixel tilePixel = tileComponent.fromPoint(mouseEvent.getPoint());
           geoPath.pathSeq.append(tilePixel.lon_lat_center());
-          geoComponent.repaint();
+          tileComponent.repaint();
           break;
         case 3:
           if (0 < geoPath.pathSeq.length()) {
             geoPath.pathSeq = Drop.TAIL.of(geoPath.pathSeq, 1);
-            geoComponent.repaint();
+            tileComponent.repaint();
           }
           break;
         }
       }
     };
-    new LazyMouse(lml).attachTo(geoComponent);
+    new LazyMouse(lml).attachTo(tileComponent);
   }
 
   @Override
   public Container getContainer() {
-    geoComponent.tileServer = tileServers;
+    tileComponent.tileServer = tileServers;
     if (pathClear.getAndClear()) {
       geoPath.pathSeq = Tensors.empty();
     }
@@ -108,27 +105,23 @@ class MapRegion implements ManipulateProvider {
       new Thread(() -> {
         Tensor all = Tensors.of(geoPath.pathSeq);
         RegionTiles regionTiles = new RegionTiles(all, depth);
-        {
-          JDialog jDialog = ShowWindow.asDialog(regionTiles.shows());
-          jDialog.setBounds(100, 100, 500, 500);
-          SwingUtilities.invokeLater(() -> jDialog.setVisible(true));
-        }
+        ShowGridComponent.asJFrame(regionTiles.shows());
         if (download)
-          regionTiles.stream().forEach(geoComponent.tileServer.tileImageCache()::getTile);
+          regionTiles.stream().forEach(tileComponent.tileServer.tileImageCache()::getTile);
       }).start();
     }
     if (print.getAndClear()) {
       TensorToJavaArray.matrix(name.toUpperCase(), geoPath.pathSeq.maps(Round._7)) //
           .forEach(IO::println);
     }
-    return geoComponent;
+    return tileComponent;
   }
 
   @Override
   public void windowClosed() {
     ObjectProperties.trySave(geoPath, path);
-    geoComponent.tileServer.tileImageCache().clearQueue();
-    mapParam.save(geoComponent.getTilePixel());
+    tileComponent.tileServer.tileImageCache().clearQueue();
+    mapParam.save(tileComponent.getTilePixel());
     ObjectProperties.trySave(mapParam, properties);
   }
 

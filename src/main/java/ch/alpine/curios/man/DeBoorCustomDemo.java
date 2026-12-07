@@ -3,15 +3,11 @@ package ch.alpine.curios.man;
 
 import java.awt.BasicStroke;
 import java.awt.Stroke;
-import java.util.List;
-
-import javax.swing.JComponent;
 
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldPreferredWidth;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -25,14 +21,14 @@ import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.itp.DeBoor;
 
 @ReflectionMarker
-public class DeBoorCustomDemo implements ManipulateProvider {
+public class DeBoorCustomDemo extends ShowManipulate {
   @FieldPreferredWidth(200)
   @FieldSelectionArray({ "{0, 1}", "{0, .2, .8, 1}", "{0, 0, 1, 1}" })
   public Tensor knots = Tensors.vector(0, 1);
   public ColorDataLists cdl = ColorDataLists._097;
 
   @Override
-  public JComponent getContainer() {
+  protected Show getShow() {
     Show show = new Show(cdl.cyclic().deriveWithAlpha(192));
     try {
       Tensor domain = Subdivide.of(0, 1, 100);
@@ -59,7 +55,7 @@ public class DeBoorCustomDemo implements ManipulateProvider {
     } catch (Exception exception) {
       exception.printStackTrace();
     }
-    return ShowGridComponent.of(List.of(show));
+    return show;
   }
 
   static void main() {

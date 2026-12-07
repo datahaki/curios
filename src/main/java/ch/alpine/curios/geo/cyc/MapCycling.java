@@ -55,7 +55,7 @@ class MapCycling implements ManipulateProvider {
   public final RouteParam routeParam = new RouteParam();
   public transient Fuse append = Fuse.init();
   // ---
-  private final TileComponent geoComponent = new TileComponent() {
+  private final TileComponent tileComponent = new TileComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
@@ -132,13 +132,13 @@ class MapCycling implements ManipulateProvider {
   private final GeoPath candidates = new GeoPath();
 
   public MapCycling() {
-    geoComponent.setTilePixel(mapParam.load());
+    tileComponent.setTilePixel(mapParam.load());
     ObjectProperties.tryLoad(routeEntry, path_routeEntry);
     ObjectProperties.tryLoad(candidates, path_candidates);
     LazyMouseListener lml = new LazyMouseListener() {
       @Override
       public void lazyClicked(MouseEvent mouseEvent) {
-        TilePixel tilePixel = geoComponent.fromPoint(mouseEvent.getPoint());
+        TilePixel tilePixel = tileComponent.fromPoint(mouseEvent.getPoint());
         int button = mouseEvent.getButton();
         switch (editMode) {
         case ViewOnly:
@@ -156,30 +156,30 @@ class MapCycling implements ManipulateProvider {
           }
           break;
         }
-        geoComponent.repaint();
+        tileComponent.repaint();
       }
     };
-    new LazyMouse(lml).attachTo(geoComponent);
+    new LazyMouse(lml).attachTo(tileComponent);
   }
 
   @Override
   public Container getContainer() {
-    geoComponent.tileServer = tileServers;
+    tileComponent.tileServer = tileServers;
     if (append.getAndClear() && EditMode.Finished.equals(editMode))
       if (1 < routeEntry.pathSeq.length()) {
         RouteDatabase.INSTANCE.append(routeParam, routeEntry.pathSeq);
         routeEntry.pathSeq = Tensors.empty();
       } else
-        JOptionPane.showMessageDialog(geoComponent, "path too short");
-    return geoComponent;
+        JOptionPane.showMessageDialog(tileComponent, "path too short");
+    return tileComponent;
   }
 
   @Override
   public void windowClosed() {
     ObjectProperties.trySave(routeEntry, path_routeEntry);
     ObjectProperties.trySave(candidates, path_candidates);
-    geoComponent.tileServer.tileImageCache().clearQueue();
-    mapParam.save(geoComponent.getTilePixel());
+    tileComponent.tileServer.tileImageCache().clearQueue();
+    mapParam.save(tileComponent.getTilePixel());
     ObjectProperties.trySave(mapParam, properties_mapParam);
   }
 

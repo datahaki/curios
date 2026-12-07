@@ -1,16 +1,14 @@
 // code by jph
 package ch.alpine.curios.man;
 
-import java.awt.Container;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
 import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -34,7 +32,7 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
-public class StExponentialDemo implements ManipulateProvider {
+public class StExponentialDemo extends ShowManipulate {
   private static final Tensor CIRCLE = CirclePoints.of(40);
   private static final Integer K = 2;
   @FieldSlider
@@ -45,7 +43,7 @@ public class StExponentialDemo implements ManipulateProvider {
   public Scalar scalar = RealScalar.of(0);
 
   @Override
-  public Container getContainer() {
+  protected Show getShow() {
     RandomGenerator randomGenerator = new Random(3);
     StiefelManifold stiefelManifold = new StiefelManifold(n, K);
     Tensor p = RandomSample.of(stiefelManifold.randomSampleInterface(), randomGenerator);
@@ -64,7 +62,7 @@ public class StExponentialDemo implements ManipulateProvider {
       show.add(ListLinePlot.of(res.get(Tensor.ALL, Tensor.ALL, i)));
     show.setCbb(CoordinateBoundingBox.of(Clips.absoluteOne(), Clips.absoluteOne()));
     show.setAspectRatioOne();
-    return ShowGridComponent.of(show);
+    return show;
   }
 
   static void main() {

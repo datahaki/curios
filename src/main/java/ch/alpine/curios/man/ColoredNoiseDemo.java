@@ -1,8 +1,6 @@
 // code by jph
 package ch.alpine.curios.man;
 
-import java.util.List;
-
 import javax.swing.JComponent;
 
 import ch.alpine.bridge.fig.Show;
@@ -48,7 +46,7 @@ public class ColoredNoiseDemo implements ManipulateProvider {
     {
       show2.add(Spectrogram.of(SpectrogramArrays.FOURIER.operator(), values, RealScalar.ONE));
     }
-    return ShowGridComponent.of(List.of(show1, show2));
+    return ShowGridComponent.of(show1, show2);
   }
 
   static void main() {
