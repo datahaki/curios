@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.fig;
+package ch.alpine.curios.col;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;

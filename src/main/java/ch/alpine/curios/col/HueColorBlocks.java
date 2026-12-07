@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.fig;
+package ch.alpine.curios.col;
 
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;

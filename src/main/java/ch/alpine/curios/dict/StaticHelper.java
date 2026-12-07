@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.curios.dict;
 
 import java.nio.file.Path;

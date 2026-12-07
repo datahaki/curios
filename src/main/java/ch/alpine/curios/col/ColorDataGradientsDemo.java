@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.fig;
+package ch.alpine.curios.col;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
