@@ -17,8 +17,8 @@ import javax.swing.SwingUtilities;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;
-import ch.alpine.bridge.geo.MapImagesCache;
 import ch.alpine.bridge.geo.Tile;
+import ch.alpine.bridge.geo.TileImageCache;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.pro.ShowManipulate;
@@ -55,15 +55,15 @@ enum TileDiscovery {
   }
 
   static void main() {
-    MapImagesCache mapImagesCache = TileServers.OpenStreetMap.cache();
+    TileImageCache tileImageCache = TileServers.OpenStreetMap.tileImageCache();
     List<Tile> prev = List.of(new Tile(0, 0, 0));
     while (prev.getFirst().z() <= 11) {
       Collections.shuffle(prev);
       Set<Tile> missing = new HashSet<>();
       for (Tile tile : prev) {
-        Path path = mapImagesCache.path(tile);
+        Path path = tileImageCache.path(tile);
         if (!Files.exists(path)) {
-          mapImagesCache.getTile(tile);
+          tileImageCache.getTile(tile);
           missing.add(tile);
         }
       }
@@ -81,11 +81,11 @@ enum TileDiscovery {
         };
         SwingUtilities.invokeLater(() -> showProvider.runStandalone());
       }
-      mapImagesCache.blockUntilDone();
+      tileImageCache.blockUntilDone();
       List<Tile> next = new ArrayList<>(prev.size() * 4);
       Clip absolute = Clips.absolute(SI.DEGREES.equipWithUnitNormalize(65));
       for (Tile tile : prev) {
-        Path path = mapImagesCache.path(tile);
+        Path path = tileImageCache.path(tile);
         try {
           long size = Files.size(path);
           if (size > 200) {

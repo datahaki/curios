@@ -178,7 +178,7 @@ class MapCycling implements ManipulateProvider {
   public void windowClosed() {
     ObjectProperties.trySave(routeEntry, path_routeEntry);
     ObjectProperties.trySave(candidates, path_candidates);
-    geoComponent.tileServer.cache().clearQueue();
+    geoComponent.tileServer.tileImageCache().clearQueue();
     mapParam.save(geoComponent.getTilePixel());
     ObjectProperties.trySave(mapParam, properties_mapParam);
   }

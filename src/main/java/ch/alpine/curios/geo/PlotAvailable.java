@@ -8,8 +8,8 @@ import java.awt.image.BufferedImage;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;
-import ch.alpine.bridge.geo.MapImagesCache;
 import ch.alpine.bridge.geo.Tile;
+import ch.alpine.bridge.geo.TileImageCache;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -21,7 +21,7 @@ class PlotAvailable extends ShowManipulate {
 
   @Override
   public Show getShow() {
-    MapImagesCache mapImagesCache = TileServers.OpenStreetMap.cache();
+    TileImageCache tileImageCache = TileServers.OpenStreetMap.tileImageCache();
     long counted = 0;
     BufferedImage bufferedImage = WorldMapExport.world(zpix);
     {
@@ -34,7 +34,7 @@ class PlotAvailable extends ShowManipulate {
       for (int x = 0; x <= max; ++x)
         for (int y = 0; y <= max; ++y) {
           Tile tile = new Tile(zmax, x, y);
-          boolean isAvailable = mapImagesCache.isAvailableOffline(tile);
+          boolean isAvailable = tileImageCache.isAvailableOffline(tile);
           if (!isAvailable) {
             graphics.fillRect(x * wid, y * wid, wid, wid);
             ++counted;

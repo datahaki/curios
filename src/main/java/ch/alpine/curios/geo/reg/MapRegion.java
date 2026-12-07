@@ -114,7 +114,7 @@ class MapRegion implements ManipulateProvider {
           SwingUtilities.invokeLater(() -> jDialog.setVisible(true));
         }
         if (download)
-          regionTiles.stream().forEach(geoComponent.tileServer.cache()::getTile);
+          regionTiles.stream().forEach(geoComponent.tileServer.tileImageCache()::getTile);
       }).start();
     }
     if (print.getAndClear()) {
@@ -127,7 +127,7 @@ class MapRegion implements ManipulateProvider {
   @Override
   public void windowClosed() {
     ObjectProperties.trySave(geoPath, path);
-    geoComponent.tileServer.cache().clearQueue();
+    geoComponent.tileServer.tileImageCache().clearQueue();
     mapParam.save(geoComponent.getTilePixel());
     ObjectProperties.trySave(mapParam, properties);
   }

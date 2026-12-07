@@ -80,7 +80,7 @@ class MapBoundaries implements ManipulateProvider {
               SwingUtilities.invokeLater(() -> jDialog.setVisible(true));
             }
             if (download)
-              regionTiles.stream().forEach(geoComponent.tileServer.cache()::getTile);
+              regionTiles.stream().forEach(geoComponent.tileServer.tileImageCache()::getTile);
           }
         }).start();
       }
@@ -123,7 +123,7 @@ class MapBoundaries implements ManipulateProvider {
 
   @Override
   public void windowClosed() {
-    geoComponent.tileServer.cache().clearQueue();
+    geoComponent.tileServer.tileImageCache().clearQueue();
     mapParam.save(geoComponent.getTilePixel());
     ObjectProperties.trySave(mapParam, properties);
   }

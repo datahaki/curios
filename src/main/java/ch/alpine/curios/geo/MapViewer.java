@@ -143,7 +143,7 @@ class MapViewer implements ManipulateProvider {
   @Override
   public void windowClosed() {
     // FIXME This design is bad if multiple viewers are using the static queue!!!!
-    geoComponent.tileServer.cache().clearQueue();
+    geoComponent.tileServer.tileImageCache().clearQueue();
     mapParam.save(geoComponent.getTilePixel());
     ObjectProperties.trySave(mapParam, properties);
   }

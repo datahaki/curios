@@ -12,8 +12,8 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
-import ch.alpine.bridge.geo.MapImagesCache;
 import ch.alpine.bridge.geo.Tile;
+import ch.alpine.bridge.geo.TileImageCache;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldClip;
@@ -32,12 +32,12 @@ class WorldMapExport implements ManipulateProvider {
     int wid = 1 << (z + 8);
     BufferedImage bufferedImage = new BufferedImage(wid, wid, BufferedImage.TYPE_INT_ARGB);
     Graphics2D graphics = bufferedImage.createGraphics();
-    MapImagesCache mapImagesCache = TileServers.OpenStreetMap.cache();
+    TileImageCache tileImageCache = TileServers.OpenStreetMap.tileImageCache();
     int max = Tile.maxExclusive(z);
     for (int x = 0; x < max; ++x)
       for (int y = 0; y < max; ++y) {
         Tile tile = new Tile(z, x, y);
-        BufferedImage image = mapImagesCache.getTile(tile).bufferedImage();
+        BufferedImage image = tileImageCache.getTile(tile).bufferedImage();
         graphics.drawImage(image, x << 8, y << 8, null);
       }
     graphics.dispose();
