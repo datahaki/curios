@@ -24,8 +24,6 @@ import javax.swing.text.StyledDocument;
 import ch.alpine.bridge.dict.Dict;
 import ch.alpine.bridge.dict.DictCollection;
 import ch.alpine.bridge.dict.DictDiscovery;
-import ch.alpine.bridge.dict.MatchWrap;
-import ch.alpine.bridge.dict.StringMatcher;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.ann.FieldClip;
