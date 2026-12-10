@@ -16,6 +16,8 @@ import javax.swing.JOptionPane;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.awt.RenderQuality;
+import ch.alpine.bridge.awt.TextAlign;
+import ch.alpine.bridge.awt.TextAlignPoint;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowOption;
 import ch.alpine.bridge.fig.Showable;
@@ -28,13 +30,16 @@ import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
 import ch.alpine.bridge.geo.TileComponent;
 import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.geo.TileServers;
+import ch.alpine.bridge.gfx.TextContour;
 import ch.alpine.bridge.io.ResourceLocator;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.bridge.util.Fuse;
 import ch.alpine.curios.geo.GeoPath;
 import ch.alpine.curios.geo.MapParam;
+import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.ArrayReshape;
@@ -42,6 +47,7 @@ import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorDataLists;
 import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.red.Mean;
+import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 class MapCycling implements ManipulateProvider {
@@ -62,8 +68,7 @@ class MapCycling implements ManipulateProvider {
       RenderQuality.smoothLine(graphics, false);
       {
         ColorDataIndexed cdi = cdl.cyclic().deriveWithAlpha(128 + 64);
-        Show show = new Show(cdi);
-        show.showOptions.flags.clear();
+        Show show = Shows.undecorated(new Show(cdi));
         if (origin().tile().z() < 10) {
           for (Splits splits : Splits.values()) {
             RouteDatabase.INSTANCE.routeRecords().stream() //
@@ -104,6 +109,9 @@ class MapCycling implements ManipulateProvider {
         showable.setColor(insert);
         show.add(ListPlot.of(routeEntry.pathSeq));
         show.showRender(graphics, showableConfig);
+        Scalar distance = SI.KILOMETERS.unitConvert(routeEntry.distance());
+        TextContour textContour = TextContour.of(graphics);
+        textContour.draw("" + distance.maps(Round._1), TileComponent.Z_INDENT_X, 100);
       }
       if (EditMode.Candidates.equals(editMode)) {
         graphics.setColor(marker);
@@ -111,8 +119,7 @@ class MapCycling implements ManipulateProvider {
         graphics.setStroke(new BasicStroke(4f));
         int n = candidates.pathSeq.length() / 2;
         Tensor segDes = ArrayReshape.of(candidates.pathSeq.stream().limit(n * 2), n, 2);
-        Show show = new Show();
-        show.showOptions.flags.clear();
+        Show show = Shows.undecorated(new Show());
         for (Tensor seg : segDes) {
           Showable showable = show.add(ListLinePlot.of(seg));
           showable.setStroke(new BasicStroke(3));
@@ -120,7 +127,18 @@ class MapCycling implements ManipulateProvider {
         }
         show.showRender(graphics, showableConfig);
       }
+      // if (EditMode.ViewOnly.equals(editMode)) {
+      // TilePixel tilePixel = getTilePixel();
+      // Tensor tensor = GeoPosition.of(tilePixel.lon_lat_center());
+      // graphics.setColor(Color.BLACK);
+      // graphics.drawString("" + tensor.maps(Round._3), 0, 100);
+      // }
     };
+
+    @Override
+    protected TextAlignPoint z_indicator() {
+      return new TextAlignPoint(TextAlign.SOUTH, getSize().width / 2, 0);
+    }
   };
   private final ResourceLocator resourceLocator = ResourceLocator.of(MapCycling.class);
   // ---

@@ -1,25 +1,36 @@
+// code by jph
 package ch.alpine.curios.man;
 
+import java.awt.Container;
 import java.time.LocalDate;
 
-import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowManipulate;
+import javax.swing.JButton;
+import javax.swing.JTabbedPane;
+import javax.swing.JTextArea;
+
+import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.bridge.util.Fuse;
 
 @ReflectionMarker
-class LookAndFeelsDemo extends ShowManipulate {
+class LookAndFeelsDemo implements ManipulateProvider {
   public LookAndFeels lafs = LookAndFeels.LIGHT;
   public transient Fuse fuse = Fuse.init();
   public LocalDate localDate = LocalDate.now();
+  JTabbedPane jTabbedPane = new JTabbedPane();
+
+  public LookAndFeelsDemo() {
+    jTabbedPane.addTab("button", new JButton("button"));
+    jTabbedPane.addTab("text", new JTextArea("text"));
+  }
 
   @Override
-  protected Show getShow() {
+  public Container getContainer() {
     if (fuse.getAndClear()) {
       lafs.updateComponentTreeUI();
     }
-    return new Show();
+    return jTabbedPane;
   }
 
   static void main() {

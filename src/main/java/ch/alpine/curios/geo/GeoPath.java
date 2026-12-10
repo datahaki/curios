@@ -30,9 +30,9 @@ public class GeoPath {
     TensorUnaryOperator tuo = GeoPosition::of;
     Tensor tensor = TensorMap.of(tuo, pathSeq);
     SnManifold snManifold = SnManifold.INSTANCE;
-    AdjacentReduce adjacentReduce = new AdjacentReduce((p, q) -> snManifold.bilinearForm(p).norm(snManifold.tangentSpace(p).log(q)));
+    AdjacentReduce adjacentReduce = //
+        new AdjacentReduce((p, q) -> snManifold.bilinearForm(p).norm(snManifold.tangentSpace(p).log(q)));
     Tensor parts = adjacentReduce.apply(tensor);
-    // TODO magic const radius of Earth
     return Total.ofVector(parts).multiply(GeoPosition.EARTH_RADIUS);
   }
 }
