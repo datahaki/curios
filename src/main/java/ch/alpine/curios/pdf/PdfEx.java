@@ -23,8 +23,8 @@ import ch.alpine.tensor.sca.Clips;
 enum PdfEx {
   ARCSIN(ArcSinDistribution.INSTANCE, Clips.absoluteOne()),
   BETA(BetaDistribution.of(1.7, 1.3), Clips.unit()),
-  CAUCHY(CauchyDistribution.of(2, 3),Clips.absolute(5)),
-  EXP(ExponentialDistribution.standard(),Clips.positive(8)),
+  CAUCHY(CauchyDistribution.of(2, 3), Clips.absolute(5)),
+  EXP(ExponentialDistribution.standard(), Clips.positive(8)),
   FISHERZ(FisherZDistribution.of(2.7, 1.3), Clips.absolute(10)),
   FRATIO(FRatioDistribution.of(4.7, 4.3), Clips.positive(10)),
   GAMMA(GammaDistribution.of(1.1, 1), Clips.positive(10)),
@@ -34,7 +34,7 @@ enum PdfEx {
   NAKAGAMI(NakagamiDistribution.of(1.2, 3.4), Clips.positive(5)),
   NORMAL(NormalDistribution.standard(), Clips.absolute(4)),
   RICE(RiceDistribution.of(3.5, 1.5), Clips.positive(10)),
-  UNIFORM(UniformDistribution.of(-2, 3),Clips.interval(-2, 3));
+  UNIFORM(UniformDistribution.of(-2, 3), Clips.interval(-2, 3));
 
   public final Distribution distribution;
   public final Clip clipX;

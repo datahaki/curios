@@ -1,12 +1,11 @@
 // code by jph
-package ch.alpine.curios.geo.bnd;
+package ch.alpine.curios.geo.reg;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.bridge.geo.Tile;
-import ch.alpine.curios.geo.reg.RegionTiles;
 import ch.alpine.curios.geo.reg.RegionTiles.LevelSet;
 import ch.alpine.sophis.crv.d2.PolygonArea;
 import ch.alpine.tensor.RealScalar;
@@ -23,7 +22,7 @@ class RegionTilesTest {
     // Boundary boundary = new Boundary("Austria", RealScalar.of(0.001));
     // all = GeoBoundaries.INSTACE.cache.apply(boundary);
     // Export.of(HomeDirectory.Documents.resolve("austria.csv"), all.get(0));
-    Tensor all = Tensors.of(Import.of("ch/alpine/ascona/geo/austria.csv"));
+    Tensor all = Tensors.of(Import.of("ch/alpine/curios/geo/reg/austria.csv"));
     // IO.println(all);
     assertEquals(all.length(), 1);
     RegionTiles regionLoad = new RegionTiles(all, 13);

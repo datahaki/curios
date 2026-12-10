@@ -22,7 +22,7 @@ class ImageGalleryDemo implements ManipulateProvider {
   public File src = HomeDirectory.Pictures.resolve("").toFile();
   @FieldLabel("destination directory")
   public File dst = HomeDirectory.public_html.resolve("photos", "2025_barberini").toFile();
-  public Fuse fuse = Fuse.init();
+  public transient Fuse fuse = Fuse.init();
 
   @Override
   public Container getContainer() {

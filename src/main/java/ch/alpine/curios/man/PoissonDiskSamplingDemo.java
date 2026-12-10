@@ -31,7 +31,7 @@ class PoissonDiskSamplingDemo extends ShowManipulate {
   @FieldClip(min = "0.01", max = "0.3")
   public Scalar r = RealScalar.of(0.1);
   public Scalar attempts = RealScalar.of(10);
-  public Fuse redo = Fuse.init();
+  public transient Fuse redo = Fuse.init();
 
   @Override
   protected Show getShow() {

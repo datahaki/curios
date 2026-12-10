@@ -31,6 +31,7 @@ class EmpiricalDistributionDemo implements ManipulateProvider {
   public PdfEx pdfEx = PdfEx.NORMAL;
   public Integer samples = 1000;
 
+  @ReflectionMarker
   public List<PdfEx> hasInverseCDF() {
     return Stream.of(PdfEx.values()) //
         .filter(pdfEx -> pdfEx.distribution instanceof InverseCDF) //
@@ -49,7 +50,7 @@ class EmpiricalDistributionDemo implements ManipulateProvider {
       show0.add(Plot.of(cdf::p_lessThan, pdfEx.clipX)).setLabel("mean=" + Mean.of(masterdis));
       InverseCDF inverseCDF = InverseCDF.of(masterdis);
       show1.add(Plot.of(inverseCDF::quantile, Clips.interval(0.01, 0.99), PlotOption.STRICT)) //
-      .setLabel("var="+Variance.of(masterdis));
+          .setLabel("var=" + Variance.of(masterdis));
     }
     EmpiricalDistribution empirical = (EmpiricalDistribution) EmpiricalDistribution.of(vector);
     {
@@ -57,7 +58,7 @@ class EmpiricalDistributionDemo implements ManipulateProvider {
       show0.add(Plot.of(cdf::p_lessThan, empirical.support())).setLabel("mean=" + Mean.of(empirical));
       InverseCDF inverseCDF = InverseCDF.of(empirical);
       show1.add(Plot.of(inverseCDF::quantile, Clips.unit(), PlotOption.STRICT)) //
-      .setLabel("var="+Variance.of(empirical));
+          .setLabel("var=" + Variance.of(empirical));
     }
     {
       Distribution histogram = HistogramDistribution.of(vector);
@@ -65,7 +66,7 @@ class EmpiricalDistributionDemo implements ManipulateProvider {
       show0.add(Plot.of(cdf::p_lessThan, empirical.support())).setLabel("mean=" + Mean.of(histogram));
       InverseCDF inverseCDF = InverseCDF.of(histogram);
       show1.add(Plot.of(inverseCDF::quantile, Clips.unit(), PlotOption.STRICT)) //
-      .setLabel("var="+Variance.of(histogram));
+          .setLabel("var=" + Variance.of(histogram));
     }
     return ShowGridComponent.of(show0, show1);
   }

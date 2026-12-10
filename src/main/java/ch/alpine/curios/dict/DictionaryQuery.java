@@ -23,7 +23,6 @@ import javax.swing.text.StyledDocument;
 
 import ch.alpine.bridge.dict.Dict;
 import ch.alpine.bridge.dict.DictCollection;
-import ch.alpine.bridge.dict.DictDiscovery;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.ann.FieldClip;
@@ -158,6 +157,6 @@ class DictionaryQuery implements ManipulateProvider {
     FieldsEditorParam.GLOBAL.textFieldFont = new Font(Font.MONOSPACED, Font.BOLD, 16);
     // ---
     Path root = HomeDirectory.Database.resolve("freedict");
-    new DictionaryQuery(DictDiscovery.of(root)).runStandalone();
+    new DictionaryQuery(DictCollection.of(root)).runStandalone();
   }
 }

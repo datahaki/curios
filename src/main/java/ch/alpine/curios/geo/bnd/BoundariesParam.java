@@ -20,6 +20,7 @@ public class BoundariesParam {
   @FieldClip(min = "-20", max = "-2")
   public Integer epsilon = -4;
 
+  @ReflectionMarker
   public List<String> countries() {
     return GeoBoundaries.INSTANCE.countries();
   }
