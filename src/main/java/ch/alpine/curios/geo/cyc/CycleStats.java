@@ -2,28 +2,35 @@
 package ch.alpine.curios.geo.cyc;
 
 import java.util.List;
+import java.util.function.Function;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
+import ch.alpine.bridge.fig.plt.BarChart;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.Plot;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.pdf.BinningMethods;
 import ch.alpine.tensor.pdf.PDF;
 import ch.alpine.tensor.pdf.UnivariateDistribution;
 import ch.alpine.tensor.pdf.c.HistogramDistribution;
+import ch.alpine.tensor.qty.Quantity;
 
 @ReflectionMarker
 class CycleStats extends ShowManipulate {
+  private static final Scalar MT_EVEREST = Quantity.of(8848.86, "m");
+  // ---
   public Boolean groupByDate = false;
 
   @ReflectionMarker
   enum PlotType {
     Distributions,
     ScatterPlot,
+    BarChart,
   }
 
   @ReflectionMarker
@@ -35,6 +42,10 @@ class CycleStats extends ShowManipulate {
   public PlotType plotType = PlotType.Distributions;
   public DataType dataType = DataType.Distance;
 
+  private Function<RouteRecord, Scalar> extract() {
+    return DataType.Distance.equals(dataType) ? r -> r.dist() : r -> r.updn();
+  }
+
   @Override
   protected Show getShow() {
     Show show = new Show();
@@ -42,8 +53,7 @@ class CycleStats extends ShowManipulate {
         ? RouteDatabase.INSTANCE.groupByDate()
         : RouteDatabase.INSTANCE.routeRecords();
     // ---
-    Tensor samples = Tensor.of(list.stream() //
-        .map(DataType.Distance.equals(dataType) ? r -> r.dist() : r -> r.updn()));
+    Tensor samples = Tensor.of(list.stream().map(extract()));
     switch (plotType) {
     case Distributions: {
       for (BinningMethods binningMethods : BinningMethods.values()) {
@@ -59,17 +69,28 @@ class CycleStats extends ShowManipulate {
         Tensor points = Tensor.of(list.stream() //
             .filter(splits::isInside) //
             .map(r -> Tensors.of(r.dist(), r.updn())));
-        {
-          Showable showable = show.add(ListPlot.of(points));
-          showable.setLabel(splits.legend);
-        }
-        // {
-        // Tensor tensor = ConvexHull2D.of(points);
-        // show.add(PolygonPlot.of(tensor));
-        // }
+        Showable showable = show.add(ListPlot.of(points));
+        showable.setLabel(splits.legend);
       }
       break;
     }
+    case BarChart: {
+      Tensor points = Tensors.empty();
+      for (Splits splits : Splits.values())
+        points.append(list.stream() //
+            .filter(splits::isInside) //
+            .map(extract()) //
+            .reduce(Scalar::add) //
+            .orElseThrow());
+      if (DataType.UpDn.equals(dataType))
+        points = points.divide(MT_EVEREST);
+      Showable showable = show.add(BarChart.of(Tensors.of(points)));
+      if (DataType.UpDn.equals(dataType))
+        showable.setLabel("# Mt Everest");
+      break;
+    }
+    default:
+      break;
     }
     return show;
   }
