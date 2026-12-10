@@ -32,7 +32,7 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
-public class StExponentialDemo extends ShowManipulate {
+class StExponentialDemo extends ShowManipulate {
   private static final Tensor CIRCLE = CirclePoints.of(40);
   private static final Integer K = 2;
   @FieldSlider

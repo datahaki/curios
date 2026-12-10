@@ -23,7 +23,7 @@ import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 
 @ReflectionMarker
-public class ColoredNoiseDemo implements ManipulateProvider {
+class ColoredNoiseDemo implements ManipulateProvider {
   @FieldSlider
   @FieldClip(min = "-2", max = "2")
   @FieldPreferredWidth(250)

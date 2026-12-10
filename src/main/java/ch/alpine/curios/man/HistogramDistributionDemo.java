@@ -18,7 +18,7 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
-public class HistogramDistributionDemo extends ShowManipulate {
+class HistogramDistributionDemo extends ShowManipulate {
   public Scalar p1 = RealScalar.of(1.2);
   public Scalar p2 = RealScalar.of(1.3);
   public Scalar support = RealScalar.of(4);

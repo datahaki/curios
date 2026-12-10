@@ -20,7 +20,7 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
-public class PoissonDiskSamplingDemo extends ShowManipulate {
+class PoissonDiskSamplingDemo extends ShowManipulate {
   public Clip wx = Clips.positive(Quantity.of(10, "m"));
   public Clip wy = Clips.positive(Quantity.of(5, "m"));
   @FieldSlider(showValue = true)

@@ -26,7 +26,7 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
-public class EllipticCurveExplorerDemo extends ShowManipulate {
+class EllipticCurveExplorerDemo extends ShowManipulate {
   @FieldSelectionArray({ "{-1,0}", "{-1,1/4}", "{-1,1}", "{0,-2}", "{0,2}", "{0,5}", "{1,-1}" })
   public Tensor a_b = Tensors.vector(-1, +1);
   @FieldClip(min = "1", max = "5")

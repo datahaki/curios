@@ -16,7 +16,7 @@ import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.io.ImageFormat;
 
 @ReflectionMarker
-public class ImageFiltersDemo extends ShowManipulate {
+class ImageFiltersDemo extends ShowManipulate {
   public static final Tensor IMAGE = ImageFormat.from( //
       ResourceData.bufferedImage("ch/alpine/curios/man/ca54d607.png")).unmodifiable();
   // ---

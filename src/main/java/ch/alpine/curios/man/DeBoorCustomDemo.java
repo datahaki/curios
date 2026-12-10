@@ -21,7 +21,7 @@ import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.itp.DeBoor;
 
 @ReflectionMarker
-public class DeBoorCustomDemo extends ShowManipulate {
+class DeBoorCustomDemo extends ShowManipulate {
   @FieldPreferredWidth(200)
   @FieldSelectionArray({ "{0, 1}", "{0, .2, .8, 1}", "{0, 0, 1, 1}" })
   public Tensor knots = Tensors.vector(0, 1);

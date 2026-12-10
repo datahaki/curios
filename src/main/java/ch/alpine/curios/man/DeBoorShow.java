@@ -23,7 +23,7 @@ import ch.alpine.tensor.itp.BSplineFunctionString;
 import ch.alpine.tensor.itp.DeBoor;
 
 @ReflectionMarker
-public class DeBoorShow implements ManipulateProvider {
+class DeBoorShow implements ManipulateProvider {
   @FieldSelectionArray({ "0", "1", "2", "3", "4", "5", "6" })
   public Integer degree = 1;
   public ColorDataLists cdl = ColorDataLists._097;

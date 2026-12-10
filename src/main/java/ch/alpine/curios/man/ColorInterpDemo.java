@@ -23,7 +23,7 @@ import ch.alpine.tensor.red.Times;
 /** uses ColorSpace.CS_CIEXYZ to interpolate colors */
 // TODO add labels for each method, perhaps use graphs!
 @ReflectionMarker
-public class ColorInterpDemo implements ManipulateProvider {
+class ColorInterpDemo implements ManipulateProvider {
   private static final ColorSpace COLOR_SPACE = ColorSpace.getInstance(ColorSpace.CS_CIEXYZ);
   public Color c1 = Color.RED;
   public Color c2 = Color.BLUE;

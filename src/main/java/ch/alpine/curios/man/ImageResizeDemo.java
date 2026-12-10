@@ -19,7 +19,7 @@ import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.img.ImageResize;
 
 @ReflectionMarker
-public class ImageResizeDemo implements ManipulateProvider {
+class ImageResizeDemo implements ManipulateProvider {
   private final Map<ImageResize, ScalableImage> map = new EnumMap<>(ImageResize.class);
   @FieldSlider
   @FieldClip(min = "0.1", max = "5")

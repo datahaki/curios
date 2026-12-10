@@ -21,7 +21,7 @@ import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.win.WindowFunctions;
 
 @ReflectionMarker
-public class WindowFunctionsDemo extends ShowManipulate {
+class WindowFunctionsDemo extends ShowManipulate {
   public WindowFunctions wf = WindowFunctions.BARTLETT;
   @FieldClip(min = "1", max = "100")
   public Integer res = 6;

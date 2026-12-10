@@ -19,7 +19,7 @@ import ch.alpine.tensor.sca.Clips;
 
 /** inspired by Mathematica's documentation of Gamma */
 @ReflectionMarker
-public class NewtonDemo extends ShowManipulate {
+class NewtonDemo extends ShowManipulate {
   @FieldClip(min = "1", max = "5")
   public Integer depth = 2;
   public Tensor coeffs = Tensors.vector(1, 5, 0, 1);

@@ -16,7 +16,7 @@ import ch.alpine.tensor.mat.UpperEvaluation;
 import ch.alpine.tensor.num.GaussScalar;
 
 @ReflectionMarker
-public class EllipticCurveFiniteDemo extends ShowManipulate {
+class EllipticCurveFiniteDemo extends ShowManipulate {
   @FieldSelectionArray({ "61", "347", "1667" })
   public Integer prime = 61;
   public Integer a = 9;

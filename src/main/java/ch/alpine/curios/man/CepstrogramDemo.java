@@ -16,7 +16,7 @@ import ch.alpine.tensor.fft.ChirpFunctions;
 import ch.alpine.tensor.fft.SpectrogramArrays;
 
 @ReflectionMarker
-public class CepstrogramDemo implements ManipulateProvider {
+class CepstrogramDemo implements ManipulateProvider {
   public ChirpFunctions chirpFunctions = ChirpFunctions.LINEAR;
   public Scalar f0 = RealScalar.of(1);
   public Scalar p1 = RealScalar.of(10000);
