@@ -7,17 +7,21 @@ import java.util.random.RandomGenerator;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ListPlot;
+import ch.alpine.bridge.lang.UnicodeString;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.sophus.rsm.PoissonDiskSampling;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.qty.Quantity;
+import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
+import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 class PoissonDiskSamplingDemo extends ShowManipulate {
@@ -26,7 +30,8 @@ class PoissonDiskSamplingDemo extends ShowManipulate {
   @FieldSlider(showValue = true)
   @FieldClip(min = "0.01", max = "0.3")
   public Scalar r = RealScalar.of(0.1);
-  public Scalar k = RealScalar.of(10);
+  public Scalar attempts = RealScalar.of(10);
+  public Fuse redo = Fuse.init();
 
   @Override
   protected Show getShow() {
@@ -35,7 +40,10 @@ class PoissonDiskSamplingDemo extends ShowManipulate {
     CoordinateBoundingBox cbb = CoordinateBoundingBox.of(wx, wy);
     try {
       Scalar rad = r.multiply(wx.length());
-      Tensor points = new PoissonDiskSampling(cbb, rad, k.number().intValue()).generate(randomGenerator);
+      Timing timing = Timing.started();
+      Tensor points = new PoissonDiskSampling(cbb, rad, attempts.number().intValue()).generate(randomGenerator);
+      String string = UnicodeString.of(Round._3.apply(timing.seconds()));
+      show.setShowLabel("found " + points.length() + " points in " + string);
       show.add(ListPlot.of(points));
     } catch (Exception exception) {
       show.setShowLabel(exception.getMessage());

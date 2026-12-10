@@ -63,8 +63,8 @@ class DominantColorsDemo implements ManipulateProvider {
       list.add(show);
     }
     {
-      Tensor tensor = TensorMap.of(rgba -> NdCollectNearest.of(ndMap, NdCenters.VECTOR_2_NORM.apply(rgba)).location(), image, 2);
       Show show = new Show();
+      Tensor tensor = TensorMap.of(rgba -> NdCollectNearest.of(ndMap, NdCenters.VECTOR_2_NORM.apply(rgba)).location(), image, 2);
       show.add(ImagePlot.of(ImageFormat.of(tensor), ImageResize.DEGREE_0));
       list.add(show);
     }

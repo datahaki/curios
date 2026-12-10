@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.man;
+package ch.alpine.curios.pdf;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowManipulate;
