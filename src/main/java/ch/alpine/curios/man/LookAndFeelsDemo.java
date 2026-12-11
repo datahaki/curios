@@ -4,7 +4,7 @@ package ch.alpine.curios.man;
 import java.awt.Container;
 import java.time.LocalDate;
 
-import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 
@@ -21,7 +21,7 @@ class LookAndFeelsDemo implements ManipulateProvider {
   JTabbedPane jTabbedPane = new JTabbedPane();
 
   public LookAndFeelsDemo() {
-    jTabbedPane.addTab("button", new JButton("button"));
+    jTabbedPane.addTab("label", new JLabel("button"));
     jTabbedPane.addTab("text", new JTextArea("text"));
   }
 

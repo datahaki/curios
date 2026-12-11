@@ -12,7 +12,7 @@ import ch.alpine.tensor.nrm.Vector2Norm;
 import ch.alpine.tensor.red.Entrywise;
 import ch.alpine.tensor.sca.pow.Sqrt;
 
-public record GradientDescent(TensorUnaryOperator gradient, Tensor start, Scalar tolerance) {
+record GradientDescent(TensorUnaryOperator gradient, Tensor start, Scalar tolerance) {
   /** The simplest optimization algorithm is gradient descent
    * 
    * @param eta

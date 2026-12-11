@@ -81,7 +81,15 @@ enum TileDiscovery {
         };
         SwingUtilities.invokeLater(() -> showProvider.runStandalone());
       }
-      tileImageCache.blockUntilDone();
+      while (true) {
+        if (tileImageCache.isDownloadQueueEmpty())
+          break;
+        try {
+          Thread.sleep(1000);
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+        }
+      }
       List<Tile> next = new ArrayList<>(prev.size() * 4);
       Clip absolute = Clips.absolute(SI.DEGREES.equipWithUnitNormalize(65));
       for (Tile tile : prev) {
