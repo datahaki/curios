@@ -77,7 +77,7 @@ class MainTestSync {
     // IO.println(cls);
     // }
     // });
-    Path path = HomeDirectory.Projects.resolve("sophus");
+    Path path = HomeDirectory.Projects.resolve("subare");
     MainTestSync mainTestSync = new MainTestSync(path);
     mainTestSync.showMissingTests();
     IO.println("---");
