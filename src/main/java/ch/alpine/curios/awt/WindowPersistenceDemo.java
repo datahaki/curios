@@ -1,5 +1,5 @@
 // code by chatgpt
-package ch.alpine.curios.usr;
+package ch.alpine.curios.awt;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
@@ -29,30 +29,30 @@ public class WindowPersistenceDemo {
   }
 
   private static void openWindow() {
-    JFrame frame = new JFrame("Window Persistence Demo");
-    CtrlW.closes(frame);
-    frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    JFrame jFrame = new JFrame("Window Persistence Demo");
+    CtrlW.closes(jFrame);
+    jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     // Restore window size and position
     int x = prefs.getInt("windowX", DEFAULT_X);
     int y = prefs.getInt("windowY", DEFAULT_Y);
     int width = prefs.getInt("windowWidth", DEFAULT_WIDTH);
     int height = prefs.getInt("windowHeight", DEFAULT_HEIGHT);
-    frame.setBounds(x, y, width, height);
+    jFrame.setBounds(x, y, width, height);
     // Simple content
     JLabel label = new JLabel("Move or resize this window, then close it.", SwingConstants.CENTER);
     label.setFont(new Font("Arial", Font.PLAIN, 18));
-    frame.add(label, BorderLayout.CENTER);
+    jFrame.add(label, BorderLayout.CENTER);
     // Restore maximized state
     int state = prefs.getInt("windowState", Frame.NORMAL);
-    frame.setExtendedState(state);
+    jFrame.setExtendedState(state);
     // Save window geometry when closing
-    frame.addWindowListener(new WindowAdapter() {
+    jFrame.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosed(WindowEvent e) {
-        saveWindowState(frame);
+        saveWindowState(jFrame);
       }
     });
-    frame.setVisible(true);
+    jFrame.setVisible(true);
   }
 
   private static void saveWindowState(JFrame frame) {

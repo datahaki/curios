@@ -1,5 +1,5 @@
 // code by chatgpt
-package ch.alpine.curios.usr;
+package ch.alpine.curios.awt;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -18,10 +18,6 @@ import javax.swing.tree.TreeCellEditor;
 import javax.swing.tree.TreeCellRenderer;
 
 public class TreeInputDemo {
-  public static void main(String[] args) {
-    SwingUtilities.invokeLater(TreeInputDemo::createUI);
-  }
-
   static void createUI() {
     DefaultMutableTreeNode root = new DefaultMutableTreeNode("Configuration");
     DefaultMutableTreeNode network = new DefaultMutableTreeNode("Network");
@@ -124,5 +120,9 @@ public class TreeInputDemo {
       entry.value = field.getText();
       return entry;
     }
+  }
+
+  public static void main(String[] args) {
+    SwingUtilities.invokeLater(TreeInputDemo::createUI);
   }
 }

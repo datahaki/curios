@@ -44,7 +44,7 @@ class TexturePanel extends JComponent {
     textureImage = new BufferedImage(textureWidth, textureHeight, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g2d = textureImage.createGraphics();
     // Draw a checkerboard pattern onto the texture image
-    for (int i = 0; i < textureWidth / 10; i++) {
+    for (int i = 0; i < textureWidth / 10; i++)
       for (int j = 0; j < textureHeight / 10; j++) {
         if ((i + j) % 2 == 0) {
           g2d.setColor(Color.LIGHT_GRAY);
@@ -53,7 +53,6 @@ class TexturePanel extends JComponent {
         }
         g2d.fillRect(i * 10, j * 10, 10, 10);
       }
-    }
     g2d.dispose();
     // Create the TexturePaint object
     // The anchor rectangle defines how the texture image is tiled.

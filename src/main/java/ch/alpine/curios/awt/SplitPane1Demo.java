@@ -1,5 +1,5 @@
 // code by chatgpt
-package ch.alpine.curios.usr;
+package ch.alpine.curios.awt;
 
 import java.awt.BorderLayout;
 import java.awt.Color;

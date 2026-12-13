@@ -1,5 +1,5 @@
 // code by gemini
-package ch.alpine.curios.usr;
+package ch.alpine.curios.awt;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -19,11 +19,10 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-import ch.alpine.bridge.awt.CtrlW;
 import ch.alpine.bridge.pro.WindowProvider;
 
 class DynamicResizeFrame extends JFrame implements WindowProvider {
-  private static final int EDGE_MARGIN = 6;
+  private static final int EDGE_MARGIN = 20;
   private static final int LEFT = 1;
   private static final int RIGHT = 2;
   private static final int TOP = 4;
@@ -49,7 +48,6 @@ class DynamicResizeFrame extends JFrame implements WindowProvider {
     root.setBackground(new Color(30, 39, 46));
     setContentPane(root);
     bind(root);
-    CtrlW.closes(this);
   }
 
   public void bind(Component comp) {
