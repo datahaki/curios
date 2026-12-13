@@ -21,7 +21,7 @@ import javax.swing.WindowConstants;
 import javax.swing.plaf.basic.BasicSplitPaneDivider;
 import javax.swing.plaf.basic.BasicSplitPaneUI;
 
-import ch.alpine.bridge.awt.AwtUtil;
+import ch.alpine.bridge.awt.CtrlW;
 
 public class SplitPane2Demo {
   private static final String DIVIDER_LOCATION = "dividerLocation";
@@ -33,7 +33,7 @@ public class SplitPane2Demo {
 
   private static void openFrame() {
     JFrame frame = new JFrame("Custom JSplitPane Demo");
-    AwtUtil.ctrlW(frame);
+    CtrlW.closes(frame);
     frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     // Left panel
     JPanel leftPanel = new JPanel(new BorderLayout());

@@ -19,7 +19,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-import ch.alpine.bridge.awt.AwtUtil;
+import ch.alpine.bridge.awt.CtrlW;
 import ch.alpine.bridge.pro.WindowProvider;
 
 class DynamicResizeFrame extends JFrame implements WindowProvider {
@@ -49,7 +49,7 @@ class DynamicResizeFrame extends JFrame implements WindowProvider {
     root.setBackground(new Color(30, 39, 46));
     setContentPane(root);
     bind(root);
-    AwtUtil.ctrlW(this);
+    CtrlW.closes(this);
   }
 
   public void bind(Component comp) {

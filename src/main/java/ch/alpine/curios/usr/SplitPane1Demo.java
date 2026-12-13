@@ -17,7 +17,7 @@ import javax.swing.WindowConstants;
 import javax.swing.plaf.basic.BasicSplitPaneDivider;
 import javax.swing.plaf.basic.BasicSplitPaneUI;
 
-import ch.alpine.bridge.awt.AwtUtil;
+import ch.alpine.bridge.awt.CtrlW;
 
 public class SplitPane1Demo {
   // Persistent preferences storage
@@ -30,7 +30,7 @@ public class SplitPane1Demo {
 
   private static void openFrame() {
     JFrame frame = new JFrame("JSplitPane Persistence Demo");
-    AwtUtil.ctrlW(frame);
+    CtrlW.closes(frame);
     frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     // Left component
     JPanel leftPanel = new JPanel(new BorderLayout());

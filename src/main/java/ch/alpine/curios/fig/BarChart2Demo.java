@@ -27,14 +27,14 @@ class BarChart2Demo extends ShowManipulate {
   public Color color = Color.BLUE;
 
   private Tensor vec() {
-    return Range.of(ofs, ofs+numData);
+    return Range.of(ofs, ofs + numData);
   }
-  
+
   @Override
   protected Show getShow() {
     Tensor series = Tensors.vector(i -> i % 2 == 0 //
         ? vec()
-        : Reverse.of(vec() ), numClas);
+        : Reverse.of(vec()), numClas);
     Show show = new Show();
     Showable showable = show.add(BarChart.of(series, stacked ? PlotOption.STACKED : PlotOption.CLOSE));
     showable.setColor(color);

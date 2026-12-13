@@ -15,7 +15,7 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.AwtUtil;
+import ch.alpine.bridge.awt.CtrlW;
 
 public class WindowPersistenceDemo {
   private static final Preferences prefs = Preferences.userNodeForPackage(WindowPersistenceDemo.class);
@@ -30,7 +30,7 @@ public class WindowPersistenceDemo {
 
   private static void openWindow() {
     JFrame frame = new JFrame("Window Persistence Demo");
-    AwtUtil.ctrlW(frame);
+    CtrlW.closes(frame);
     frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     // Restore window size and position
     int x = prefs.getInt("windowX", DEFAULT_X);

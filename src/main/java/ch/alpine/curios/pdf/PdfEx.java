@@ -9,7 +9,9 @@ import ch.alpine.tensor.pdf.c.CauchyDistribution;
 import ch.alpine.tensor.pdf.c.ExponentialDistribution;
 import ch.alpine.tensor.pdf.c.FRatioDistribution;
 import ch.alpine.tensor.pdf.c.FisherZDistribution;
+import ch.alpine.tensor.pdf.c.FoldedNormalDistribution;
 import ch.alpine.tensor.pdf.c.GammaDistribution;
+import ch.alpine.tensor.pdf.c.HalfNormalDistribution;
 import ch.alpine.tensor.pdf.c.HoytDistribution;
 import ch.alpine.tensor.pdf.c.MaxwellDistribution;
 import ch.alpine.tensor.pdf.c.NakagamiDistribution;
@@ -26,8 +28,10 @@ enum PdfEx {
   CAUCHY(CauchyDistribution.of(2, 3), Clips.absolute(5)),
   EXP(ExponentialDistribution.standard(), Clips.positive(8)),
   FISHERZ(FisherZDistribution.of(2.7, 1.3), Clips.absolute(10)),
+  FOLDED(FoldedNormalDistribution.of(2, 1), Clips.positive(10)),
   FRATIO(FRatioDistribution.of(4.7, 4.3), Clips.positive(10)),
   GAMMA(GammaDistribution.of(1.1, 1), Clips.positive(10)),
+  HALF(HalfNormalDistribution.of(2), Clips.positive(10)),
   HOYT(HoytDistribution.of(0.3, 4.3), Clips.positive(10)),
   MAXWELL1(MaxwellDistribution.of(0.3), Clips.positive(10)),
   MAXWELL2(MaxwellDistribution.of(1.3), Clips.positive(10)),
