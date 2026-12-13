@@ -18,6 +18,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.img.ImageResize;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.io.ImageFormat;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.opt.nd.NdCenters;
@@ -27,7 +28,6 @@ import ch.alpine.tensor.opt.nd.NdTreeMap;
 import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 class DominantColorsDemo implements ManipulateProvider {
@@ -56,7 +56,7 @@ class DominantColorsDemo implements ManipulateProvider {
       Tensor colors = TensorMap.of(rgba -> rgba.maps(Clips.interval(0, 255)), tensor);
       colors.stream().forEach(rgba -> ndMap.insert(rgba, rgba));
       Tensor img = Tensors.of(colors);
-      Show show = new Show("duration: " + Round._4.apply(seconds));
+      Show show = new Show("duration: " + DecimalForm._4.apply(seconds));
       show.add(ImagePlot.of(ImageFormat.of(img), ImageResize.DEGREE_0));
       list.add(show);
     }

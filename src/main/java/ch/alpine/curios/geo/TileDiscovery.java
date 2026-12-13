@@ -26,10 +26,10 @@ import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.ext.Integers;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.Round;
 
 enum TileDiscovery {
   ;
@@ -69,7 +69,7 @@ enum TileDiscovery {
       }
       if (!missing.isEmpty()) {
         BufferedImage bufferedImage = coverageImage(prev, missing);
-        String label = "missing: " + Round._2.apply(SI.PERCENT.unitConvert(Rational.of(missing.size(), prev.size())));
+        String label = "missing: " + DecimalForm._2.apply(SI.PERCENT.unitConvert(Rational.of(missing.size(), prev.size())));
         ShowManipulate showProvider = new ShowManipulate() {
           @Override
           public Show getShow() {

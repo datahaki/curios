@@ -12,11 +12,11 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.ext.ArgMin;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.nrm.Vector2Norm;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.UniformDistribution;
-import ch.alpine.tensor.sca.Round;
 
 /** comparison between subdivision by geodesic averaging with
  * unique biinvariant mean as reference */
@@ -92,8 +92,8 @@ enum BSpline4SplitComparisonShow {
     }
     System.out.println("---");
     System.out.println("wins             =" + Tensors.vectorInt(wint));
-    System.out.println("translation error=" + ert.maps(Round._3));
+    System.out.println("translation error=" + ert.maps(DecimalForm._3));
     System.out.println("wins             =" + Tensors.vectorInt(winm));
-    System.out.println("mean defect error=" + erm.maps(Round._3));
+    System.out.println("mean defect error=" + erm.maps(DecimalForm._3));
   }
 }
