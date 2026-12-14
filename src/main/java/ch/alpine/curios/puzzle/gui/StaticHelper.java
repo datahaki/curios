@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import ch.alpine.bridge.awt.RenderQuality;
-import ch.alpine.bridge.awt.ScalableImage;
+import ch.alpine.curios.ScalableImage;
 import ch.alpine.curios.puzzle.PuzzlePiece;
 import ch.alpine.curios.puzzle.UbongoBoard;
 import ch.alpine.curios.puzzle.UbongoEntry;
