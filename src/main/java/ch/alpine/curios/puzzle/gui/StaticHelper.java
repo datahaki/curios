@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import ch.alpine.bridge.awt.RenderQuality;
-import ch.alpine.curios.ScalableImage;
 import ch.alpine.curios.puzzle.PuzzlePiece;
 import ch.alpine.curios.puzzle.UbongoBoard;
 import ch.alpine.curios.puzzle.UbongoEntry;
@@ -122,7 +121,7 @@ enum StaticHelper {
       int pix = 50;
       int piy = 120;
       graphics.drawImage( //
-          new ScalableImage(ImageFormat.of(tensor)).getScaledInstance(ImageResize.DEGREE_0, RealScalar.of(scale)), //
+          ImageResize.DEGREE_0.of(ImageFormat.of(tensor), RealScalar.of(scale)), //
           pix, piy, null);
     }
     int pix = 0;
@@ -133,7 +132,7 @@ enum StaticHelper {
       int scale = 15;
       int piw = size.get(1) * scale;
       graphics.drawImage( //
-          new ScalableImage(ImageFormat.of(tensor)).getScaledInstance(ImageResize.DEGREE_0, RealScalar.of(scale)), //
+          ImageResize.DEGREE_0.of(ImageFormat.of(tensor), RealScalar.of(scale)), //
           30 + pix, 30, null);
       pix += piw + 20;
     }
