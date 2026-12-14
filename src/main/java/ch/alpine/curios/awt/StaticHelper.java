@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.curios.awt;
 
 import java.util.prefs.Preferences;
