@@ -85,16 +85,16 @@ class UbongoDesigner implements ManipulateProvider, RenderInterface {
   // private final FixGridRender gridRender;
   private Tensor template = Array.zeros(EXT, EXT);
   private SolveThread solveThread = null;
-  private final Path FILE;
+  private final Path path;
 
   public UbongoDesigner() {
     jToolBar.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
     jToolBar.setFloatable(false);
-    FILE = resourceLocator.resolve(UbongoDesigner.class.getSimpleName() + ".csv");
+    path = resourceLocator.resolve(UbongoDesigner.class.getSimpleName() + ".csv");
     try {
-      template = Import.of(FILE);
+      template = Import.of(path);
     } catch (Exception e) {
-      System.err.println("does not exist: " + FILE);
+      System.err.println("does not exist: " + path);
     }
     center(template);
     // ---
@@ -172,7 +172,7 @@ class UbongoDesigner implements ManipulateProvider, RenderInterface {
     if (param.solve.getAndClear()) {
       if (Objects.isNull(solveThread)) {
         try {
-          Export.of(FILE, template);
+          Export.of(path, template);
         } catch (IOException ioException) {
           throw new UncheckedIOException(ioException);
         }

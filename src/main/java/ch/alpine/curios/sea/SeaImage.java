@@ -22,8 +22,8 @@ import ch.alpine.tensor.sca.Ramp;
 
 class SeaImage {
   static void main() throws IOException {
-    Path file = HomeDirectory.Public.resolve("xyz_data_utm32N_Northsea.csv");
-    try (BufferedReader bufferedReader = Files.newBufferedReader(file)) {
+    Path path = HomeDirectory.Public.resolve("xyz_data_utm32N_Northsea.csv");
+    try (BufferedReader bufferedReader = Files.newBufferedReader(path)) {
       CoordinateBoundingBox cbb = CoordinateBounds.of( //
           Tensors.vector(147075.0, 5901725.0, -68.79), //
           Tensors.vector(521975.0, 6210375.0, 13.96));

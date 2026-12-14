@@ -34,8 +34,8 @@ enum UbongoImaging {
       graphics.dispose();
       Path folder = HomeDirectory.Pictures.resolve("ubongo");
       Files.createDirectories(folder);
-      Path file = folder.resolve(ubongoPublish.name() + ".png");
-      try (OutputStream outputStream = Files.newOutputStream(file)) {
+      Path path = folder.resolve(ubongoPublish.name() + ".png");
+      try (OutputStream outputStream = Files.newOutputStream(path)) {
         ImageIO.write(bufferedImage, "png", outputStream);
       }
     }

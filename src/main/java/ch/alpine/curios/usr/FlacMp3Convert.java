@@ -15,12 +15,12 @@ enum FlacMp3Convert {
     Path src = HomeDirectory.Music.resolve("Venom The Last Dance (2024)");
     Path dst = HomeDirectory.Music.resolve("mp3", src.getFileName().toString());
     Files.createDirectories(dst);
-    for (Path file : Files.list(src).toList())
-      if (PathName.of(file).hasExtension("FLAC")) {
+    for (Path path : Files.list(src).toList())
+      if (PathName.of(path).hasExtension("FLAC")) {
         // String fi = file.getAbsolutePath();
-        Path fo = dst.resolve(file.getFileName() + ".mp3");
+        Path fo = dst.resolve(path.getFileName() + ".mp3");
         System.out.println(fo);
-        List<String> list = List.of("ffmpeg", "-i", file.toString(), "-q:a", "0", "-map", "a", fo.toString());
+        List<String> list = List.of("ffmpeg", "-i", path.toString(), "-q:a", "0", "-map", "a", fo.toString());
         ProcessBuilder processBuilder = new ProcessBuilder(list);
         Process process = processBuilder.start();
         process.waitFor();

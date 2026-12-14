@@ -23,9 +23,9 @@ class SbfParser {
   }
 
   private static List<SbfItem> text(SbfType sbfType) throws IOException {
-    Path file = ROOT.resolve(sbfType.name() + ".txt");
+    Path path = ROOT.resolve(sbfType.name() + ".txt");
     List<String> lines = new ArrayList<>();
-    try (InputStream inputStream = Files.newInputStream(file)) {
+    try (InputStream inputStream = Files.newInputStream(path)) {
       lines = ReadLine.of(inputStream).toList();
     }
     int count = sbfType.ofs;
@@ -52,10 +52,10 @@ class SbfParser {
   }
 
   private static List<SbfItem> html(SbfType sbfType) throws IOException {
-    Path file = ROOT.resolve(sbfType.name() + ".html");
+    Path path = ROOT.resolve(sbfType.name() + ".html");
     Path folder = ROOT.resolve(sbfType.name());
     List<String> lines = new ArrayList<>();
-    try (InputStream inputStream = Files.newInputStream(file)) {
+    try (InputStream inputStream = Files.newInputStream(path)) {
       lines = ReadLine.of(inputStream).toList();
     }
     int count = sbfType.ofs;

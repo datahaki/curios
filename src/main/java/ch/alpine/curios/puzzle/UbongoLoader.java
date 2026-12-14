@@ -23,18 +23,18 @@ public enum UbongoLoader {
   }
 
   private List<UbongoSolution> of(UbongoBoards ubongoBoards) {
-    Path file = resourceLocator.resolve(ubongoBoards.name());
-    if (Files.isRegularFile(file))
+    Path path = resourceLocator.resolve(ubongoBoards.name());
+    if (Files.isRegularFile(path))
       try {
-        return Import.object(file);
+        return Import.object(path);
       } catch (Exception exception) {
-        System.err.println("fail load ubongo sol: " + file);
+        System.err.println("fail load ubongo sol: " + path);
       }
     System.out.println("compute");
     List<UbongoSolution> list = ubongoBoards.solve();
     try {
       if (!list.isEmpty())
-        Export.object(file, list);
+        Export.object(path, list);
     } catch (Exception exception) {
       exception.printStackTrace();
     }

@@ -16,8 +16,8 @@ public enum Ply2FormatDemo {
   ;
   static void main() throws IOException {
     Path path = HomeDirectory.Ephemeral.mk_dirs(Plot3DDesign.class.getSimpleName());
-    Path file = path.resolve("doraemon.ply2");
-    try (InputStream inputStream = Files.newInputStream(file)) {
+    Path node = path.resolve("doraemon.ply2");
+    try (InputStream inputStream = Files.newInputStream(node)) {
       SurfaceMesh surfaceMesh = Ply2Format.parse(ReadLine.of(inputStream));
       Export.of(path.resolve("mesh.v.csv"), surfaceMesh.vrt);
       // Export.of(HomeDirectory.file("mesh.i.csv"), surfaceMesh.ind().map(RealScalar.ONE::add));

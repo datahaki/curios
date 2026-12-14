@@ -66,18 +66,18 @@ class ImageGallery {
     createIndex();
   }
 
-  private static String computeHash(Path file) {
+  private static String computeHash(Path path) {
     try {
-      return FileHash.string(file, MessageDigest.getInstance("MD5")).substring(0, 8);
+      return FileHash.string(path, MessageDigest.getInstance("MD5")).substring(0, 8);
     } catch (Exception exception) {
       throw new RuntimeException();
     }
   }
 
-  private boolean isMissing(Path file) {
-    System.out.println(file);
+  private boolean isMissing(Path path) {
+    System.out.println(path);
     try {
-      String key = map.get(file) + ".jpg";
+      String key = map.get(path) + ".jpg";
       boolean exist = true;
       exist &= Files.exists(dst_thumb.resolve(key));
       exist &= Files.exists(dst_image.resolve(key));
@@ -88,15 +88,15 @@ class ImageGallery {
     return false;
   }
 
-  private void handle(Path file) {
+  private void handle(Path path) {
     System.out.println("\\---");
-    System.out.println("recompute " + file);
-    String key = map.get(file) + ".jpg";
+    System.out.println("recompute " + path);
+    String key = map.get(path) + ".jpg";
     System.out.println(key);
     try {
-      final boolean rotate = PhotoImport.rotation(file);
+      final boolean rotate = PhotoImport.rotation(path);
       System.out.println("rotation = " + rotate);
-      final BufferedImage bufferedImage = ImageIO.read(file.toFile());
+      final BufferedImage bufferedImage = ImageIO.read(path.toFile());
       {
         Path ifile = dst_thumb.resolve(key);
         System.out.println(ifile);

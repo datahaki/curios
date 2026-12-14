@@ -16,18 +16,18 @@ import ch.alpine.tensor.img.ImageRotate;
 
 public enum PhotoImport {
   ;
-  public static BufferedImage of(Path file) throws IOException {
-    final boolean rotate = PhotoImport.rotation(file);
+  public static BufferedImage of(Path path) throws IOException {
+    final boolean rotate = PhotoImport.rotation(path);
     System.out.println("rotation = " + rotate);
-    BufferedImage result = ImageIO.read(file.toFile());
+    BufferedImage result = ImageIO.read(path.toFile());
     if (rotate)
       result = ImageRotate.cw(result);
     return result;
   }
 
-  public static boolean rotation(Path file) {
+  public static boolean rotation(Path path) {
     try {
-      Metadata metadata = ImageMetadataReader.readMetadata(file.toFile());
+      Metadata metadata = ImageMetadataReader.readMetadata(path.toFile());
       for (Directory d : metadata.getDirectories())
         if (d.getName().equals("Exif IFD0")) {
           System.out.println(d);

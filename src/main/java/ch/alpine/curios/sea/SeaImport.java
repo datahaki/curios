@@ -27,12 +27,12 @@ class SeaImport {
     ScalarSummaryStatistics sy = new ScalarSummaryStatistics();
     ScalarSummaryStatistics sz = new ScalarSummaryStatistics();
     try (BufferedWriter bufferedWriter = Files.newBufferedWriter(fout)) {
-      for (Path file : Files.list(folder).toList()) {
-        boolean ext = PathName.of(file).hasExtension("xyz");
+      for (Path path : Files.list(folder).toList()) {
+        boolean ext = PathName.of(path).hasExtension("xyz");
         if (ext) {
-          System.out.println(file.getFileName());
+          System.out.println(path.getFileName());
           List<String> lines = new ArrayList<>();
-          try (InputStream inputStream = Files.newInputStream(file)) {
+          try (InputStream inputStream = Files.newInputStream(path)) {
             lines = ReadLine.of(inputStream).toList();
           }
           for (String line : lines) {
