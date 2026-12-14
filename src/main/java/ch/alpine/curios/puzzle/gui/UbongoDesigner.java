@@ -1,18 +1,12 @@
 // code by jph
 package ch.alpine.curios.puzzle.gui;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Container;
 import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.Graphics2D;
-import java.awt.Shape;
-import java.awt.Window;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.font.FontRenderContext;
-import java.awt.font.TextLayout;
-import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -22,21 +16,16 @@ import java.util.Objects;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.JToolBar;
 
-import ch.alpine.bridge.gfx.AffineTransforms;
 import ch.alpine.bridge.gfx.GeometricComponent;
 import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.bridge.gfx.PvmBuilder;
 import ch.alpine.bridge.gfx.RenderInterface;
 import ch.alpine.bridge.io.ResourceLocator;
-import ch.alpine.bridge.pro.WindowProvider;
+import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.bridge.ref.util.FieldsEditor;
-import ch.alpine.bridge.ref.util.ToolbarFieldsEditor;
 import ch.alpine.bridge.util.Fuse;
 import ch.alpine.curios.puzzle.Candidates;
 import ch.alpine.curios.puzzle.PuzzlePiece;
@@ -59,7 +48,8 @@ import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.sca.Floor;
 
-class UbongoDesigner implements WindowProvider, RenderInterface {
+@ReflectionMarker
+class UbongoDesigner implements ManipulateProvider, RenderInterface {
   private static final int EXT = 11;
   public static final Scalar FREE = UbongoBoard.FREE;
   static final Collector<CharSequence, ?, String> EMBRACE = //
@@ -87,13 +77,11 @@ class UbongoDesigner implements WindowProvider, RenderInterface {
     public UbongoBoards ubongoBoards = UbongoBoards.STANDARD;
   }
 
-  private final JFrame jFrame = new JFrame();
-  private final JPanel jPanel = new JPanel(new BorderLayout());
   private final JToolBar jToolBar = new JToolBar();
-  GeometricComponent geometricComponent = new GeometricComponent();
+  private final GeometricComponent geometricComponent = new GeometricComponent();
   private final ResourceLocator resourceLocator = ResourceLocator.of(getClass());
-  private final Param param = new Param();
-  private final Paran paran = new Paran();
+  public final Param param = new Param();
+  public final Paran paran = new Paran();
   // private final FixGridRender gridRender;
   private Tensor template = Array.zeros(EXT, EXT);
   private SolveThread solveThread = null;
@@ -103,17 +91,6 @@ class UbongoDesigner implements WindowProvider, RenderInterface {
     jToolBar.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
     jToolBar.setFloatable(false);
     FILE = resourceLocator.resolve(UbongoDesigner.class.getSimpleName() + ".csv");
-    FieldsEditor fieldsEditor0 = ToolbarFieldsEditor.addToComponent(param, jToolBar);
-    fieldsEditor0.addUniversalListener(this::run2);
-    {
-      FieldsEditor fieldsEditor = ToolbarFieldsEditor.addToComponent(paran, jToolBar);
-      fieldsEditor.addUniversalListener(() -> {
-        center(paran.ubongoBoards.board().mask());
-        param.num = paran.ubongoBoards.use();
-        fieldsEditor0.updateJComponents();
-        geometricComponent.repaint();
-      });
-    }
     try {
       template = Import.of(FILE);
     } catch (Exception e) {
@@ -143,9 +120,6 @@ class UbongoDesigner implements WindowProvider, RenderInterface {
       }
     });
     geometricComponent.addRenderInterface(this);
-    jPanel.add(jToolBar, BorderLayout.NORTH);
-    jPanel.add(geometricComponent, BorderLayout.CENTER);
-    jFrame.setContentPane(jPanel);
   }
 
   @Override
@@ -185,19 +159,6 @@ class UbongoDesigner implements WindowProvider, RenderInterface {
         // System.out.println("finished thread");
         solveThread = null;
       }
-    }
-    if (false) {
-      FontRenderContext fontRenderContext = graphics.getFontRenderContext();
-      Font font = new Font("Helvetica", 1, 60);
-      String string = new String("Java Source and Support.");
-      TextLayout textLayout = new TextLayout(string, font, fontRenderContext);
-      AffineTransform transform = AffineTransforms.of(Se2Matrix.of(Tensors.vector(0, 100, 0)));
-      Shape shape = textLayout.getOutline(null);
-      graphics.transform(transform);
-      graphics.setColor(Color.RED);
-      graphics.fill(shape);
-      graphics.setColor(Color.BLUE);
-      graphics.draw(shape);
     }
   }
 
@@ -243,8 +204,16 @@ class UbongoDesigner implements WindowProvider, RenderInterface {
   }
 
   @Override
-  public Window getWindow() {
-    return jFrame;
+  public Container getContainer() {
+    {
+      center(paran.ubongoBoards.board().mask());
+      param.num = paran.ubongoBoards.use();
+      // TODO need mechanism to update fields
+      // updateJComponents();
+      run2();
+    }
+    geometricComponent.repaint();
+    return geometricComponent;
   }
 
   static void main() {

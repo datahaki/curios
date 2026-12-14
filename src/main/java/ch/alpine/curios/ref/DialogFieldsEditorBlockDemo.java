@@ -13,6 +13,7 @@ import ch.alpine.tensor.mat.re.Pivots;
 
 enum DialogFieldsEditorBlockDemo {
   ;
+  @ReflectionMarker
   public static class DoneNest {
     public final DoneCheck doneCheck = new DoneCheck();
   }
@@ -25,13 +26,16 @@ enum DialogFieldsEditorBlockDemo {
     public Boolean status = false;
   }
 
-  static void main() {
+  static void main() throws InterruptedException {
     LookAndFeels.autoDetect();
     DoneNest doneNest = new DoneNest();
     Optional<DoneNest> optional = DialogFieldsEditor.block(null, doneNest, "here");
-    System.out.println("HERE");
     optional.ifPresent(object -> ObjectProperties.list(object).forEach(System.out::println));
     // WindowClosed.runs(dialogFieldsEditor, () -> System.out.println(dialogFieldsEditor.getSelection()));
+    IO.println("====");
+    ObjectProperties.list(doneNest).forEach(System.out::println);
+    Thread.sleep(100);
+    IO.println("====");
     ObjectProperties.list(doneNest).forEach(System.out::println);
   }
 }
