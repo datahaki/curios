@@ -30,7 +30,7 @@ import ch.alpine.tensor.pdf.c.UniformDistribution;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.Clips;
 
-enum TensorComputeContests implements ComputeContest {
+enum TensorContests implements ComputeContest {
   PREALLOCATE {
     @Override
     public String[] labels() {

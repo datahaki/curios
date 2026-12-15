@@ -1,4 +1,4 @@
-// code by jph1ec
+// code by jph1
 package ch.alpine.curios.speed;
 
 import java.util.List;
@@ -6,9 +6,13 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.math.SI;
+import ch.alpine.bridge.ref.ann.FieldSelectionArray;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -19,9 +23,21 @@ import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.red.Total;
 
-enum StaticHelper {
-  ;
-  public static Show runAndShow(ComputeContest computeContest, Scalar timeout) {
+@ReflectionMarker
+public abstract class ComputeContestShow extends ShowManipulate {
+  @FieldSelectionArray({ "0.5[s]", "1[s]", "2[s]", "5[s]", "10[s]" })
+  public Scalar timeout = Quantity.of(1, "s");
+  public transient Fuse recompute = Fuse.init();
+
+  @Override
+  protected final Show getShow() {
+    recompute.getAndClear();
+    return ComputeContestShow.create(computeContest(), timeout);
+  }
+
+  protected abstract ComputeContest computeContest();
+
+  public static Show create(ComputeContest computeContest, Scalar timeout) {
     int initialCapacity = 10000;
     Tensor t_ser = Tensors.reserve(initialCapacity);
     Tensor t_par = Tensors.reserve(initialCapacity);
@@ -41,8 +57,10 @@ enum StaticHelper {
         t_arr[i].stop();
       }
       boolean validate = computeContest.validate(objts[0], objts[1]);
-      if (!validate)
+      if (!validate) {
         System.err.println("not equal: " + count);
+        break;
+      }
       Scalar n = RealScalar.of(count);
       total = total.add(t_arr[0].seconds());
       total = total.add(t_arr[1].seconds());
@@ -52,10 +70,8 @@ enum StaticHelper {
     } while (Scalars.lessThan(total, timeout) //
         && t_ser.length() < initialCapacity);
     Show show = new Show();
-    Showable s1;
-    Showable s2;
-    s1 = show.add(ListLinePlot.of(t_ser));
-    s2 = show.add(ListLinePlot.of(t_par));
+    Showable s1 = show.add(ListLinePlot.of(t_ser));
+    Showable s2 = show.add(ListLinePlot.of(t_par));
     Scalar t1 = Total.ofVector(t_ser.get(Tensor.ALL, 1));
     Scalar t2 = Total.ofVector(t_par.get(Tensor.ALL, 1));
     String[] labels = computeContest.labels();

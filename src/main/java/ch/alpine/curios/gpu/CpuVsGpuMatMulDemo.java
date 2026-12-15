@@ -45,8 +45,7 @@ enum CpuVsGpuMatMulDemo implements VoidProvider {
       if (gc != null)
         gc.close();
       double gpuMs = ((System.nanoTime() - gpuStart) / 1e6) / iterations;
-      System.out.printf("n=%d CPU=%.3f ms (%.3f) GPU=%.3f ms (%.3f)%n",
-          n, cpuMs, cpuOut[0][0], gpuMs, gpuFlat.length > 0 ? gpuFlat[0] : 0f);
+      System.out.printf("n=%d CPU=%.3f ms (%.3f) GPU=%.3f ms (%.3f)%n", n, cpuMs, cpuOut[0][0], gpuMs, gpuFlat.length > 0 ? gpuFlat[0] : 0f);
     }
     return null;
   }

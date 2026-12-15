@@ -38,8 +38,7 @@ enum RoundTripMatMulDemo implements VoidProvider {
           sink = ga.matMul(gb).toFloatArray();
         }
       double avgMs = ((System.nanoTime() - startNs) / 1e6) / iterations;
-      System.out.printf("n=%d roundTrip=%.3f ms sample=%.3f%n",
-          n, avgMs, sink.length > 0 ? sink[0] : 0f);
+      System.out.printf("n=%d roundTrip=%.3f ms sample=%.3f%n", n, avgMs, sink.length > 0 ? sink[0] : 0f);
     }
     return null;
   }
