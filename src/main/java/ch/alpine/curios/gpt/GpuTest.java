@@ -9,7 +9,8 @@ import ai.djl.ndarray.types.Shape;
 
 public class GpuTest {
   public static void main(String[] args) {
-    System.setProperty("PYTORCH_FLAVOR", "cu121");
+    System.setProperty("PYTORCH_VERSION", "2.7.1");
+    System.setProperty("PYTORCH_FLAVOR", "cu128");
     System.setProperty("ai.djl.pytorch.num_interop_threads", "4");
     System.setProperty("ai.djl.pytorch.num_threads", "8");
     System.out.println("Engine: " + Engine.getInstance().getEngineName());

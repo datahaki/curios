@@ -12,9 +12,8 @@ enum GpuComputationDemo implements VoidProvider {
 
   @Override
   public Void runStandalone() {
-    System.setProperty("PYTORCH_VERSION", "2.5.1");
-    System.setProperty("PYTORCH_FLAVOR", "cu124");
-//    System.setProperty("PYTORCH_FLAVOR", "cu124");
+    System.setProperty("PYTORCH_VERSION", "2.7.1");
+    System.setProperty("PYTORCH_FLAVOR", "cu128");
     System.setProperty("ai.djl.pytorch.num_interop_threads", "4");
     System.setProperty("ai.djl.pytorch.num_threads", "8");
     try (NDManager manager = NDManager.newBaseManager(Device.gpu())) {
