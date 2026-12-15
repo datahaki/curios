@@ -1,5 +1,5 @@
 // code by chatgpt
-package ch.alpine.curios.gpt;
+package ch.alpine.curios.gpu;
 
 import ai.djl.Device;
 import ai.djl.engine.Engine;

@@ -7,18 +7,13 @@ enum Dep {
   COMPILER("org.apache.maven.plugins", "maven-compiler-plugin", "3.16.0"),
   SOURCE("org.apache.maven.plugins", "maven-source-plugin", "3.4.0"),
   JAVADOC("org.apache.maven.plugins", "maven-javadoc-plugin", "3.12.0"),
-  SUREFIRE("org.apache.maven.plugins", "maven-surefire-plugin", "3.6.1"),
-  FAILSAFE("org.apache.maven.plugins", "maven-failsafe-plugin", "3.6.1"),
+  SUREFIRE("org.apache.maven.plugins", "maven-surefire-plugin", "3.7.0"),
+  FAILSAFE("org.apache.maven.plugins", "maven-failsafe-plugin", "3.7.0"),
   GPG("org.apache.maven.plugins", "maven-gpg-plugin", "3.2.8"),
   SONATYPE("org.sonatype.central", "central-publishing-maven-plugin", "0.10.0"),
   DEPLOY("org.apache.maven.plugins", "maven-deploy-plugin", "3.2.0"),
   FLATLAF("com.formdev", "flatlaf", "3.8"),
   METADATA("com.drewnoakes", "metadata-extractor", "2.22.0"),
-  // ---
-  DJL_API("ai.djl", "api", "0.36.0"),
-  DJL_PYT("ai.djl.pytorch", "pytorch-engine", "0.36.0"),
-  DJL_CPU("ai.djl.pytorch", "pytorch-native-cpu", "2.1.2"),
-  DJL_CUD("ai.djl.pytorch", "pytorch-native-cu121", "2.3.1"),
   // ---
   PITEST("org.pitest", "pitest-maven", "1.22.1"),
   // ---

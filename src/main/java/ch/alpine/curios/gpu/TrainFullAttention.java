@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.gpt;
+package ch.alpine.curios.gpu;
 
 import java.util.Random;
 
