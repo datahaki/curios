@@ -19,9 +19,7 @@ enum GpuComputationDemo implements VoidProvider {
   public Void runStandalone() {
     System.setProperty("PYTORCH_VERSION", "2.7.1");
     System.setProperty("PYTORCH_FLAVOR", "cu128");
-    IO.println("all properties set");
     try (NDManager manager = NDManager.newBaseManager(Device.gpu())) {
-      IO.println("manager " + manager);
       Tensor vectorA = Tensors.vector(1, 2, 3, 4, 5, 6);
       Tensor tensorA = ArrayReshape.of(vectorA, 3, 2);
       Tensor vectorB = Tensors.vector(5, 6, 7, 8);

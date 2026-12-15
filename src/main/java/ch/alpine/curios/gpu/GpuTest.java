@@ -7,8 +7,9 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.Shape;
 
-public class GpuTest {
-  public static void main(String[] args) {
+enum GpuTest {
+  ;
+  static void main() {
     System.setProperty("PYTORCH_VERSION", "2.7.1");
     System.setProperty("PYTORCH_FLAVOR", "cu128");
     System.setProperty("ai.djl.pytorch.num_interop_threads", "4");

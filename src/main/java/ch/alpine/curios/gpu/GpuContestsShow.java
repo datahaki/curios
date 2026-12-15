@@ -6,7 +6,7 @@ import ch.alpine.curios.speed.ComputeContest;
 import ch.alpine.curios.speed.ComputeContestShow;
 
 @ReflectionMarker
-public class GpuContestsShow extends ComputeContestShow {
+class GpuContestsShow extends ComputeContestShow {
   public GpuContests gpuContests = GpuContests.MAT_MAT;
 
   @Override
@@ -15,7 +15,6 @@ public class GpuContestsShow extends ComputeContestShow {
   }
 
   static void main() {
-    GpuWarmup.INSTANCE.name();
     new GpuContestsShow().runStandalone();
   }
 }
