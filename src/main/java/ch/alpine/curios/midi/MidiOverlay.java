@@ -20,7 +20,7 @@ import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.bridge.util.Fuse;
 
 @ReflectionMarker
-public class MidiOverlay {
+class MidiOverlay {
   public final SingleTone singleTone = new SingleTone();
   public transient Fuse program_change = Fuse.init();
   public transient Fuse on = Fuse.init();
@@ -35,7 +35,7 @@ public class MidiOverlay {
     // ---
     MidiDevice midiDevice = null;
     for (Info info : MidiDevices.getList(MidiPutPredicate.INSTANCE, 100)) {
-      if (info.getName().matches(YamahaOnLinux.MIDI_PUT))
+      if (YamahaOnLinux.MIDI_PUT.check(info))
         midiDevice = MidiSystem.getMidiDevice(info);
     }
     if (Objects.isNull(midiDevice)) {

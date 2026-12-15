@@ -7,7 +7,7 @@ import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
-public class DrumKitParam {
+class DrumKitParam {
   public DrumKit drumKit = DrumKit.COWBELL;
   @FieldClip(min = "0", max = "127")
   @FieldSlider(showValue = true)

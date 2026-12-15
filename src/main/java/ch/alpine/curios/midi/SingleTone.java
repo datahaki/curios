@@ -6,7 +6,7 @@ import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
-public class SingleTone {
+class SingleTone {
   @FieldClip(min = "0", max = "15")
   public Integer channel = 0;
   public final InstrumentSelection instrumentSelection = new InstrumentSelection();

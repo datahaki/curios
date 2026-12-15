@@ -23,7 +23,7 @@ enum MidiForwardChordDemo {
   static void main() throws Exception {
     MidiDevice midiDevice0 = null;
     for (Info info : MidiDevices.getList(MidiPutPredicate.INSTANCE, 100)) {
-      if (info.getName().matches(YamahaOnLinux.MIDI_PUT))
+      if (YamahaOnLinux.MIDI_PUT.check(info))
         midiDevice0 = MidiSystem.getMidiDevice(info);
     }
     if (Objects.isNull(midiDevice0)) {
@@ -37,7 +37,7 @@ enum MidiForwardChordDemo {
     receiver.send(new ShortMessage(ShortMessage.PROGRAM_CHANGE + 1, 73, 0), -1); // select instrument
     MidiDevice midiDevice1 = null;
     for (Info info : MidiDevices.getList(MidiGetPredicate.INSTANCE, 100)) {
-      if (info.getName().matches(YamahaOnLinux.MIDI_GET))
+      if (YamahaOnLinux.MIDI_GET.check(info))
         midiDevice1 = MidiSystem.getMidiDevice(info);
     }
     if (Objects.isNull(midiDevice1)) {

@@ -20,7 +20,7 @@ enum MidiTransmitterDemo {
   static void main() throws Exception {
     MidiDevice midiDevice = null;
     for (Info info : MidiDevices.getList(MidiGetPredicate.INSTANCE, 100)) {
-      if (info.getName().matches(YamahaOnLinux.MIDI_GET))
+      if (YamahaOnLinux.MIDI_GET.check(info))
         midiDevice = MidiSystem.getMidiDevice(info);
     }
     if (Objects.isNull(midiDevice)) {

@@ -21,7 +21,7 @@ import ch.alpine.bridge.ref.util.FieldsEditor;
 import ch.alpine.bridge.swing.LookAndFeels;
 
 @ReflectionMarker
-public class MidiXgOnOff {
+class MidiXgOnOff {
   public final SingleToneXg singleToneXg = new SingleToneXg();
   public Boolean play = false;
 
@@ -34,7 +34,7 @@ public class MidiXgOnOff {
     // ---
     MidiDevice midiDevice = null;
     for (Info info : MidiDevices.getList(MidiPutPredicate.INSTANCE, 100)) {
-      if (info.getName().matches(YamahaOnLinux.MIDI_PUT))
+      if (YamahaOnLinux.MIDI_PUT.check(info))
         midiDevice = MidiSystem.getMidiDevice(info);
     }
     if (Objects.isNull(midiDevice)) {

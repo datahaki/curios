@@ -7,7 +7,7 @@ import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
-public class SingleToneXg {
+class SingleToneXg {
   @FieldClip(min = "0", max = "15")
   public Integer channel = 0;
   public Integer pitch = 64;

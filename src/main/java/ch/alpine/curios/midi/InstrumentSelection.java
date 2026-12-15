@@ -9,7 +9,7 @@ import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
-public class InstrumentSelection {
+class InstrumentSelection {
   public VoiceGroup voiceGroup;
   @FieldSelectionCallback("inGroup")
   public MidiInstrument midiInstrument;
