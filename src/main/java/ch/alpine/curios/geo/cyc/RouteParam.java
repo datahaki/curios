@@ -13,8 +13,8 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.qty.DateTime;
-import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 class RouteParam {
@@ -31,7 +31,7 @@ class RouteParam {
   public String line(Tensor path) {
     return Stream.concat( //
         Stream.of(DateTime.of(localDate, LocalTime.MIDNIGHT), km, up, dn), //
-        Flatten.scalars(path).map(SUO).map(Round._7)) //
+        Flatten.scalars(path).map(SUO).map(DecimalForm._7)) //
         .map(Object::toString) //
         .collect(Collectors.joining(","));
   }

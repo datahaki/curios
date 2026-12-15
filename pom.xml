@@ -15,7 +15,17 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<github.global.server>github</github.global.server>
 	</properties>
-
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>ai.djl</groupId>
+      <artifactId>bom</artifactId>
+      <version>0.36.0</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
 	<dependencies>
 		<dependency>
 			<groupId>io.github.datahaki</groupId>
@@ -49,30 +59,34 @@
 		</dependency>
 
 		<!-- Core DJL API -->
-		<dependency>
-			<groupId>ai.djl</groupId>
-			<artifactId>api</artifactId>
-			<version>0.36.0</version>
-		</dependency>
-		<!-- PyTorch Engine (Handles the CUDA 12+ bridge) -->
-		<dependency>
-			<groupId>ai.djl.pytorch</groupId>
-			<artifactId>pytorch-engine</artifactId>
-			<version>0.36.0</version>
-		</dependency>
-		<dependency>
-			<groupId>ai.djl.pytorch</groupId>
-			<artifactId>pytorch-native-cpu</artifactId>
-			<version>2.1.2</version>
-		</dependency>
-		<dependency>
-			<groupId>ai.djl.pytorch</groupId>
-			<artifactId>pytorch-native-cu121</artifactId>
-			<version>2.3.1</version>
-			<classifier>linux-x86_64</classifier>
-			<scope>runtime</scope>
-		</dependency>
 
+<dependency>
+    <groupId>ai.djl</groupId>
+    <artifactId>api</artifactId>
+  </dependency>
+  <dependency>
+    <groupId>ai.djl.pytorch</groupId>
+    <artifactId>pytorch-engine</artifactId>
+  </dependency>
+  <dependency>
+    <groupId>ai.djl.pytorch</groupId>
+    <artifactId>pytorch-native-cu124</artifactId>
+    <classifier>linux-x86_64</classifier>
+    <scope>runtime</scope>
+  </dependency>
+<dependency>
+    <groupId>ai.djl.pytorch</groupId>
+    <artifactId>pytorch-jni</artifactId>
+    <version>2.5.1-0.36.0</version>
+    <scope>runtime</scope>
+</dependency>
+<dependency>
+    <groupId>ai.djl.pytorch</groupId>
+    <artifactId>pytorch-native-cu124</artifactId>
+    <version>2.5.1</version>
+    <classifier>linux-x86_64</classifier>
+    <scope>runtime</scope>
+</dependency>
 		<dependency>
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-simple</artifactId>

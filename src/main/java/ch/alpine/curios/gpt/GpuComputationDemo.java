@@ -12,17 +12,15 @@ enum GpuComputationDemo implements VoidProvider {
 
   @Override
   public Void runStandalone() {
-    System.setProperty("PYTORCH_FLAVOR", "cu121");
+    System.setProperty("PYTORCH_VERSION", "2.5.1");
+    System.setProperty("PYTORCH_FLAVOR", "cu124");
+//    System.setProperty("PYTORCH_FLAVOR", "cu124");
     System.setProperty("ai.djl.pytorch.num_interop_threads", "4");
     System.setProperty("ai.djl.pytorch.num_threads", "8");
-    // Create an NDManager assigned explicitly to your RTX 5060
     try (NDManager manager = NDManager.newBaseManager(Device.gpu())) {
-      // Create two matrices directly on the GPU VRAM
       NDArray matrixA = manager.create(new float[] { 1.0f, 2.0f, 3.0f, 4.0f }, new Shape(2, 2));
       NDArray matrixB = manager.create(new float[] { 5.0f, 6.0f, 7.0f, 8.0f }, new Shape(2, 2));
-      // Perform matrix multiplication on the GPU
       NDArray result = matrixA.matMul(matrixB);
-      // Print the result (pulls data from GPU back to CPU/RAM)
       System.out.println("Result: " + result);
     }
     return null;
