@@ -27,11 +27,11 @@ import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.math.SI;
+import ch.alpine.bridge.pro.Manipulate;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.bridge.util.Fuse;
-import ch.alpine.curios.geo.GeoBoundaries;
 import ch.alpine.curios.geo.MapParam;
 import ch.alpine.curios.geo.reg.RegionTiles;
 import ch.alpine.tensor.Tensor;
@@ -54,7 +54,7 @@ class MapBoundaries implements ManipulateProvider {
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
       {
-        Tensor paths = GeoBoundaries.INSTANCE.cache_apply(boundariesParam.country);
+        Tensor paths = boundariesParam.cache_apply();
         if (Objects.nonNull(paths)) {
           Show show = Shows.undecorated(new Show());
           show.showOptions.flags.clear();
@@ -68,7 +68,7 @@ class MapBoundaries implements ManipulateProvider {
       }
       if (load.getAndClear()) {
         new Thread(() -> {
-          Tensor all = GeoBoundaries.INSTANCE.cache_apply(boundariesParam.country);
+          Tensor all = boundariesParam.cache_apply();
           if (Objects.nonNull(all)) {
             RegionTiles regionTiles = new RegionTiles(all, depth);
             ShowGridComponent.asJFrame(regionTiles.shows());
@@ -99,7 +99,8 @@ class MapBoundaries implements ManipulateProvider {
               suo.apply(lon_lat.Get(0)).number().doubleValue(), //
               suo.apply(lon_lat.Get(1)).number().doubleValue());
           Point point = gf.createPoint(cd);
-          boundariesParam.country = GeoBoundaries.INSTANCE.inside(point);
+          boundariesParam.setInside(point);
+          Manipulate.update(MapBoundaries.this);
           tileComponent.repaint();
           break;
         }

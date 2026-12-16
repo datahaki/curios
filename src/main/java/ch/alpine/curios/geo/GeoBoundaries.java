@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Stream;
@@ -27,7 +28,9 @@ import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.ext.HomeDirectory;
 
 public enum GeoBoundaries {
-  INSTANCE;
+  ADM0,
+  ADM1,
+  ADM2;
 
   private final ObjectMapper objectMapper = new ObjectMapper();
   private JsonNode jsonNode;
@@ -38,7 +41,8 @@ public enum GeoBoundaries {
   private GeoBoundaries() {
     try {
       objectMapper.registerModule(new JtsModule());
-      File file = HomeDirectory.Database.resolve("GeoBoundaries", "geoBoundariesCGAZ_ADM0.geojson").toFile();
+      String filename = "geoBoundariesCGAZ_" + name() + ".geojson";
+      File file = HomeDirectory.Database.resolve("GeoBoundaries", filename).toFile();
       jsonNode = objectMapper.readTree(file);
       for (JsonNode feature : jsonNode.path("features")) {
         String name = feature.path("properties").path("shapeName").asText("Unknown");
@@ -54,20 +58,20 @@ public enum GeoBoundaries {
     return Collections.unmodifiableList(all);
   }
 
-  public String inside(Point point) {
+  public Optional<String> inside(Point point) {
     for (JsonNode feature : jsonNode.path("features")) {
       JsonNode geometryNode = feature.path("geometry");
       try {
         Geometry geometry = objectMapper.treeToValue(geometryNode, Geometry.class);
         if (geometry.contains(point)) {
           String name = feature.path("properties").path("shapeName").asText("Unknown");
-          return name;
+          return Optional.of(name);
         }
       } catch (Exception e) {
         // TODO handle exception
       }
     }
-    return "";
+    return Optional.empty();
   }
 
   private Geometry getCountry(String target) throws JsonProcessingException, IllegalArgumentException {
@@ -92,17 +96,17 @@ public enum GeoBoundaries {
     try {
       Geometry geometry = getCountry(name);
       if (Objects.nonNull(geometry)) {
-        Tensor paths = Tensors.empty();
+        Tensor paths = Tensors.reserve(geometry.getNumGeometries());
         for (int i = 0; i < geometry.getNumGeometries(); i++) {
           Geometry polygon = geometry.getGeometryN(i);
           Coordinate[] coordinates = polygon.getCoordinates();
-          int last = coordinates.length - 1;
-          boolean equals2d = coordinates[0].equals2D(coordinates[last], 1e-12);
-          int limit = equals2d ? last : coordinates.length;
+          final int last = coordinates.length - 1;
+          final boolean equals2d = coordinates[0].equals2D(coordinates[last], 1e-12);
+          final int limit = equals2d ? last : coordinates.length;
           if (3 < limit) {
             Tensor path = Tensor.of(Stream.of(coordinates) //
                 .limit(limit) //
-                .map(GeoBoundaries::toPoint));
+                .map(GeoBoundaries::toPoint), limit);
             paths.append(path);
           }
         }

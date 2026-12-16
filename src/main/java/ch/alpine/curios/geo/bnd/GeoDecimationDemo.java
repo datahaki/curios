@@ -16,7 +16,6 @@ import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.curios.geo.GeoBoundaries;
 import ch.alpine.sophis.decim.CurveDecimation;
 import ch.alpine.sophis.decim.RnCurveDecimation;
 import ch.alpine.tensor.Scalar;
@@ -28,7 +27,7 @@ class GeoDecimationDemo implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    Tensor tensor = GeoBoundaries.INSTANCE.cache_apply(boundariesParam.country);
+    Tensor tensor = boundariesParam.cache_apply();
     if (Objects.isNull(tensor))
       return new JLabel("country unknown", SwingConstants.CENTER);
     Scalar epsilon = boundariesParam.epsilon();

@@ -23,7 +23,6 @@ import ch.alpine.bridge.fig.plt.StringPlot;
 import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.curios.geo.GeoBoundaries;
 import ch.alpine.sophis.crv.d2.PolygonArea;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -39,7 +38,7 @@ class GeoBoundariesDemo implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    Tensor tensor = GeoBoundaries.INSTANCE.cache_apply(boundariesParam.country);
+    Tensor tensor = boundariesParam.cache_apply();
     if (Objects.isNull(tensor)) {
       return new JLabel("country unknown", SwingConstants.CENTER);
     }
