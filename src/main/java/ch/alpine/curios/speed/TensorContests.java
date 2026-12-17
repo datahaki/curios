@@ -29,6 +29,7 @@ import ch.alpine.tensor.pdf.c.NormalDistribution;
 import ch.alpine.tensor.pdf.c.UniformDistribution;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.Clips;
+import ch.alpine.tensor.sca.N;
 
 enum TensorContests implements ComputeContest {
   PREALLOCATE {
@@ -207,6 +208,28 @@ enum TensorContests implements ComputeContest {
       return List.of( //
           () -> Inverse.of(a), //
           () -> PseudoInverse.of(a));
+    }
+
+    @Override
+    public boolean validate(Object... objects) {
+      return Chop._04.isClose((Tensor) objects[0], (Tensor) objects[1]);
+    }
+  },
+  DECIMAL_INV {
+    final Distribution districimals = UniformDistribution.unit(30);
+
+    @Override
+    public String[] labels() {
+      return new String[] { "inv", "decimal inv" };
+    }
+
+    @Override
+    public List<Supplier<?>> list(int n) {
+      Tensor b = RandomVariate.of(districimals, n, n);
+      Tensor a = b.maps(N.DOUBLE);
+      return List.of( //
+          () -> Inverse.of(a), //
+          () -> Inverse.of(b));
     }
 
     @Override

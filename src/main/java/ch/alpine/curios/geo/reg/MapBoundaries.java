@@ -50,7 +50,7 @@ class MapBoundaries implements ManipulateProvider {
   // ---
   private final TileComponent tileComponent = new TileComponent() {
     @Override
-    public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
+    protected void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
       {
         Tensor paths = boundariesParam.cache_apply();

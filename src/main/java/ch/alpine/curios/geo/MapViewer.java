@@ -8,11 +8,14 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Shape;
+import java.awt.event.MouseEvent;
 import java.awt.geom.Ellipse2D;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 
+import ch.alpine.bridge.awt.LazyMouse;
+import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
@@ -24,6 +27,7 @@ import ch.alpine.bridge.fig.plt.StringPlot;
 import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
 import ch.alpine.bridge.geo.Sunpoint;
 import ch.alpine.bridge.geo.TileComponent;
+import ch.alpine.bridge.geo.TileImageCache;
 import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
@@ -55,7 +59,7 @@ class MapViewer implements ManipulateProvider {
   // ---
   private final TileComponent tileComponent = new TileComponent() {
     @Override
-    public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
+    protected void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
       RenderQuality.smoothLine(graphics, false);
       Dimension dimension = getSize();
@@ -98,7 +102,8 @@ class MapViewer implements ManipulateProvider {
               minimap.setSize(new Dimension(diamet, diamet));
               minimap.printAll(gfx); // causes enforeBounds!
               // minitile = minimap.getTilePixel();
-              Optional<TilePixel> zoomIncr = origin().widIncr(-minizoom * 256, tileServer.z_max());
+              // TODO the math here is probably overly complicated
+              Optional<TilePixel> zoomIncr = fromPoint(new Point(0, 0)).widIncr(-minizoom * 256, tileServer.z_max());
               if (zoomIncr.isPresent()) {
                 TilePixel zoom = zoomIncr.orElseThrow();
                 Point point = zoom.offsetTo(minitile);
@@ -129,6 +134,29 @@ class MapViewer implements ManipulateProvider {
     tileComponent.setTilePixel(mapParam.load());
     tileComponent.axis_x = false;
     tileComponent.axis_y = false;
+    LazyMouse lazyMouse = new LazyMouse(new LazyMouseListener() {
+      @Override
+      public void lazyClicked(MouseEvent mouseEvent) {
+        TilePixel tilePixel = tileComponent.fromPoint(mouseEvent.getPoint());
+        final int z_now = tilePixel.tile().z();
+        Tensor lon_lat_center = tilePixel.lon_lat_center();
+        TileImageCache tileImageCache = tileServers.tileImageCache();
+        int z_goal = z_now + 1;
+        int z_max = z_goal + 4;
+        for (int z = z_goal; z < z_max; ++z) {
+          Optional<TilePixel> optional = TilePixel.from(z, 256, lon_lat_center);
+          if (optional.isPresent()) {
+            boolean availableOffline = tileImageCache.isAvailableOffline(optional.orElseThrow().tile());
+            if (!availableOffline)
+              break;
+            z_goal = z;
+          } else
+            break;
+        }
+        tileComponent.setZoomAtMouse(z_goal);
+      }
+    });
+    lazyMouse.attachTo(tileComponent);
   }
 
   @Override

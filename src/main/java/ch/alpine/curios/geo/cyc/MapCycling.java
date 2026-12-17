@@ -63,13 +63,13 @@ class MapCycling implements ManipulateProvider {
   // ---
   private final TileComponent tileComponent = new TileComponent() {
     @Override
-    public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
+    protected void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
       RenderQuality.smoothLine(graphics, false);
       {
         ColorDataIndexed cdi = cdl.cyclic().deriveWithAlpha(128 + 64);
         Show show = Shows.undecorated(new Show(cdi));
-        if (origin().tile().z() < 10) {
+        if (getTilePixel().tile().z() < 10) {
           for (Splits splits : Splits.values()) {
             RouteDatabase.INSTANCE.routeRecords().stream() //
                 .filter(seg -> splits.clip.isInside(seg.localDate())) //
