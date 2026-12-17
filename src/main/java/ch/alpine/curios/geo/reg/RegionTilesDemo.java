@@ -11,7 +11,6 @@ import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.Plot;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.curios.geo.GeoBoundaries;
 import ch.alpine.curios.geo.reg.RegionTiles.LevelSet;
 import ch.alpine.sophis.crv.d2.PolygonArea;
 import ch.alpine.tensor.Scalar;

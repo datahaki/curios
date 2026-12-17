@@ -12,26 +12,28 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Flatten;
-import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.qty.DateTime;
 
 @ReflectionMarker
 class RouteParam {
-  static final ScalarUnaryOperator SUO = SI.DEGREES.quantityMagnitude();
   public LocalDate localDate = LocalDate.now();
   public Scalar km = RealScalar.ZERO;
   public Integer up = 0;
   public Integer dn = 0;
 
   public RouteRecord rec(Tensor path) {
-    return new RouteRecord(DateTime.of(localDate, LocalTime.MIDNIGHT), km, RealScalar.of(up), RealScalar.of(dn), path);
+    return new RouteRecord( //
+        DateTime.of(localDate, LocalTime.MIDNIGHT), //
+        km, RealScalar.of(up), RealScalar.of(dn), //
+        path);
   }
 
   public String line(Tensor path) {
     return Stream.concat( //
-        Stream.of(DateTime.of(localDate, LocalTime.MIDNIGHT), km, up, dn), //
-        Flatten.scalars(path).map(SUO).map(DecimalForm._7)) //
+        Stream.of(DateTime.of(localDate, LocalTime.MIDNIGHT), //
+            km, up, dn), //
+        Flatten.scalars(path).map(SI.DEGREES.quantityMagnitude()).map(DecimalForm._7)) //
         .map(Object::toString) //
         .collect(Collectors.joining(","));
   }

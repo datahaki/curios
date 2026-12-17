@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.geo.bnd;
+package ch.alpine.curios.geo.reg;
 
 import java.awt.Color;
 import java.awt.Container;

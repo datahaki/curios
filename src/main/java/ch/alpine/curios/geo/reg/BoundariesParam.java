@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.geo.bnd;
+package ch.alpine.curios.geo.reg;
 
 import java.util.List;
 import java.util.Optional;
@@ -10,14 +10,13 @@ import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.curios.geo.GeoBoundaries;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.sca.exp.Exp;
 
 @ReflectionMarker
-public class BoundariesParam {
+class BoundariesParam {
   public GeoBoundaries adm = GeoBoundaries.ADM0;
   @FieldSelectionCallback("countries")
   public String name = "Spain";

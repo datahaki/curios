@@ -12,10 +12,12 @@ import ch.alpine.tensor.sca.Clips;
 enum Splits {
   _2023,
   _2024,
-  _2026,;
+  _2026,
+  //
+  ;
 
-  final String legend = name().substring(1);
-  final Clip clip;
+  public final String legend = name().substring(1);
+  public final Clip clip;
 
   Splits() {
     int year = Integer.parseInt(legend);
@@ -24,7 +26,7 @@ enum Splits {
     clip = Clips.interval(beg, end);
   }
 
-  static Splits id(Scalar localDate) {
+  public static Splits id(Scalar localDate) {
     DateTime dateTime = (DateTime) localDate;
     for (Splits splits : values()) {
       if (splits.clip.isInside(dateTime))
@@ -33,7 +35,7 @@ enum Splits {
     throw new Throw(localDate);
   }
 
-  boolean isInside(RouteRecord routeRecord) {
+  public boolean isInside(RouteRecord routeRecord) {
     return clip.isInside(routeRecord.localDate());
   }
 }

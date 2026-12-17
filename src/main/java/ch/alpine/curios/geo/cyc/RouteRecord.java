@@ -11,7 +11,7 @@ import ch.alpine.tensor.qty.DateTime;
 import ch.alpine.tensor.sca.Chop;
 
 record RouteRecord(Scalar localDate, Scalar dist, Scalar up, Scalar dn, Tensor path) {
-  static RouteRecord of(Tensor row) {
+  public static RouteRecord of(Tensor row) {
     Tensor path = Partition.of(row.extract(4, row.length()).maps(SI.DEGREES::equipWithUnit), 2);
     // date, km, up, dn, path coordinates
     return new RouteRecord( //

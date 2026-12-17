@@ -19,17 +19,20 @@ import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.sca.Sign;
 
-public class RegionTiles {
+class RegionTiles {
   public static class LevelSet {
-    public final List<Tile> edge = new LinkedList<>();
-    public final List<Tile> intr = new LinkedList<>();
-    public final List<Tensor> cuts = new LinkedList<>();
-
     static LevelSet create0() {
       LevelSet levelSet = new LevelSet();
       levelSet.edge.add(new Tile(0, 0, 0));
       return levelSet;
     }
+
+    /** edge */
+    public final List<Tile> edge = new LinkedList<>();
+    /** interior */
+    public final List<Tile> intr = new LinkedList<>();
+    /** intersections */
+    public final List<Tensor> cuts = new LinkedList<>();
 
     public Stream<Tile> stream() {
       return Stream.concat(edge.stream(), intr.stream());
@@ -38,6 +41,8 @@ public class RegionTiles {
 
   public final List<LevelSet> list = new ArrayList<>();
 
+  /** @param all {{path_0}, {path_1}, ..., {path_n-1}}
+   * @param z_max */
   public RegionTiles(Tensor all, int z_max) {
     LevelSet prev = LevelSet.create0();
     for (int z = 0; z < z_max; ++z) {

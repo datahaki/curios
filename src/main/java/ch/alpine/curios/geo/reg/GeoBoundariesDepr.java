@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.geo;
+package ch.alpine.curios.geo.reg;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -27,7 +27,7 @@ import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.ext.HomeDirectory;
 
-public enum GeoBoundaries {
+enum GeoBoundariesDepr {
   ADM0,
   ADM1,
   ADM2;
@@ -38,11 +38,10 @@ public enum GeoBoundaries {
   private final List<String> all = new ArrayList<>();
   private final Cache<String, Tensor> cache = Cache.of(this::compute, 10);
 
-  private GeoBoundaries() {
+  private GeoBoundariesDepr() {
     try {
       objectMapper.registerModule(new JtsModule());
-      String filename = "geoBoundariesCGAZ_" + name() + ".geojson";
-      File file = HomeDirectory.Database.resolve("GeoBoundaries", filename).toFile();
+      File file = file();
       jsonNode = objectMapper.readTree(file);
       for (JsonNode feature : jsonNode.path("features")) {
         String name = feature.path("properties").path("shapeName").asText("Unknown");
@@ -52,6 +51,11 @@ public enum GeoBoundaries {
     } catch (Exception exception) {
       exception.printStackTrace();
     }
+  }
+
+  public File file() {
+    return HomeDirectory.Database.resolve("GeoBoundaries", //
+        "geoBoundariesCGAZ_" + name() + ".geojson").toFile();
   }
 
   public List<String> countries() {
@@ -106,7 +110,7 @@ public enum GeoBoundaries {
           if (3 < limit) {
             Tensor path = Tensor.of(Stream.of(coordinates) //
                 .limit(limit) //
-                .map(GeoBoundaries::toPoint), limit);
+                .map(GeoBoundariesDepr::toPoint), limit);
             paths.append(path);
           }
         }

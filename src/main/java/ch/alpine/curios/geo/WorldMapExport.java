@@ -6,6 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.Objects;
 
 import javax.imageio.ImageIO;
 import javax.swing.JLabel;
@@ -13,6 +14,7 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.geo.Tile;
+import ch.alpine.bridge.geo.TileImage;
 import ch.alpine.bridge.geo.TileImageCache;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.pro.ManipulateProvider;
@@ -37,8 +39,11 @@ class WorldMapExport implements ManipulateProvider {
     for (int x = 0; x < max; ++x)
       for (int y = 0; y < max; ++y) {
         Tile tile = new Tile(z, x, y);
-        BufferedImage image = tileImageCache.getTile(tile).bufferedImage();
-        graphics.drawImage(image, x << 8, y << 8, null);
+        TileImage tileImage = tileImageCache.getTile(tile);
+        if (Objects.nonNull(tileImage)) {
+          BufferedImage image = tileImage.bufferedImage();
+          graphics.drawImage(image, x << 8, y << 8, null);
+        }
       }
     graphics.dispose();
     return bufferedImage;

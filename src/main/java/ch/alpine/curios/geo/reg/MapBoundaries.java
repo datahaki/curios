@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.geo.bnd;
+package ch.alpine.curios.geo.reg;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -33,7 +33,6 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.bridge.util.Fuse;
 import ch.alpine.curios.geo.MapParam;
-import ch.alpine.curios.geo.reg.RegionTiles;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 

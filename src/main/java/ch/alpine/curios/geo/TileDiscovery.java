@@ -79,7 +79,7 @@ enum TileDiscovery {
             return show;
           }
         };
-        SwingUtilities.invokeLater(() -> showProvider.runStandalone());
+        SwingUtilities.invokeLater(() -> showProvider.runWithin());
       }
       while (true) {
         if (tileImageCache.isDownloadQueueEmpty())
@@ -94,21 +94,18 @@ enum TileDiscovery {
       Clip absolute = Clips.absolute(SI.DEGREES.equipWithUnitNormalize(65));
       for (Tile tile : prev) {
         Path path = tileImageCache.path(tile);
-        try {
-          long size = Files.size(path);
-          if (size > 200) {
-            Tensor lat_lon = Mean.of(tile.cbb());
-            Scalar lon = lat_lon.Get(1);
-            if (absolute.isInside(lon))
-              next.addAll(tile.children());
-          } else //
-          if (size < 100) {
-            IO.println("deleting " + size + " " + path);
-            Files.delete(path);
+        if (Files.isReadable(path))
+          try {
+            long size = Files.size(path);
+            if (size > 200) {
+              Tensor lat_lon = Mean.of(tile.cbb());
+              Scalar lon = lat_lon.Get(1);
+              if (absolute.isInside(lon))
+                next.addAll(tile.children());
+            }
+          } catch (IOException e) {
+            e.printStackTrace();
           }
-        } catch (IOException e) {
-          e.printStackTrace();
-        }
       }
       prev = next;
     }

@@ -133,7 +133,6 @@ class MapViewer implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    // GeoGraphics.DEBUG.set(true);
     tileComponent.tileServer = tileServers;
     tileComponent.axis_x = axis_x;
     tileComponent.axis_y = axis_y;

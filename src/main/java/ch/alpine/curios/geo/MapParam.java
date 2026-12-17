@@ -25,8 +25,8 @@ public class MapParam {
   public TilePixel load() {
     try {
       return TilePixel.from( //
-          center.Get(0).number().intValue(), //
-          center.Get(1).number().intValue(), //
+          center.Get(0).number().intValue(), // z
+          center.Get(1).number().intValue(), // wid
           center.get(2)).orElseThrow();
     } catch (Exception e) {
       return DEFAULT;
