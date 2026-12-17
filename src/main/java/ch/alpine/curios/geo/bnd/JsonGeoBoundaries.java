@@ -1,7 +1,9 @@
 // code by jph
-package ch.alpine.curios.geo.reg;
+package ch.alpine.curios.geo.bnd;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -15,7 +17,6 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.Point;
 
-import com.bedatadriven.jackson.datatype.jts.JtsModule;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -25,48 +26,38 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.HomeDirectory;
 
-enum GeoBoundariesDepr {
-  ADM0,
-  ADM1,
-  ADM2;
+class JsonGeoBoundaries implements GeoBoundaries {
+  private static ObjectMapper objectMapper() {
+    return ObjectMapperHolder.INSTANCE;
+  }
 
-  private final ObjectMapper objectMapper = new ObjectMapper();
-  private JsonNode jsonNode;
-  private final Set<String> set = new TreeSet<>();
-  private final List<String> all = new ArrayList<>();
+  private final JsonNode jsonNode;
+  private final Set<String> features_set = new TreeSet<>();
+  private final List<String> features_list = new ArrayList<>();
   private final Cache<String, Tensor> cache = Cache.of(this::compute, 10);
 
-  private GeoBoundariesDepr() {
-    try {
-      objectMapper.registerModule(new JtsModule());
-      File file = file();
-      jsonNode = objectMapper.readTree(file);
-      for (JsonNode feature : jsonNode.path("features")) {
-        String name = feature.path("properties").path("shapeName").asText("Unknown");
-        set.add(name);
-      }
-      all.addAll(set);
-    } catch (Exception exception) {
-      exception.printStackTrace();
+  public JsonGeoBoundaries(Path path) throws IOException {
+    File file = path.toFile();
+    jsonNode = objectMapper().readTree(file);
+    for (JsonNode feature : jsonNode.path("features")) {
+      String name = feature.path("properties").path("shapeName").asText("Unknown");
+      features_set.add(name);
     }
+    features_list.addAll(features_set);
   }
 
-  public File file() {
-    return HomeDirectory.Database.resolve("GeoBoundaries", //
-        "geoBoundariesCGAZ_" + name() + ".geojson").toFile();
+  @Override
+  public List<String> features() {
+    return Collections.unmodifiableList(features_list);
   }
 
-  public List<String> countries() {
-    return Collections.unmodifiableList(all);
-  }
-
+  @Override
   public Optional<String> inside(Point point) {
     for (JsonNode feature : jsonNode.path("features")) {
       JsonNode geometryNode = feature.path("geometry");
       try {
-        Geometry geometry = objectMapper.treeToValue(geometryNode, Geometry.class);
+        Geometry geometry = objectMapper().treeToValue(geometryNode, Geometry.class);
         if (geometry.contains(point)) {
           String name = feature.path("properties").path("shapeName").asText("Unknown");
           return Optional.of(name);
@@ -83,20 +74,21 @@ enum GeoBoundariesDepr {
       String name = feature.path("properties").path("shapeName").asText("Unknown");
       if (name.equals(target)) {
         JsonNode geometryNode = feature.path("geometry");
-        return objectMapper.treeToValue(geometryNode, Geometry.class);
+        return objectMapper().treeToValue(geometryNode, Geometry.class);
       }
     }
     return null;
   }
 
-  public Tensor cache_apply(String name) {
-    return set.contains(name) //
+  @Override
+  public Tensor geometries(String name) {
+    return features_set.contains(name) //
         ? cache.apply(name)
         : null;
   }
 
   private Tensor compute(String name) {
-    Throw.unless(set.contains(name));
+    Throw.unless(features_set.contains(name));
     try {
       Geometry geometry = getCountry(name);
       if (Objects.nonNull(geometry)) {
@@ -110,7 +102,7 @@ enum GeoBoundariesDepr {
           if (3 < limit) {
             Tensor path = Tensor.of(Stream.of(coordinates) //
                 .limit(limit) //
-                .map(GeoBoundariesDepr::toPoint), limit);
+                .map(JsonGeoBoundaries::toPoint), limit);
             paths.append(path);
           }
         }

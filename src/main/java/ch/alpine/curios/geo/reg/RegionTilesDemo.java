@@ -11,6 +11,7 @@ import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.Plot;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.curios.geo.bnd.AdmGeoBoundaries;
 import ch.alpine.curios.geo.reg.RegionTiles.LevelSet;
 import ch.alpine.sophis.crv.d2.PolygonArea;
 import ch.alpine.tensor.Scalar;
@@ -25,7 +26,7 @@ import ch.alpine.tensor.sca.Abs;
 class RegionTilesDemo implements ManipulateProvider {
   @Override
   public Container getContainer() {
-    Tensor all = GeoBoundaries.ADM0.cache_apply("Albania");
+    Tensor all = AdmGeoBoundaries.ADM0.geometries("Albania");
     Integers.requireEquals(all.length(), 1);
     RegionTiles regionLoad = new RegionTiles(all, 13);
     List<Show> list = new LinkedList<>();

@@ -1,5 +1,5 @@
-// code by jph
-package ch.alpine.curios.geo.reg;
+// code by gemini
+package ch.alpine.curios.geo.bnd;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -31,7 +31,8 @@ import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.ext.HomeDirectory;
 
-enum GeoBoundaries {
+/** this implementation is too slow */
+enum GeoBoundariesFile {
   ADM0,
   ADM1,
   ADM2;
@@ -84,7 +85,7 @@ enum GeoBoundaries {
     }
   }
 
-  private String readShapeName(PropertiesStub stub) {
+  private static String readShapeName(PropertiesStub stub) {
     if (stub.properties() != null) {
       Object value = stub.properties().get("shapeName");
       if (value != null)
@@ -92,7 +93,7 @@ enum GeoBoundaries {
     }
     return "Unknown";
   }
-  
+
   public List<String> countries() {
     ensureNamesLoaded();
     return sortedNames;
@@ -132,7 +133,7 @@ enum GeoBoundaries {
         if (3 < limit) {
           Tensor path = Tensor.of(Stream.of(coordinates) //
               .limit(limit) //
-              .map(GeoBoundaries::toPoint), limit);
+              .map(GeoBoundariesFile::toPoint), limit);
           paths.append(path);
         }
       }
@@ -167,14 +168,14 @@ enum GeoBoundaries {
     return "Unknown";
   }
 
-  private boolean containsPoint(FeatureStub feature, Point point) {
+  private static boolean containsPoint(FeatureStub feature, Point point) {
     Geometry geometry = toGeometry(feature.geometry());
     return geometry != null //
         && geometry.getEnvelopeInternal().contains(point.getCoordinate()) //
         && geometry.contains(point);
   }
 
-  private Geometry toGeometry(JsonNode geometryNode) {
+  private static Geometry toGeometry(JsonNode geometryNode) {
     if (geometryNode == null || geometryNode.isNull())
       return null;
     try {

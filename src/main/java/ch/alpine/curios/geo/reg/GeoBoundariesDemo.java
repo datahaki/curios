@@ -45,7 +45,7 @@ class GeoBoundariesDemo implements ManipulateProvider {
     List<Show> list = new ArrayList<>();
     ColorDataIndexed cdi = cdl.cyclic().deriveWithAlpha(128);
     for (Tensor path : tensor) {
-      long count = path.stream().distinct().count();
+      // long count = path.stream().distinct().count();
       Map<Tensor, Long> map = Tally.of(path);
       Scalar area = PolygonArea.of(path);
       // ---

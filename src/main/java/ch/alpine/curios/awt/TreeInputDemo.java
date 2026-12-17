@@ -13,6 +13,7 @@ import javax.swing.JTextField;
 import javax.swing.JTree;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+import javax.swing.WindowConstants;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.TreeCellEditor;
 import javax.swing.tree.TreeCellRenderer;
@@ -41,7 +42,7 @@ public class TreeInputDemo {
       tree.expandRow(i);
     }
     JFrame frame = new JFrame("Tree Input Demo");
-    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
     frame.add(new JScrollPane(tree));
     frame.setSize(400, 300);
     frame.setLocationRelativeTo(null);

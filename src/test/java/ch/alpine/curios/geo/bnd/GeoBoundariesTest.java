@@ -1,4 +1,5 @@
-package ch.alpine.curios.geo.reg;
+// code by jph
+package ch.alpine.curios.geo.bnd;
 
 import org.junit.jupiter.api.Test;
 
@@ -8,9 +9,11 @@ class GeoBoundariesTest {
   @Test
   void test() {
     Timing t = Timing.started();
-    GeoBoundaries.ADM0.countries().forEach(s->{});
+    AdmGeoBoundaries.ADM0.features().forEach(_ -> {
+    });
     IO.println(t.seconds());
-    GeoBoundaries.ADM0.countries().forEach(s->{});
+    AdmGeoBoundaries.ADM0.features().forEach(_ -> {
+    });
     IO.println(t.seconds());
   }
 }
