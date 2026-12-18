@@ -11,10 +11,10 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import ch.alpine.curios.puzzle.gui.UbongoRender;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.sca.Round;

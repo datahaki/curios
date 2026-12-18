@@ -16,7 +16,7 @@ import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.bridge.util.Fuse;
-import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.extern.HomeDirectory;
 
 @ReflectionMarker
 class TypeDialogDemo implements ManipulateProvider {

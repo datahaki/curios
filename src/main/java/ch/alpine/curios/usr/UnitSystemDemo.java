@@ -19,8 +19,8 @@ import javax.swing.JToolBar;
 
 import ch.alpine.bridge.lang.UnicodeString;
 import ch.alpine.bridge.pro.WindowProvider;
+import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.qty.SimpleUnitSystem;
 import ch.alpine.tensor.qty.Unit;
 import ch.alpine.tensor.qty.UnitSystem;

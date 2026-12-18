@@ -11,9 +11,9 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.io.StringScalarQ;
 

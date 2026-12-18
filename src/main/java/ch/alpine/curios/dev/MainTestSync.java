@@ -9,8 +9,8 @@ import java.util.TreeSet;
 import ch.alpine.bridge.cgr.JavaTypeEstimator;
 import ch.alpine.bridge.cgr.JavaTypeEstimator.DeclaredType;
 import ch.alpine.bridge.io.FileNames;
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.PathName;
 
 class MainTestSync {
   static class JavaIndex {

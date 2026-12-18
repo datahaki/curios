@@ -15,8 +15,8 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.HomeDirectory;
 
 @ReflectionMarker
 class FontFromFileDemo implements ManipulateProvider {

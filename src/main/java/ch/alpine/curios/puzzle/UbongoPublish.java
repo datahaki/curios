@@ -3,7 +3,7 @@ package ch.alpine.curios.puzzle;
 
 import java.util.List;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 public enum UbongoPublish {
   /** BATCH 1 2020 October */

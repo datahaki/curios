@@ -48,7 +48,7 @@ class PoissonDiskSamplingDemo extends ShowManipulate {
     } catch (Exception exception) {
       show.setShowLabel(exception.getMessage());
     }
-    show.setCbb(cbb);
+    show.setCbbNonDegenerate(cbb);
     show.setAspectRatioOne();
     return show;
   }

@@ -30,8 +30,8 @@ import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
-import ch.alpine.tensor.ext.EditDistance;
-import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.extern.EditDistance;
+import ch.alpine.extern.HomeDirectory;
 
 @ReflectionMarker
 class DictionaryQuery implements ManipulateProvider {

@@ -8,9 +8,9 @@ import java.nio.file.Files;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.ReadLine;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.ReadLine;
 
 public class BikeRoutes {
   static void main() throws IOException {

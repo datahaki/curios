@@ -9,9 +9,9 @@ import java.nio.file.Path;
 import java.util.Properties;
 
 import ch.alpine.curios.img.PhotoImport;
+import ch.alpine.extern.Jpeg;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Jpeg;
 import ch.alpine.tensor.io.Import;
 
 public enum BarberiniRun {

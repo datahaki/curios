@@ -3,7 +3,7 @@ package ch.alpine.curios.col;
 
 import java.awt.image.BufferedImage;
 
-import ch.alpine.tensor.ext.ResourceData;
+import ch.alpine.extern.ResourceData;
 
 enum ColorImage {
   ib,

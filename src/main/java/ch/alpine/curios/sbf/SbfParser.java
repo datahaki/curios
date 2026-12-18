@@ -8,8 +8,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.ReadLine;
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.ReadLine;
 
 class SbfParser {
   public static final Path ROOT = HomeDirectory.Documents.resolve("sailmath", "resources");

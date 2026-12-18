@@ -42,7 +42,7 @@ class WindowFunctionsDemo extends ShowManipulate {
     show.add(ListPlot.of(px, py));
     show.add(ListDiscretePlot.of(px, px.maps(suo)));
     show.setShowLabel(sampler.toString());
-    show.setCbb(CoordinateBoundingBox.of(clip, Clips.interval(-0.2, 1.1)));
+    show.setCbbNonDegenerate(CoordinateBoundingBox.of(clip, Clips.interval(-0.2, 1.1)));
     show.setAspectRatioOne();
     return show;
   }

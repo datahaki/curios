@@ -4,6 +4,7 @@ package ch.alpine.curios.usr;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.sophis.ref.d2.GeodesicCatmullClarkSubdivision;
 import ch.alpine.sophus.hs.r3s2.R3S2Geodesic;
 import ch.alpine.tensor.RealScalar;
@@ -13,7 +14,6 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.TensorScalarFunction;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.lie.rot.Cross;
 import ch.alpine.tensor.nrm.Normalize;

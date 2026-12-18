@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 import ch.alpine.bridge.pro.VoidProvider;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
@@ -12,7 +13,6 @@ import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.ArrayReshape;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Range;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.Pretty;
 import ch.alpine.tensor.io.StringScalar;

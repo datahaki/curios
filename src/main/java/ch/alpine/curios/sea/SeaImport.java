@@ -9,13 +9,13 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.PathName;
+import ch.alpine.extern.ReadLine;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.PathName;
-import ch.alpine.tensor.ext.ReadLine;
 import ch.alpine.tensor.io.StringScalarQ;
 import ch.alpine.tensor.red.ScalarSummaryStatistics;
 

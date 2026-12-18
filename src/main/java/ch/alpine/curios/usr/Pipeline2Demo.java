@@ -16,7 +16,7 @@ class Pipeline2Demo implements VoidProvider {
       return "user_123";
     }) //
         .orTimeout(1, TimeUnit.SECONDS) //
-        .exceptionally(ex -> {
+        .exceptionally(_ -> {
           return "no can do!";
         });
     // completableFuture.get();

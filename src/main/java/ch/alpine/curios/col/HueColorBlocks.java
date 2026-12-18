@@ -1,6 +1,8 @@
 // code by jph
 package ch.alpine.curios.col;
 
+import ch.alpine.extern.Hue;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -10,8 +12,6 @@ import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorFormat;
 import ch.alpine.tensor.col.StrictColorDataIndexed;
-import ch.alpine.tensor.ext.Hue;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.sca.Mod;
 
 enum HueColorBlocks {

@@ -3,6 +3,7 @@ package ch.alpine.curios.bar;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -33,18 +34,22 @@ import javax.swing.WindowConstants;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.gfx.GeometricLayer;
+import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.curios.img.PhotoImport;
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.Jpeg;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Flatten;
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.Jpeg;
 import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.sca.Sign;
 
-public class Barberini {
+// TODO not ready for use anymore
+class Barberini implements ManipulateProvider {
   public static final Path BASE = HomeDirectory.Pictures.resolve("perspectives");
+  public Fuse fuse = Fuse.init();
 
   // ---
   public static class ImagePoly {
@@ -132,7 +137,7 @@ public class Barberini {
           save();
           final BufferedImage bi = bufferedImage;
           final ImagePoly ip = imagePoly;
-          if (false)
+          if (fuse.getAndClear())
             new Thread(new Runnable() {
               @Override
               public void run() {
@@ -205,7 +210,12 @@ public class Barberini {
     jLabel.setText(properties.size() + " " + imagePoly.toString());
   }
 
+  @Override
+  public Container getContainer() {
+    return new JLabel();
+  }
+
   static void main() throws IOException {
-    new Barberini();
+    new Barberini().runStandalone();
   }
 }

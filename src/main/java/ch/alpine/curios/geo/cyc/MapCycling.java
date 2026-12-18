@@ -39,13 +39,13 @@ import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.bridge.util.Fuse;
 import ch.alpine.curios.geo.GeoPath;
 import ch.alpine.curios.geo.MapParam;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.ArrayReshape;
 import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorDataLists;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Round;
 

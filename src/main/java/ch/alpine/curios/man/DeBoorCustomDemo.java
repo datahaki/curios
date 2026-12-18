@@ -11,13 +11,13 @@ import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.ref.ann.FieldPreferredWidth;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.lie.rn.RGroup;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.col.ColorDataLists;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.itp.DeBoor;
 
 @ReflectionMarker

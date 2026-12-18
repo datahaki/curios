@@ -11,11 +11,11 @@ import java.time.DayOfWeek;
 import java.time.Month;
 
 import ch.alpine.curios.puzzle.gui.UbongoRender;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.ArrayQ;
 import ch.alpine.tensor.alg.Dimensions;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.MathematicaFormat;
 
 enum ExportSolutionTable {

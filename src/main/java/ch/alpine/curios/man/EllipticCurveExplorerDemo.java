@@ -67,7 +67,7 @@ class EllipticCurveExplorerDemo extends ShowManipulate {
     show.add(ReImPlot.of(s -> ellipticCurve.apply(s).negate(), clip));
     Tensor points = Tensor.of(set.stream(), set.size());
     show.add(ListPlot.of(points));
-    show.setCbb(CoordinateBoundingBox.of(clip, Clips.absolute(8)));
+    show.setCbbNonDegenerate(CoordinateBoundingBox.of(clip, Clips.absolute(8)));
     show.setAspectRatioOne();
     return show;
   }

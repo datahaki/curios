@@ -22,10 +22,10 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.alpine.bridge.math.SI;
+import ch.alpine.extern.Cache;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.ext.Cache;
 
 class JsonGeoBoundaries implements GeoBoundaries {
   private static ObjectMapper objectMapper() {

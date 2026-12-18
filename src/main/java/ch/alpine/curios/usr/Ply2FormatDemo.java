@@ -6,10 +6,10 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.ReadLine;
 import ch.alpine.sophis.srf.SurfaceMesh;
 import ch.alpine.sophis.srf.io.Ply2Format;
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.ReadLine;
 import ch.alpine.tensor.io.Export;
 
 public enum Ply2FormatDemo {

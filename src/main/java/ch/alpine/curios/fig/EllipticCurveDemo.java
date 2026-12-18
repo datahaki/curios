@@ -54,7 +54,7 @@ class EllipticCurveDemo extends ShowManipulate {
     show.add(ReImPlot.of(s -> ellipticCurve.apply(s).negate(), clip));
     show.add(ListPlot.of(points));
     show.add(ListPlot.of(all));
-    show.setCbb(CoordinateBoundingBox.of(clip, Clips.absolute(8)));
+    show.setCbbNonDegenerate(CoordinateBoundingBox.of(clip, Clips.absolute(8)));
     show.setAspectRatioOne();
     show.add(ListLinePlot.of(all));
     return show;

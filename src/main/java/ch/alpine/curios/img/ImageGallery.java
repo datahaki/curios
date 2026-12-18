@@ -16,11 +16,11 @@ import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
 
+import ch.alpine.extern.Jpeg;
+import ch.alpine.extern.MergeIllegal;
+import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.ext.Jpeg;
-import ch.alpine.tensor.ext.MergeIllegal;
-import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.img.ImageResize;
 import ch.alpine.tensor.img.ImageRotate;
 import ch.alpine.tensor.img.Thumbnail;
@@ -39,14 +39,16 @@ class ImageGallery {
     Files.createDirectories(dst);
     if (!Files.isDirectory(dst))
       throw new IllegalArgumentException(dst.toString());
-    new ImageGallery(src, dst);
+    new ImageGallery(src, dst).handleAll();
   }
 
+  private final Path src;
   private final Path dst_thumb;
   private final Path dst_image;
   private final Map<Path, String> map;
 
   private ImageGallery(Path src, Path dst) throws IOException {
+    this.src = src;
     dst_thumb = dst.resolve("thumb");
     dst_image = dst.resolve("image");
     Files.createDirectories(dst_thumb);
@@ -56,7 +58,9 @@ class ImageGallery {
         .sorted() //
         .map(File::toPath) //
         .collect(Collectors.toMap(f -> f, ImageGallery::computeHash, MergeIllegal.operator(), LinkedHashMap::new)));
-    // ---
+  }
+
+  public void handleAll() {
     Arrays.stream(src.toFile().listFiles()) //
         .filter(File::isFile) //
         .map(File::toPath) //

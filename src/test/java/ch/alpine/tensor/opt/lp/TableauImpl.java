@@ -5,6 +5,8 @@ package ch.alpine.tensor.opt.lp;
 
 import java.util.Objects;
 
+import ch.alpine.extern.ArgMax;
+import ch.alpine.extern.ArgMin;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -16,8 +18,6 @@ import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Partition;
-import ch.alpine.tensor.ext.ArgMax;
-import ch.alpine.tensor.ext.ArgMin;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.sca.Sign;
 

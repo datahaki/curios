@@ -32,7 +32,7 @@ class VariogramFunctionsShow extends ShowManipulate {
         exception.printStackTrace();
         // System.out.println("doesnt work: "+variograms);
       }
-    show.setCbb(CoordinateBoundingBox.of(clipx, Clips.interval(-0.3, 2)));
+    show.setCbbNonDegenerate(CoordinateBoundingBox.of(clipx, Clips.interval(-0.3, 2)));
     return show;
   }
 

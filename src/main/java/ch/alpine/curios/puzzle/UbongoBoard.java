@@ -8,6 +8,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
+import ch.alpine.extern.Lists;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -17,7 +18,6 @@ import ch.alpine.tensor.alg.ArrayPad;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.Partition;
-import ch.alpine.tensor.ext.Lists;
 import ch.alpine.tensor.io.Primitives;
 import ch.alpine.tensor.mat.MatrixQ;
 

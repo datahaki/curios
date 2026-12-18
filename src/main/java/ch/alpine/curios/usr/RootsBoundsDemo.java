@@ -3,8 +3,8 @@ package ch.alpine.curios.usr;
 
 import java.util.Arrays;
 
+import ch.alpine.extern.ArgMin;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.ArgMin;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.UniformDistribution;

@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.function.Function;
 
 import ch.alpine.bridge.io.ResourceLocator;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.Import;
 

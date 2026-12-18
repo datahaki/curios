@@ -16,7 +16,7 @@ import com.drew.metadata.Tag;
 
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.extern.HomeDirectory;
 
 @ReflectionMarker
 class MetadataShow implements ManipulateProvider {

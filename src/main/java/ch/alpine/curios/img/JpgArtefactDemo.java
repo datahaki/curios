@@ -21,9 +21,9 @@ import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.ext.HomeDirectory;
 
 @ReflectionMarker
 public class JpgArtefactDemo implements ManipulateProvider, RenderInterface {

@@ -6,8 +6,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.PathName;
 
 enum FlacMp3Convert {
   ;

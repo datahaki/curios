@@ -60,7 +60,7 @@ class StExponentialDemo extends ShowManipulate {
     show.add(PolygonPlot.of(ConvexHull2D.of(ply), PlotOption.FILL)).setAlpha(64);
     for (int i = 0; i < n; ++i)
       show.add(ListLinePlot.of(res.get(Tensor.ALL, Tensor.ALL, i)));
-    show.setCbb(CoordinateBoundingBox.of(Clips.absoluteOne(), Clips.absoluteOne()));
+    show.setCbbNonDegenerate(CoordinateBoundingBox.of(Clips.absoluteOne(), Clips.absoluteOne()));
     show.setAspectRatioOne();
     return show;
   }

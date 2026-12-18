@@ -3,6 +3,8 @@
 // adapted by jph
 package ch.alpine.tensor.opt.lp;
 
+import ch.alpine.extern.ArgMax;
+import ch.alpine.extern.ArgMin;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -15,8 +17,6 @@ import ch.alpine.tensor.alg.ArrayFlatten;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.Partition;
 import ch.alpine.tensor.alg.Range;
-import ch.alpine.tensor.ext.ArgMax;
-import ch.alpine.tensor.ext.ArgMin;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.qty.LenientAdd;

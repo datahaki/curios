@@ -9,10 +9,10 @@ import javax.swing.JTextArea;
 
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.extern.Hue;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.ext.Hue;
 
 @ReflectionMarker
 class HsbDemo implements ManipulateProvider {

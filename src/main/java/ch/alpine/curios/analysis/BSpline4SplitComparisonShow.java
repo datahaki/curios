@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.curios.analysis;
 
+import ch.alpine.extern.ArgMin;
 import ch.alpine.sophis.ref.d1.BSpline4CurveSubdivision;
 import ch.alpine.sophis.ref.d1.Dual3PointCurveSubdivision;
 import ch.alpine.sophus.bm.BiinvariantMean;
@@ -11,7 +12,6 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Join;
-import ch.alpine.tensor.ext.ArgMin;
 import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.nrm.Vector2Norm;
 import ch.alpine.tensor.pdf.Distribution;
