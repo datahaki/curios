@@ -34,9 +34,9 @@ import ch.alpine.bridge.gfx.TextContour;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.ref.ann.FieldInitCollapsed;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
-import ch.alpine.bridge.util.Fuse;
 import ch.alpine.curios.geo.GeoPath;
 import ch.alpine.curios.geo.MapParam;
 import ch.alpine.extern.HomeDirectory;
@@ -46,8 +46,8 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.ArrayReshape;
 import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorDataLists;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.red.Mean;
-import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 class MapCycling implements ManipulateProvider {
@@ -58,8 +58,8 @@ class MapCycling implements ManipulateProvider {
   public Color insert = Color.BLUE;
   public Integer width = 4;
   public EditMode editMode = EditMode.Candidates;
-  public final RouteParam routeParam = new RouteParam();
-  public transient Fuse append = Fuse.init();
+  @FieldInitCollapsed
+  public final RouteParam completed = new RouteParam();
   // ---
   private final TileComponent tileComponent = new TileComponent() {
     @Override
@@ -111,7 +111,7 @@ class MapCycling implements ManipulateProvider {
         show.showRender(graphics, showableConfig);
         Scalar distance = SI.KILOMETERS.unitConvert(routeEntry.distance());
         TextContour textContour = TextContour.of(graphics);
-        textContour.draw("" + distance.maps(Round._1), TileComponent.Z_INDENT_X, 100);
+        textContour.draw("" + distance.maps(DecimalForm._1), TileComponent.Z_INDENT_X, 100);
       }
       if (EditMode.Candidates.equals(editMode)) {
         graphics.setColor(marker);
@@ -183,9 +183,9 @@ class MapCycling implements ManipulateProvider {
   @Override
   public Container getContainer() {
     tileComponent.tileServer = tileServers;
-    if (append.getAndClear() && EditMode.Finished.equals(editMode))
+    if (completed.register.getAndClear() && EditMode.Finished.equals(editMode))
       if (1 < routeEntry.pathSeq.length()) {
-        RouteDatabase.INSTANCE.append(routeParam, routeEntry.pathSeq);
+        RouteDatabase.INSTANCE.append(completed, routeEntry.pathSeq);
         routeEntry.pathSeq = Tensors.empty();
       } else
         JOptionPane.showMessageDialog(tileComponent, "path too short");

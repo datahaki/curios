@@ -23,6 +23,7 @@ import javax.swing.text.StyledDocument;
 
 import ch.alpine.bridge.dict.Dict;
 import ch.alpine.bridge.dict.DictCollection;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.ann.FieldClip;
@@ -32,6 +33,8 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
 import ch.alpine.extern.EditDistance;
 import ch.alpine.extern.HomeDirectory;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.io.DecimalForm;
 
 @ReflectionMarker
 class DictionaryQuery implements ManipulateProvider {
@@ -67,6 +70,10 @@ class DictionaryQuery implements ManipulateProvider {
         ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
   }
 
+  private static Scalar bytes(long value) {
+    return DecimalForm._1.apply(SI.MEGA_BYTES.unitConvert(SI.BYTES.equipWithUnit(value)));
+  }
+
   @Override
   public Container getContainer() {
     jTextPane.setFont(font);
@@ -95,6 +102,13 @@ class DictionaryQuery implements ManipulateProvider {
     } else //
     if (info.getAndClear()) {
       String collect = dictCollection.filter("").map(dict -> dict.toString()).collect(Collectors.joining("\n"));
+      Runtime runtime = Runtime.getRuntime();
+      // Get total memory
+      long totalMemory = runtime.totalMemory();
+      // Get free memory
+      long freeMemory = runtime.freeMemory();
+      long usedMemory = totalMemory - freeMemory;
+      collect += "\nmemory used: " + bytes(usedMemory) + " / " + bytes(totalMemory);
       try {
         styledDocument.insertString(styledDocument.getLength(), collect, null);
       } catch (BadLocationException e) {

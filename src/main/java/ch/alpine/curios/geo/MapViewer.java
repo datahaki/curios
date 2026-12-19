@@ -141,18 +141,8 @@ class MapViewer implements ManipulateProvider {
         final int z_now = tilePixel.tile().z();
         Tensor lon_lat_center = tilePixel.lon_lat_center();
         TileImageCache tileImageCache = tileServers.tileImageCache();
-        int z_goal = z_now + 1;
-        int z_max = z_goal + 4;
-        for (int z = z_goal; z < z_max; ++z) {
-          Optional<TilePixel> optional = TilePixel.from(z, 256, lon_lat_center);
-          if (optional.isPresent()) {
-            boolean availableOffline = tileImageCache.isAvailableOffline(optional.orElseThrow().tile());
-            if (!availableOffline)
-              break;
-            z_goal = z;
-          } else
-            break;
-        }
+        int z_best = ZAvailable.at(tileImageCache, lon_lat_center, tileServers.z_max());
+        int z_goal = Math.min(z_best, z_now + 4);
         tileComponent.setZoomAtMouse(z_goal);
       }
     });

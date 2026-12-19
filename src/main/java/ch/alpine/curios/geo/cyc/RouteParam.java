@@ -8,6 +8,7 @@ import java.util.stream.Stream;
 
 import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -21,6 +22,7 @@ class RouteParam {
   public Scalar km = RealScalar.ZERO;
   public Integer up = 0;
   public Integer dn = 0;
+  public transient Fuse register = Fuse.init();
 
   public RouteRecord rec(Tensor path) {
     return new RouteRecord( //

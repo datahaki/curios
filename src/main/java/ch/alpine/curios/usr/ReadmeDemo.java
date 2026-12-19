@@ -3,6 +3,11 @@ package ch.alpine.curios.usr;
 
 import java.math.BigDecimal;
 
+import ch.alpine.curios.opt.lp.LinearOptimization;
+import ch.alpine.curios.opt.lp.LinearProgram;
+import ch.alpine.curios.opt.lp.LinearProgram.ConstraintType;
+import ch.alpine.curios.opt.lp.LinearProgram.Objective;
+import ch.alpine.curios.opt.lp.LinearProgram.Variables;
 import ch.alpine.tensor.DecimalScalar;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
@@ -16,11 +21,6 @@ import ch.alpine.tensor.mat.NullSpace;
 import ch.alpine.tensor.mat.pi.PseudoInverse;
 import ch.alpine.tensor.mat.re.Inverse;
 import ch.alpine.tensor.mat.sv.SingularValueDecomposition;
-import ch.alpine.tensor.opt.lp.LinearOptimization;
-import ch.alpine.tensor.opt.lp.LinearProgram;
-import ch.alpine.tensor.opt.lp.LinearProgram.ConstraintType;
-import ch.alpine.tensor.opt.lp.LinearProgram.Objective;
-import ch.alpine.tensor.opt.lp.LinearProgram.Variables;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.PDF;
 import ch.alpine.tensor.pdf.RandomVariate;
