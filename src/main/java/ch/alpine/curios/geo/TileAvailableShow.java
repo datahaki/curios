@@ -12,18 +12,18 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarBinaryOperator;
-import ch.alpine.tensor.col.ColorDataLists;
+import ch.alpine.tensor.col.ColorDataGradients;
 
 @ReflectionMarker
 class TileAvailableShow extends ShowManipulate {
   public TileServers tileServers = TileServers.OpenStreetMap;
-  public ColorDataLists cdl = ColorDataLists._097;
+  public ColorDataGradients cdg = ColorDataGradients.ALPINE;
 
   @Override
   protected Show getShow() {
     TileImageCache tileImageCache = tileServers.tileImageCache();
     ScalarBinaryOperator sbo = (lon, lat) -> RealScalar.of(ZAvailable.at(tileImageCache, Tensors.of(lon, lat), tileServers.z_max()));
-    DensityPlot densityPlot = DensityPlot.of(sbo, TilePixel.CBB, cdl.cyclic());
+    DensityPlot densityPlot = DensityPlot.of(sbo, TilePixel.CBB, cdg);
     densityPlot.set(PlotOption.STRICT, true);
     Show show = new Show();
     show.add(densityPlot);

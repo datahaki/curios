@@ -21,6 +21,8 @@ import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
+import ch.alpine.bridge.util.Text;
+import ch.alpine.curios.chat.Segment.Kind;
 import io.github.ollama4j.Ollama;
 import io.github.ollama4j.exceptions.OllamaException;
 import io.github.ollama4j.models.chat.OllamaChatMessageRole;
@@ -33,9 +35,9 @@ class OllamaProvider implements ManipulateProvider {
   public Font font = new Font(Font.DIALOG, Font.PLAIN, 14);
   @FieldSelectionCallback("models")
   public String modelName = "";
-  public String role = "You are a helpful assistant. Answer clearly and concisely.";
+  public Text role = new Text("You are a helpful assistant. Answer clearly and concisely.");
   public transient Fuse connect = Fuse.init();
-  public String query = "";
+  public Text query = new Text("abc\n123");
   // ---
   private final Ollama ollama;
   private final JScrollPane jScrollPane;
@@ -44,16 +46,19 @@ class OllamaProvider implements ManipulateProvider {
 
   public List<String> models() {
     try {
-      return ollama.listModels().stream().map(Model::getModelName).toList();
-    } catch (OllamaException e) {
-      e.printStackTrace();
+      return ollama.listModels().stream() //
+          .map(Model::getModelName) //
+          .toList();
+    } catch (OllamaException ollamaException) {
+      ollamaException.printStackTrace();
     }
     return List.of();
   }
 
-  final Style master;
-  final Style base;
-  final Style bold;
+  private final Style master;
+  private final Style base;
+  private final Style bold;
+  private final Style code;
 
   public OllamaProvider() {
     ollama = new Ollama(StaticHelper.HOST);
@@ -63,8 +68,8 @@ class OllamaProvider implements ManipulateProvider {
       if (!ollama.ping()) {
         throw new IllegalStateException("Cannot connect to Ollama at " + StaticHelper.HOST);
       }
-    } catch (OllamaException e) {
-      e.printStackTrace();
+    } catch (OllamaException ollamaException) {
+      ollamaException.printStackTrace();
     }
     jTextPane.setEditable(false);
     jTextPane.setPreferredSize(new Dimension(400, 400));
@@ -74,8 +79,11 @@ class OllamaProvider implements ManipulateProvider {
     master = styledDocument.addStyle("master", null);
     base = styledDocument.addStyle("base", master);
     bold = styledDocument.addStyle("bold", master);
+    code = styledDocument.addStyle("code", master);
     StyleConstants.setBold(bold, true);
     StyleConstants.setForeground(bold, new Color(0, 128, 0));
+    StyleConstants.setBold(code, true);
+    StyleConstants.setForeground(code, new Color(32, 32, 32));
   }
 
   private OllamaChatRequest builder;
@@ -93,10 +101,12 @@ class OllamaProvider implements ManipulateProvider {
       }
       builder = OllamaChatRequest.builder().withModel(modelName);
       // Add system prompt
-      OllamaChatRequest request = builder.withMessage(OllamaChatMessageRole.SYSTEM, role).build();
+      OllamaChatRequest request = builder //
+          .withMessage(OllamaChatMessageRole.SYSTEM, role.toString()) //
+          .build();
       // TODO check if that role is persistent
     }
-    if (Objects.nonNull(builder) && !query.isEmpty()) {
+    if (Objects.nonNull(builder) && !query.toString().isEmpty()) {
       try {
         try {
           styledDocument.insertString(styledDocument.getLength(), query + "\n", bold);
@@ -106,23 +116,32 @@ class OllamaProvider implements ManipulateProvider {
         OllamaChatRequest request;
         // Construct next request
         if (result == null) {
-          request = builder.withMessage(OllamaChatMessageRole.USER, query).build();
+          request = builder //
+              .withMessage(OllamaChatMessageRole.USER, query.toString()) //
+              .build();
         } else {
-          request = builder.withMessages(result.getChatHistory()).withMessage(OllamaChatMessageRole.USER, query).build();
+          request = builder //
+              .withMessages(result.getChatHistory()) //
+              .withMessage(OllamaChatMessageRole.USER, query.toString()) //
+              .build();
         }
         // Send request
         result = ollama.chat(request, null);
         // Print response
         String answer = result.getResponseModel().getMessage().getResponse();
         try {
-          styledDocument.insertString(styledDocument.getLength(), answer + "\n", base);
+          List<Segment> list = Segment.parse(answer);
+          for (Segment segment : list) {
+            styledDocument.insertString(styledDocument.getLength(), segment.content(), //
+                segment.kind().equals(Kind.CODE) ? code : base);
+          }
         } catch (BadLocationException e) {
           e.printStackTrace();
         }
-        query = "";
+        query.clear();
         Manipulate.update(this);
       } catch (Exception e) {
-        System.err.println("\nRequest failed: " + e.getMessage());
+        e.printStackTrace();
       }
     }
     return jScrollPane;
