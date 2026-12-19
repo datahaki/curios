@@ -6,6 +6,7 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.util.List;
+import java.util.Objects;
 
 import javax.swing.JScrollPane;
 import javax.swing.JTextPane;
@@ -88,7 +89,6 @@ class OllamaProvider implements ManipulateProvider {
     StyleConstants.setForeground(code, new Color(32, 32, 32));
   }
 
-  private OllamaChatRequest builder;
   private OllamaChatResult result = null;
 
   private void clearTextPane() {
@@ -105,34 +105,26 @@ class OllamaProvider implements ManipulateProvider {
     StyleConstants.setFontSize(master, font.getSize());
     if (query.toString().isEmpty())
       return jScrollPane;
-    if (!modelName.equals(prev_modelName)) {
+    String roleText = role.toString();
+    if (!modelName.equals(prev_modelName) || !roleText.equals(prev_role_text)) {
       clearTextPane();
-      builder = OllamaChatRequest.builder().withModel(prev_modelName = modelName);
-      prev_role_text = null;
+      prev_modelName = modelName;
+      prev_role_text = roleText;
+      result = null;
     }
-    if (!role.toString().equals(prev_role_text)) {
-      builder //
-          .withMessage(OllamaChatMessageRole.SYSTEM, prev_role_text = role.toString()) //
-          .build();
-      IO.println("update role");
-    }
+    var reqBuilder = OllamaChatRequest.builder().withModel(modelName);
+    if (Objects.isNull(result)) {
+      if (!roleText.isEmpty())
+        reqBuilder.withMessage(OllamaChatMessageRole.SYSTEM, roleText);
+    } else
+      reqBuilder.withMessages(result.getChatHistory());
+    OllamaChatRequest request = reqBuilder //
+        .withMessage(OllamaChatMessageRole.USER, query.toString()).build();
     try {
       try {
         styledDocument.insertString(styledDocument.getLength(), query + "\n", bold);
       } catch (BadLocationException e) {
         e.printStackTrace();
-      }
-      OllamaChatRequest request;
-      // Construct next request
-      if (result == null) {
-        request = builder //
-            .withMessage(OllamaChatMessageRole.USER, query.toString()) //
-            .build();
-      } else {
-        request = builder //
-            .withMessages(result.getChatHistory()) //
-            .withMessage(OllamaChatMessageRole.USER, query.toString()) //
-            .build();
       }
       result = ollama.chat(request, null);
       String answer = result.getResponseModel().getMessage().getResponse();
