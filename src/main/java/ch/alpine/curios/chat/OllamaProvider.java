@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.CancellationException;
 
 import javax.swing.JScrollPane;
 import javax.swing.JTextPane;
@@ -100,13 +101,22 @@ class OllamaProvider implements ManipulateProvider {
     }
   }
 
-  private boolean busy = false;
+  private SwingWorker<OllamaChatResult, Void> worker;
+
+  public void cancelActiveRequest() {
+    if (Objects.nonNull(worker))
+      worker.cancel(true); //
+  }
+
+  public boolean isBusy() {
+    return Objects.nonNull(worker) && !worker.isDone(); //
+  }
 
   @Override
   public Container getContainer() {
     StyleConstants.setFontFamily(master, font.getFamily()); //
     StyleConstants.setFontSize(master, font.getSize()); //
-    if (busy || query.toString().isEmpty())
+    if (isBusy() || query.toString().isEmpty())
       return jScrollPane;
     String roleText = role.toString();
     if (!modelName.equals(prev_modelName) || !roleText.equals(prev_role_text)) {
@@ -130,8 +140,8 @@ class OllamaProvider implements ManipulateProvider {
       e.printStackTrace();
     }
     query.clear();
-    busy = true;
-    new SwingWorker<OllamaChatResult, Void>() {
+    Manipulate.update(OllamaProvider.this);
+    SwingWorker<OllamaChatResult, Void> current = new SwingWorker<>() {
       @Override
       protected OllamaChatResult doInBackground() throws Exception {
         return ollama.chat(request, null);
@@ -139,10 +149,17 @@ class OllamaProvider implements ManipulateProvider {
 
       @Override
       protected void done() {
-        busy = false;
+        boolean isCurrent = worker == this;
+        if (isCurrent)
+          worker = null; //
+        if (isCancelled()) {
+          return;
+        }
         try {
-          result = get();
-          String answer = result.getResponseModel().getMessage().getResponse(); //
+          OllamaChatResult chatResult = get();
+          if (isCurrent)
+            result = chatResult; //
+          String answer = chatResult.getResponseModel().getMessage().getResponse(); //
           List<Segment> list = Segment.parse(answer);
           AttributeSet attributeSet = base;
           for (Segment segment : list) {
@@ -158,6 +175,8 @@ class OllamaProvider implements ManipulateProvider {
           } catch (BadLocationException e) {
             e.printStackTrace();
           }
+        } catch (CancellationException ignored) {
+          // Request was cancelled before completion.
         } catch (Exception e) {
           try {
             styledDocument.insertString(styledDocument.getLength(), "[Error: " + e.getMessage() + "]\n", base); //
@@ -167,11 +186,12 @@ class OllamaProvider implements ManipulateProvider {
           e.printStackTrace();
         }
         jTextPane.setCaretPosition(styledDocument.getLength()); //
-        Manipulate.update(OllamaProvider.this); //
         JViewport jViewport = jScrollPane.getViewport();
         jViewport.revalidate();
       }
-    }.execute();
+    };
+    worker = current;
+    current.execute();
     return jScrollPane;
   }
 
