@@ -11,17 +11,18 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import javax.swing.JLabel;
-import javax.swing.SwingConstants;
+import javax.swing.JTextArea;
 
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.Text;
 import ch.alpine.extern.Cache;
 import ch.alpine.extern.HomeDirectory;
 
 @ReflectionMarker
 class FontFromFileDemo implements ManipulateProvider {
   public Path path = HomeDirectory.Database.resolve("");
-  public String text = "Hello Calligraphy!";
+  public Text text = new Text("Hello Calligraphy!");
   public Integer size = 24;
   private final Cache<Path, Font> cache = Cache.of(this::compute, 10);
 
@@ -47,7 +48,7 @@ class FontFromFileDemo implements ManipulateProvider {
       GraphicsEnvironment graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment();
       graphicsEnvironment.registerFont(font);
       font = font.deriveFont((float) size);
-      JLabel label = new JLabel(text, SwingConstants.CENTER);
+      JTextArea label = new JTextArea(text.toString());
       label.setFont(font);
       return label;
     }

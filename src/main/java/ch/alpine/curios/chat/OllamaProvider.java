@@ -6,11 +6,12 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.util.List;
-import java.util.Objects;
 
 import javax.swing.JScrollPane;
 import javax.swing.JTextPane;
+import javax.swing.JViewport;
 import javax.swing.ScrollPaneConstants;
+import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
@@ -20,7 +21,6 @@ import ch.alpine.bridge.pro.Manipulate;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.bridge.util.Fuse;
 import ch.alpine.bridge.util.Text;
 import ch.alpine.curios.chat.Segment.Kind;
 import io.github.ollama4j.Ollama;
@@ -35,9 +35,11 @@ class OllamaProvider implements ManipulateProvider {
   public Font font = new Font(Font.DIALOG, Font.PLAIN, 14);
   @FieldSelectionCallback("models")
   public String modelName = "";
-  public Text role = new Text("You are a helpful assistant. Answer clearly and concisely.");
-  public transient Fuse connect = Fuse.init();
-  public Text query = new Text("abc\n123");
+  // TODO the text pane behavior is not yet ideal!
+  private String prev_modelName = null;
+  public Text role = new Text("");
+  private String prev_role_text = "";
+  public Text query = new Text("");
   // ---
   private final Ollama ollama;
   private final JScrollPane jScrollPane;
@@ -89,60 +91,71 @@ class OllamaProvider implements ManipulateProvider {
   private OllamaChatRequest builder;
   private OllamaChatResult result = null;
 
+  private void clearTextPane() {
+    try {
+      styledDocument.remove(0, styledDocument.getLength());
+    } catch (BadLocationException e) {
+      e.printStackTrace();
+    }
+  }
+
   @Override
   public Container getContainer() {
     StyleConstants.setFontFamily(master, font.getFamily());
     StyleConstants.setFontSize(master, font.getSize());
-    if (connect.getAndClear()) {
+    if (query.toString().isEmpty())
+      return jScrollPane;
+    if (!modelName.equals(prev_modelName)) {
+      clearTextPane();
+      builder = OllamaChatRequest.builder().withModel(prev_modelName = modelName);
+      prev_role_text = null;
+    }
+    if (!role.toString().equals(prev_role_text)) {
+      builder //
+          .withMessage(OllamaChatMessageRole.SYSTEM, prev_role_text = role.toString()) //
+          .build();
+      IO.println("update role");
+    }
+    try {
       try {
-        styledDocument.remove(0, styledDocument.getLength());
+        styledDocument.insertString(styledDocument.getLength(), query + "\n", bold);
       } catch (BadLocationException e) {
         e.printStackTrace();
       }
-      builder = OllamaChatRequest.builder().withModel(modelName);
-      // Add system prompt
-      OllamaChatRequest request = builder //
-          .withMessage(OllamaChatMessageRole.SYSTEM, role.toString()) //
-          .build();
-      // TODO check if that role is persistent
-    }
-    if (Objects.nonNull(builder) && !query.toString().isEmpty()) {
+      OllamaChatRequest request;
+      // Construct next request
+      if (result == null) {
+        request = builder //
+            .withMessage(OllamaChatMessageRole.USER, query.toString()) //
+            .build();
+      } else {
+        request = builder //
+            .withMessages(result.getChatHistory()) //
+            .withMessage(OllamaChatMessageRole.USER, query.toString()) //
+            .build();
+      }
+      result = ollama.chat(request, null);
+      String answer = result.getResponseModel().getMessage().getResponse();
+      List<Segment> list = Segment.parse(answer);
+      AttributeSet attributeSet = base;
+      for (Segment segment : list)
+        try {
+          attributeSet = segment.kind().equals(Kind.CODE) ? code : base;
+          styledDocument.insertString(styledDocument.getLength(), segment.content(), attributeSet);
+        } catch (BadLocationException badLocationException) {
+          badLocationException.printStackTrace();
+        }
       try {
-        try {
-          styledDocument.insertString(styledDocument.getLength(), query + "\n", bold);
-        } catch (BadLocationException e) {
-          e.printStackTrace();
-        }
-        OllamaChatRequest request;
-        // Construct next request
-        if (result == null) {
-          request = builder //
-              .withMessage(OllamaChatMessageRole.USER, query.toString()) //
-              .build();
-        } else {
-          request = builder //
-              .withMessages(result.getChatHistory()) //
-              .withMessage(OllamaChatMessageRole.USER, query.toString()) //
-              .build();
-        }
-        // Send request
-        result = ollama.chat(request, null);
-        // Print response
-        String answer = result.getResponseModel().getMessage().getResponse();
-        try {
-          List<Segment> list = Segment.parse(answer);
-          for (Segment segment : list) {
-            styledDocument.insertString(styledDocument.getLength(), segment.content(), //
-                segment.kind().equals(Kind.CODE) ? code : base);
-          }
-        } catch (BadLocationException e) {
-          e.printStackTrace();
-        }
-        query.clear();
-        Manipulate.update(this);
-      } catch (Exception e) {
+        styledDocument.insertString(styledDocument.getLength(), "\n", attributeSet);
+      } catch (BadLocationException e) {
         e.printStackTrace();
       }
+      query.clear();
+      Manipulate.update(this);
+      JViewport jViewport = jScrollPane.getViewport();
+      jViewport.revalidate();
+    } catch (Exception e) {
+      e.printStackTrace();
     }
     return jScrollPane;
   }
