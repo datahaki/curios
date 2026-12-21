@@ -49,7 +49,7 @@ import ch.alpine.tensor.sca.Sign;
 // TODO not ready for use anymore
 class Barberini implements ManipulateProvider {
   public static final Path BASE = HomeDirectory.Pictures.resolve("perspectives");
-  public Fuse fuse = Fuse.init();
+  public transient Fuse fuse = Fuse.init();
 
   // ---
   public static class ImagePoly {

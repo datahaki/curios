@@ -33,6 +33,7 @@ import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldClip;
+import ch.alpine.bridge.ref.ann.FieldInitCollapsed;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -55,6 +56,7 @@ class MapViewer implements ManipulateProvider {
   public Integer minilen = 256;
   public Boolean axis_x = true;
   public Boolean axis_y = true;
+  @FieldInitCollapsed
   public final Twilight twilight = new Twilight();
   // ---
   private final TileComponent tileComponent = new TileComponent() {
@@ -141,9 +143,8 @@ class MapViewer implements ManipulateProvider {
         final int z_now = tilePixel.tile().z();
         Tensor lon_lat_center = tilePixel.lon_lat_center();
         TileImageCache tileImageCache = tileServers.tileImageCache();
-        int z_best = ZAvailable.at(tileImageCache, lon_lat_center, z_now, tileServers.z_max());
-        IO.println("z_best=" + z_best);
-        int z_goal = Math.min(Math.max(z_now, z_best), z_now + 4);
+        int z_goal = ZAvailable.at(tileImageCache, lon_lat_center, z_now, //
+            Math.min(z_now + 4, tileServers.z_max()));
         tileComponent.setZoomAtMouse(z_goal);
       }
     });

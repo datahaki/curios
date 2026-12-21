@@ -1,4 +1,5 @@
-package ch.alpine.curios.chat;
+// code by gemini
+package ch.alpine.curios.model.img;
 
 import java.io.File;
 import java.util.List;
@@ -10,7 +11,7 @@ import io.github.ollama4j.models.chat.OllamaChatRequest;
 import io.github.ollama4j.models.chat.OllamaChatResult;
 import io.github.ollama4j.utils.OptionsBuilder;
 
-public class Gemma4StructuredJsonExample {
+class Gemma4StructuredJsonExample {
   public static void main(String[] args) throws Exception {
     Ollama ollama = new Ollama("http://localhost:11434/");
     ollama.setRequestTimeoutSeconds(120);

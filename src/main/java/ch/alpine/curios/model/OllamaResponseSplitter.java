@@ -1,5 +1,5 @@
 // code by gemini
-package ch.alpine.curios.chat;
+package ch.alpine.curios.model;
 
 import java.util.List;
 
