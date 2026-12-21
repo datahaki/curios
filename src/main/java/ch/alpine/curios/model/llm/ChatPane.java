@@ -5,8 +5,14 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.CancellationException;
 
+import javax.swing.JComponent;
+import javax.swing.JScrollPane;
 import javax.swing.JTextPane;
+import javax.swing.ScrollPaneConstants;
+import javax.swing.SwingWorker;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Style;
@@ -15,10 +21,14 @@ import javax.swing.text.StyledDocument;
 
 import ch.alpine.curios.model.ChatMessage;
 import ch.alpine.curios.model.MessageStack;
+import ch.alpine.curios.model.OllamaLocal;
 import ch.alpine.curios.model.Role;
+import io.github.ollama4j.exceptions.OllamaException;
+import io.github.ollama4j.models.chat.OllamaChatResult;
 
 class ChatPane {
   private final JTextPane jTextPane = new JTextPane();
+  private final JScrollPane jScrollPane;
   private final StyledDocument styledDocument = jTextPane.getStyledDocument();
   private final MessageStack messageStack;
   private final Style master;
@@ -28,6 +38,9 @@ class ChatPane {
 
   public ChatPane(MessageStack messageStack) {
     this.messageStack = messageStack;
+    jScrollPane = new JScrollPane(jTextPane, //
+        ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, //
+        ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
     jTextPane.setEditable(false);
     jTextPane.setPreferredSize(new Dimension(400, 400));
     master = styledDocument.addStyle("master", null);
@@ -55,6 +68,18 @@ class ChatPane {
     for (ChatMessage chatMessage : messageStack) {
       append(chatMessage);
     }
+  }
+
+  private SwingWorker<OllamaChatResult, Void> swingWorker;
+
+  public void cancelActiveRequest() {
+    if (Objects.nonNull(swingWorker))
+      swingWorker.cancel(true);
+  }
+
+  public boolean isBusy() {
+    return Objects.nonNull(swingWorker) //
+        && !swingWorker.isDone();
   }
 
   void setFont(Font font) {
@@ -99,15 +124,59 @@ class ChatPane {
     }
   }
 
-  public JTextPane jTextPane() {
-    return jTextPane;
+  public JComponent jComponent() {
+    return jScrollPane;
   }
 
   public MessageStack messageStack() {
     return messageStack;
   }
 
-  public boolean isEmpty() {
-    return messageStack.isEmpty();
+  public void buildNow() {
+    try {
+      OllamaChatResult ollamaChatResult = OllamaLocal.INSTANCE.ollama().chat(messageStack().build(), null);
+      String answer = ollamaChatResult.getResponseModel().getMessage().getResponse();
+      add(Role.ASSISTANT, answer);
+    } catch (OllamaException e) {
+      e.printStackTrace();
+    }
+  }
+
+  public void buildNext() {
+    SwingWorker<OllamaChatResult, Void> current = new SwingWorker<>() {
+      @Override
+      protected OllamaChatResult doInBackground() throws Exception {
+        return OllamaLocal.INSTANCE.ollama().chat(messageStack().build(), null);
+      }
+
+      @Override
+      protected void done() {
+        boolean isCurrent = swingWorker == this;
+        if (isCurrent)
+          swingWorker = null;
+        if (isCancelled())
+          return;
+        try {
+          OllamaChatResult ollamaChatResult = get();
+          String answer = ollamaChatResult.getResponseModel().getMessage().getResponse();
+          add(Role.ASSISTANT, answer);
+        } catch (CancellationException ignored) {
+          // Request was cancelled before completion.
+        } catch (Exception exception) {
+          // append("[Error: " + exception.getMessage() + "]\n", base);
+          exception.printStackTrace();
+        }
+      }
+    };
+    swingWorker = current;
+    current.execute();
+  }
+
+  public void setModelAndRole(String name, String string) {
+    boolean changed = messageStack.setModelAndRole(name, string);
+    if (changed) {
+      clear();
+      add(Role.SYSTEM, string);
+    }
   }
 }
