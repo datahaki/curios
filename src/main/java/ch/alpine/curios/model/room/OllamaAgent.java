@@ -10,12 +10,12 @@ import io.github.ollama4j.models.chat.OllamaChatRequest;
 import io.github.ollama4j.models.chat.OllamaChatResult;
 
 class OllamaAgent {
-  public String optRole = "";
+  public String role = "";
   private OllamaChatResult result = null;
 
   public String reply(OllamaChatRequest ocr, String... messages) throws OllamaException {
     if (Objects.isNull(result)) {
-      ocr.withMessage(OllamaChatMessageRole.SYSTEM, optRole);
+      ocr.withMessage(OllamaChatMessageRole.SYSTEM, role);
     } else
       ocr.withMessages(result.getChatHistory());
     for (String string : messages)

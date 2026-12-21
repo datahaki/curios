@@ -8,7 +8,6 @@ import javax.swing.JTextArea;
 
 import ch.alpine.bridge.io.AnsiColor;
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.ref.ann.FieldInitCollapsed;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
 import ch.alpine.bridge.util.Text;
@@ -16,7 +15,6 @@ import ch.alpine.curios.model.OptModel;
 
 @ReflectionMarker
 class OllamaChatroom implements ManipulateProvider, Runnable {
-  @FieldInitCollapsed
   public final OptModel optModel = new OptModel();
   public final OllamaAgent agent1 = new OllamaAgent();
   public final OllamaAgent agent2 = new OllamaAgent();

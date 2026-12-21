@@ -24,6 +24,7 @@ class TileAvailableShow extends ShowManipulate {
     TileImageCache tileImageCache = tileServers.tileImageCache();
     ScalarBinaryOperator sbo = (lon, lat) -> RealScalar.of(ZAvailable.at(tileImageCache, Tensors.of(lon, lat), tileServers.z_max()));
     DensityPlot densityPlot = DensityPlot.of(sbo, TilePixel.CBB, cdg);
+    densityPlot.setPlotPoints(1);
     densityPlot.set(PlotOption.STRICT, true);
     Show show = new Show();
     show.add(densityPlot);
