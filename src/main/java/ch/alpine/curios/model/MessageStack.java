@@ -5,28 +5,19 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Optional;
 
 import io.github.ollama4j.models.chat.OllamaChatRequest;
 
 public class MessageStack implements Iterable<ChatMessage>, Serializable {
-  private String model;
-  private String system_role = "";
   private final List<ChatMessage> list = new ArrayList<>();
 
-  public boolean setModelAndRole(String model, String string) {
-    if (model.equals(this.model) && string.equals(system_role))
-      return false;
-    this.model = model;
-    system_role = string;
-    return true;
+  public boolean isEmpty() {
+    return list.isEmpty();
   }
 
   public void clear() {
     list.clear();
-  }
-
-  public boolean isEmpty() {
-    return list.isEmpty();
   }
 
   public ChatMessage add(Role role, String message) {
@@ -40,7 +31,7 @@ public class MessageStack implements Iterable<ChatMessage>, Serializable {
     return list.listIterator();
   }
 
-  public OllamaChatRequest build() {
+  public OllamaChatRequest build(String model) {
     OllamaChatRequest chatRequest = OllamaChatRequest.builder().withModel(model);
     return append(chatRequest).build();
   }
@@ -49,5 +40,15 @@ public class MessageStack implements Iterable<ChatMessage>, Serializable {
     for (ChatMessage chatMessage : list)
       ollamaChatRequest.withMessage(chatMessage.role().ollamaChatMessageRole, chatMessage.message());
     return ollamaChatRequest;
+  }
+
+  public Optional<String> getSystemMessage() {
+    return list.stream() //
+        .filter(cm -> cm.role().equals(Role.SYSTEM)) //
+        .map(ChatMessage::message).findFirst();
+  }
+
+  public int size() {
+    return list.size();
   }
 }

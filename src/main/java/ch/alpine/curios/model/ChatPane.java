@@ -1,15 +1,23 @@
-package ch.alpine.curios.model.llm;
+// code by jph
+package ch.alpine.curios.model;
 
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.KeyboardFocusManager;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.CancellationException;
 
 import javax.swing.JComponent;
 import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
+import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingWorker;
@@ -19,34 +27,61 @@ import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 
-import ch.alpine.curios.model.ChatMessage;
-import ch.alpine.curios.model.MessageStack;
-import ch.alpine.curios.model.OllamaLocal;
-import ch.alpine.curios.model.Role;
+import ch.alpine.curios.model.Segment.Kind;
 import io.github.ollama4j.exceptions.OllamaException;
 import io.github.ollama4j.models.chat.OllamaChatResult;
 
-class ChatPane {
+public class ChatPane {
+  private final JTextArea jTextArea = new JTextArea();
   private final JTextPane jTextPane = new JTextPane();
   private final JScrollPane jScrollPane;
+  private final JSplitPane jSplitPane;
   private final StyledDocument styledDocument = jTextPane.getStyledDocument();
   private final MessageStack messageStack;
   private final Style master;
   private final Map<Role, Style> styles = new EnumMap<>(Role.class);
-  // private final Style code;
+  private final Style code_base;
+  private final Style code;
   // private final Style info;
+  private String model = null;
 
   public ChatPane(MessageStack messageStack) {
     this.messageStack = messageStack;
+    {
+      Optional<String> optional = messageStack.getSystemMessage();
+      if (optional.isPresent())
+        jTextArea.setText(optional.orElseThrow());
+      jTextArea.setLineWrap(true);
+      jTextArea.setWrapStyleWord(true);
+      jTextArea.setFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS, null);
+      jTextArea.setFocusTraversalKeys(KeyboardFocusManager.BACKWARD_TRAVERSAL_KEYS, null);
+      jTextArea.addKeyListener(new KeyAdapter() {
+        @Override
+        public void keyPressed(KeyEvent keyEvent) {
+          if (keyEvent.getKeyCode() == KeyEvent.VK_ENTER && //
+              keyEvent.getModifiersEx() == 0) {
+            keyEvent.consume();
+            if (!messageStack.getSystemMessage().orElse("").equals(jTextArea.getText()))
+              restart();
+          }
+        }
+      });
+    }
     jScrollPane = new JScrollPane(jTextPane, //
         ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, //
-        ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+    jSplitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT, jTextArea, jScrollPane);
+    jSplitPane.setContinuousLayout(true);
+    // this is required in order to move the divider
+    jSplitPane.setMinimumSize(new Dimension(100, 100));
+    jSplitPane.setDividerLocation(100);
+    // ---
     jTextPane.setEditable(false);
-    jTextPane.setPreferredSize(new Dimension(400, 400));
+    // jTextArea.setPreferredSize(new Dimension(10, 10));
+    // jTextPane.setPreferredSize(new Dimension(10, 10));
     master = styledDocument.addStyle("master", null);
     for (Role role : Role.values())
       styles.put(role, styledDocument.addStyle(role.toString(), master));
-    // code = styledDocument.addStyle("code", master);
     // info = styledDocument.addStyle("info", master);
     {
       Style style = styles.get(Role.SYSTEM);
@@ -61,13 +96,28 @@ class ChatPane {
     {
       Style style = styles.get(Role.ASSISTANT);
       StyleConstants.setForeground(style, new Color(32, 32, 32));
+      code_base = styledDocument.addStyle("code_base", style);
+      code = styledDocument.addStyle("code", code_base);
+      StyleConstants.setBold(code, true);
+      StyleConstants.setForeground(code, new Color(32, 32, 32));
     }
-    // StyleConstants.setBold(code, true);
-    // StyleConstants.setForeground(code, new Color(32, 32, 32));
     // StyleConstants.setForeground(info, new Color(128, 128, 128));
-    for (ChatMessage chatMessage : messageStack) {
-      append(chatMessage);
-    }
+    messageStack.forEach(this::append);
+    // jTextPane.setCaretPosition(styledDocument.getLength());
+  }
+
+  private void restart() {
+    clear();
+    add(Role.SYSTEM, jTextArea.getText());
+  }
+
+  public void setModel(String model) {
+    if (model.equals(this.model))
+      return;
+    boolean restart = Objects.nonNull(this.model);
+    this.model = model;
+    if (restart)
+      restart();
   }
 
   private SwingWorker<OllamaChatResult, Void> swingWorker;
@@ -82,12 +132,17 @@ class ChatPane {
         && !swingWorker.isDone();
   }
 
-  void setFont(Font font) {
+  public void setFontText(Font font) {
     StyleConstants.setFontFamily(master, font.getFamily());
     StyleConstants.setFontSize(master, font.getSize());
   }
 
-  void clear() {
+  public void setFontCode(Font font) {
+    StyleConstants.setFontFamily(code_base, font.getFamily());
+    StyleConstants.setFontSize(code_base, font.getSize());
+  }
+
+  public void clear() {
     messageStack.clear();
     try {
       styledDocument.remove(0, styledDocument.getLength());
@@ -105,15 +160,19 @@ class ChatPane {
   }
 
   private void append(ChatMessage chatMessage) {
-    // List<Segment> list = Segment.parse(answer);
-    // append(timing.seconds().maps(DecimalForm._1) + "\n", info);
-    // AttributeSet attributeSet = base;
-    // for (Segment segment : list) {
-    // attributeSet = segment.kind().equals(Kind.CODE) ? code : base;
-    // append(segment.content(), attributeSet);
-    // }
-    // append("\n", attributeSet);
-    append(chatMessage.message() + "\n", styles.get(chatMessage.role()));
+    Role role = chatMessage.role();
+    Style style = styles.get(role);
+    if (role.equals(Role.ASSISTANT)) {
+      List<Segment> list = Segment.parse(chatMessage.message());
+      // append(timing.seconds().maps(DecimalForm._1) + "\n", info);
+      AttributeSet attributeSet = style;
+      for (Segment segment : list) {
+        attributeSet = segment.kind().equals(Kind.CODE) ? code : style;
+        append(segment.content(), attributeSet);
+      }
+      append("\n", attributeSet);
+    } else
+      append(chatMessage.message() + "\n", style);
   }
 
   private void append(String string, AttributeSet attributeSet) {
@@ -125,7 +184,7 @@ class ChatPane {
   }
 
   public JComponent jComponent() {
-    return jScrollPane;
+    return jSplitPane;
   }
 
   public MessageStack messageStack() {
@@ -134,7 +193,7 @@ class ChatPane {
 
   public void buildNow() {
     try {
-      OllamaChatResult ollamaChatResult = OllamaLocal.INSTANCE.ollama().chat(messageStack().build(), null);
+      OllamaChatResult ollamaChatResult = OllamaLocal.INSTANCE.ollama().chat(messageStack().build(model), null);
       String answer = ollamaChatResult.getResponseModel().getMessage().getResponse();
       add(Role.ASSISTANT, answer);
     } catch (OllamaException e) {
@@ -146,7 +205,7 @@ class ChatPane {
     SwingWorker<OllamaChatResult, Void> current = new SwingWorker<>() {
       @Override
       protected OllamaChatResult doInBackground() throws Exception {
-        return OllamaLocal.INSTANCE.ollama().chat(messageStack().build(), null);
+        return OllamaLocal.INSTANCE.ollama().chat(messageStack().build(model), null);
       }
 
       @Override
@@ -170,13 +229,5 @@ class ChatPane {
     };
     swingWorker = current;
     current.execute();
-  }
-
-  public void setModelAndRole(String name, String string) {
-    boolean changed = messageStack.setModelAndRole(name, string);
-    if (changed) {
-      clear();
-      add(Role.SYSTEM, string);
-    }
   }
 }

@@ -1,22 +1,21 @@
 // code by jph
-package ch.alpine.curios.model.llm;
+package ch.alpine.curios.model.room;
 
 import java.util.Objects;
 
 import ch.alpine.curios.model.OllamaLocal;
-import ch.alpine.curios.model.OptRole;
 import io.github.ollama4j.exceptions.OllamaException;
 import io.github.ollama4j.models.chat.OllamaChatMessageRole;
 import io.github.ollama4j.models.chat.OllamaChatRequest;
 import io.github.ollama4j.models.chat.OllamaChatResult;
 
 class OllamaAgent {
-  public final OptRole optRole = new OptRole();
+  public String optRole = "";
   private OllamaChatResult result = null;
 
   public String reply(OllamaChatRequest ocr, String... messages) throws OllamaException {
     if (Objects.isNull(result)) {
-      ocr.withMessage(OllamaChatMessageRole.SYSTEM, optRole.text.toString());
+      ocr.withMessage(OllamaChatMessageRole.SYSTEM, optRole);
     } else
       ocr.withMessages(result.getChatHistory());
     for (String string : messages)

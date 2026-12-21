@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.curios.model.llm;
+package ch.alpine.curios.model.room;
 
 import java.awt.Container;
 

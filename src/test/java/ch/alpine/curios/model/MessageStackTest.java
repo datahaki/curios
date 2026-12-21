@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.curios.model;
 
 import org.junit.jupiter.api.Test;

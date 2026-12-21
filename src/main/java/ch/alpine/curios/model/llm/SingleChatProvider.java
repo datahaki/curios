@@ -9,32 +9,30 @@ import java.nio.file.Path;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.pro.Manipulate;
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.ref.ann.FieldInitCollapsed;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
 import ch.alpine.bridge.util.Text;
+import ch.alpine.curios.model.ChatPane;
 import ch.alpine.curios.model.MessageStack;
 import ch.alpine.curios.model.OptModel;
-import ch.alpine.curios.model.OptRole;
 import ch.alpine.curios.model.Role;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.Import;
 
 // TODO smooth scrolling
 @ReflectionMarker
-class OllamaChatProvider implements ManipulateProvider {
+class SingleChatProvider implements ManipulateProvider {
   public Font font = new Font(Font.DIALOG, Font.PLAIN, 14);
-  @FieldInitCollapsed
+  public Font code = new Font(Font.MONOSPACED, Font.PLAIN, 14);
   public final OptModel optModel = new OptModel();
-  public final OptRole optRole = new OptRole();
   public transient Fuse clear = Fuse.init();
   public Text query = new Text("");
   // ---
-  private final ResourceLocator resourceLocator = ResourceLocator.of(OllamaChatProvider.class);
+  private final ResourceLocator resourceLocator = ResourceLocator.of(SingleChatProvider.class);
   private final Path path = resourceLocator.resolve(MessageStack.class.getName());
   private final ChatPane chatPane;
 
-  public OllamaChatProvider() {
+  public SingleChatProvider() {
     MessageStack messageStack = new MessageStack();
     try {
       messageStack = Import.object(path);
@@ -46,17 +44,18 @@ class OllamaChatProvider implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    chatPane.setFont(font);
+    chatPane.setFontText(font);
+    chatPane.setFontCode(code);
     if (chatPane.isBusy())
       return chatPane.jComponent();
     if (clear.getAndClear())
       chatPane.clear();
-    chatPane.setModelAndRole(optModel.name, optRole.text.toString());
     if (!query.toString().isEmpty()) {
+      chatPane.setModel(optModel.name);
       chatPane.add(Role.USER, query.toString());
-      query.clear();
-      Manipulate.update(OllamaChatProvider.this);
       chatPane.buildNext();
+      query.clear();
+      Manipulate.update(SingleChatProvider.this);
     }
     return chatPane.jComponent();
   }
@@ -72,6 +71,6 @@ class OllamaChatProvider implements ManipulateProvider {
   }
 
   static void main() {
-    new OllamaChatProvider().runStandalone();
+    new SingleChatProvider().runStandalone();
   }
 }
