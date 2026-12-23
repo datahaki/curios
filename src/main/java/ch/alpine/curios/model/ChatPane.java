@@ -111,11 +111,12 @@ public class ChatPane {
     add(Role.SYSTEM, jTextArea.getText());
   }
 
+  /** @param model */
   public void setModel(String model) {
-    if (model.equals(this.model))
-      return;
-    boolean restart = Objects.nonNull(this.model);
+    Objects.requireNonNull(model);
+    boolean restart = Objects.nonNull(this.model) && !model.equals(this.model);
     this.model = model;
+    // IO.println("set model: " + model + " restart=" + restart);
     if (restart)
       restart();
   }

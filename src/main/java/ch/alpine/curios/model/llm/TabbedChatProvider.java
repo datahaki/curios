@@ -56,13 +56,14 @@ class TabbedChatProvider implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    for (int i = 0; i < CHATS; ++i)
+    for (int i = 0; i < CHATS; ++i) {
       chatPane[i].setFontText(font);
-    int i = jTabbedPane.getSelectedIndex();
+      chatPane[i].setModel(optModel.name);
+    }
+    final int i = jTabbedPane.getSelectedIndex();
     if (clear.getAndClear())
       chatPane[i].clear();
     if (!query.toString().isEmpty()) {
-      chatPane[i].setModel(optModel.name);
       chatPane[i].add(Role.USER, query.toString());
       chatPane[i].buildNext();
       query.clear();

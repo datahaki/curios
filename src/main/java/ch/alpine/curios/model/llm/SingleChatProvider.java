@@ -46,12 +46,12 @@ class SingleChatProvider implements ManipulateProvider {
   public Container getContainer() {
     chatPane.setFontText(font);
     chatPane.setFontCode(code);
+    chatPane.setModel(optModel.name);
     if (chatPane.isBusy())
       return chatPane.jComponent();
     if (clear.getAndClear())
       chatPane.clear();
     if (!query.toString().isEmpty()) {
-      chatPane.setModel(optModel.name);
       chatPane.add(Role.USER, query.toString());
       chatPane.buildNext();
       query.clear();
