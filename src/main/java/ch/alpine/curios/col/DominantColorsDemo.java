@@ -11,6 +11,7 @@ import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldClip;
+import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.fit.DominantColors;
 import ch.alpine.tensor.Scalar;
@@ -35,6 +36,7 @@ class DominantColorsDemo implements ManipulateProvider {
   @FieldClip(min = "1", max = "50")
   public Integer k = 6;
   @FieldClip(min = "1", max = "128")
+  @FieldSelectionArray({ "8", "16", "32", "64" })
   public Integer quantize = 32;
 
   @Override

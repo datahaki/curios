@@ -35,7 +35,7 @@ class Se2onR2Demo extends DensityPlotProvider {
     for (int count = 0; count < 4; ++count)
       seed = Flatten.of(Outer.of(Se2onR2Demo::action, actions, seed), 1);
     Tensor tensor = TensorMap.of(Vector2Norm::of, seed);
-    Scalar dist = (Scalar) tensor.stream().reduce(Min::of).get();
+    Scalar dist = (Scalar) Min.of(tensor);
     return RealScalar.of(ArgMin.of(tensor) * 0.01).add(dist);
   }
 

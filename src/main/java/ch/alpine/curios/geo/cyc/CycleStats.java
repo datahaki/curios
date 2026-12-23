@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.curios.geo.cyc;
 
+import java.util.EnumMap;
 import java.util.List;
 import java.util.function.Function;
 
@@ -19,6 +20,9 @@ import ch.alpine.tensor.pdf.PDF;
 import ch.alpine.tensor.pdf.UnivariateDistribution;
 import ch.alpine.tensor.pdf.c.HistogramDistribution;
 import ch.alpine.tensor.qty.Quantity;
+import ch.alpine.tensor.red.Max;
+import ch.alpine.tensor.sca.Clip;
+import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class CycleStats extends ShowManipulate {
@@ -56,10 +60,17 @@ class CycleStats extends ShowManipulate {
     Tensor samples = Tensor.of(list.stream().map(extract()));
     switch (plotType) {
     case Distributions: {
+      Scalar max = (Scalar) Max.of(samples);
+      Clip clip = Clips.positive(max);
+      EnumMap<BinningMethods, UnivariateDistribution> map = new EnumMap<>(BinningMethods.class);
       for (BinningMethods binningMethods : BinningMethods.values()) {
-        UnivariateDistribution distribution = //
-            (UnivariateDistribution) HistogramDistribution.of(samples, binningMethods);
-        show.add(Plot.of(PDF.of(distribution)::at, distribution.support())).setLabel(binningMethods.name());
+        UnivariateDistribution univariateDistribution = (UnivariateDistribution) HistogramDistribution.of(samples, binningMethods);
+        map.put(binningMethods, univariateDistribution);
+        clip = Clips.cover(clip, univariateDistribution.support());
+      }
+      for (BinningMethods binningMethods : BinningMethods.values()) {
+        UnivariateDistribution univariateDistribution = map.get(binningMethods);
+        show.add(Plot.of(PDF.of(univariateDistribution)::at, clip)).setLabel(binningMethods.name());
       }
       show.setShowLabel("" + list.size());
       break;
