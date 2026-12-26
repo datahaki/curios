@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 import ch.alpine.tensor.Parallelize;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.lie.Symmetrize;
@@ -171,6 +172,27 @@ enum TensorContests implements ComputeContest {
       return List.of( //
           () -> a.dot(b), //
           () -> Parallelize.dot(a, b));
+    }
+
+    @Override
+    public boolean validate(Object... objects) {
+      return Chop._08.isClose((Tensor) objects[0], (Tensor) objects[1]);
+    }
+  },
+  ADD_MUL {
+    final Distribution distribution = UniformDistribution.of(Clips.absoluteOne());
+
+    @Override
+    public String[] labels() {
+      return new String[] { "add self", "mul 2" };
+    }
+
+    @Override
+    public List<Supplier<?>> list(int n) {
+      Tensor a = RandomVariate.of(distribution, n, n);
+      return List.of( //
+          () -> a.add(a), //
+          () -> a.multiply(RealScalar.of(2.0)));
     }
 
     @Override
