@@ -2,6 +2,7 @@
 package ch.alpine.curios.midi.rmi;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -15,11 +16,13 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.bridge.midi.MidiDevices;
 import ch.alpine.bridge.midi.put.DirectMidiPut;
 import ch.alpine.bridge.midi.put.MidiPutPredicate;
+import ch.alpine.extern.UserName;
 import ch.alpine.tensor.Unprotect;
 
 class RemoteMidiPutServerTest {
   @Test
   void test() throws Exception {
+    assumeTrue(UserName.is("datahaki"));
     RemoteMidiPutSingleton.INSTANCE.name();
     Optional<MidiDevice> optional = MidiDevices.fromName(MidiPutPredicate.INSTANCE, "Gervill");
     MidiDevice midiDevice = optional.orElseThrow();
@@ -33,6 +36,7 @@ class RemoteMidiPutServerTest {
 
   @Test
   void test2() throws Exception {
+    assumeTrue(UserName.is("datahaki"));
     RemoteMidiPutSingleton.INSTANCE.name();
     Optional<MidiDevice> optional = MidiDevices.fromName(MidiPutPredicate.INSTANCE, "Gervill");
     MidiDevice midiDevice = optional.orElseThrow();

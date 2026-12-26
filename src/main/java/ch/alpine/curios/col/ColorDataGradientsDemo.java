@@ -38,11 +38,10 @@ import ch.alpine.tensor.io.ImageFormat;
 @ReflectionMarker
 class ColorDataGradientsDemo extends ShowManipulate {
   private static final Scalar TFF = RealScalar.of(255);
-  private final Tensor res;
   public transient Fuse export = Fuse.init();
-  private final Show show = new Show();
 
-  public ColorDataGradientsDemo() {
+  @Override
+  protected Show getShow() {
     int spa = 0;
     int hei = 15 + spa;
     int wid = 256 - 15;
@@ -75,12 +74,9 @@ class ColorDataGradientsDemo extends ShowManipulate {
     int half = image.length() / 2;
     Tensor top = image.extract(0, half);
     Tensor bot = image.extract(half, image.length());
-    res = Join.of(1, top, bot);
+    Tensor res = Join.of(1, top, bot);
+    Show show = new Show();
     show.add(ImagePlot.of(ImageFormat.of(res)));
-  }
-
-  @Override
-  protected Show getShow() {
     if (export.getAndClear())
       try {
         Path path = HomeDirectory.Pictures.resolve(ColorDataGradients.class.getSimpleName().toLowerCase() + ".png");

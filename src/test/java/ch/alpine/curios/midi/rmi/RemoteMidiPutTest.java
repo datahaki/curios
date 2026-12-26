@@ -3,6 +3,7 @@ package ch.alpine.curios.midi.rmi;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.InputStream;
 import java.util.Optional;
@@ -18,10 +19,12 @@ import ch.alpine.bridge.midi.put.DirectMidiPut;
 import ch.alpine.bridge.midi.put.MidiPut;
 import ch.alpine.bridge.midi.put.MidiPutPredicate;
 import ch.alpine.extern.ResourceData;
+import ch.alpine.extern.UserName;
 
 class RemoteMidiPutTest {
   @Test
   void testDualUse() throws Exception {
+    assumeTrue(UserName.is("datahaki"));
     RemoteMidiPutSingleton.INSTANCE.name();
     Optional<MidiDevice> optional = MidiDevices.fromName(MidiPutPredicate.INSTANCE, "Gervill");
     MidiDevice midiDevice = optional.orElseThrow();

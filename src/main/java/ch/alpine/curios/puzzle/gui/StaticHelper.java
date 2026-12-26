@@ -16,6 +16,7 @@ import ch.alpine.curios.puzzle.UbongoEntry;
 import ch.alpine.curios.puzzle.UbongoLoader;
 import ch.alpine.curios.puzzle.UbongoPublish;
 import ch.alpine.curios.puzzle.UbongoSolution;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -33,7 +34,8 @@ enum StaticHelper {
   private static final int ZCALE = 7;
   private static final Color FILL = Color.LIGHT_GRAY;
   private static final String[] STARS = { "\u2729", "\u272a", "\u272b", "\u272c", "\u272d", "\u272e", "\u272f", "\u2730" };
-  private static final List<BufferedImage> DICE = IntStream.range(0, 6) //
+  @PackageTestAccess
+  static final List<BufferedImage> DICE = IntStream.range(0, 6) //
       .mapToObj(count -> ResourceData.bufferedImage("ch/alpine/curios/puzzle/dice" + count + ".png")) //
       .toList();
 
