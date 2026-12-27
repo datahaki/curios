@@ -158,6 +158,10 @@ class MapViewer implements ManipulateProvider {
     tileComponent.axis_y = axis_y;
     return tileComponent;
   }
+  // @Override
+  // public boolean isFullScreen() {
+  // return true;
+  // }
 
   @Override
   public void windowClosed() {

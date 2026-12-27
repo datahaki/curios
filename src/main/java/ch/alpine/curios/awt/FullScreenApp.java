@@ -23,11 +23,12 @@ class FullScreenApp implements WindowProvider {
 
   @Override
   public Window getWindow() {
-    GraphicsDevice device = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
     jFrame.setUndecorated(true); // <- does not matter
     jFrame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+    GraphicsDevice graphicsDevice = //
+        GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
     JButton closeButton = new JButton("Exit (Esc)");
-    closeButton.addActionListener(_ -> closeWindow(device));
+    closeButton.addActionListener(_ -> closeWindow(graphicsDevice));
     JPanel panel = new JPanel(new BorderLayout());
     panel.add(closeButton, BorderLayout.SOUTH);
     jFrame.setContentPane(panel);
@@ -36,19 +37,19 @@ class FullScreenApp implements WindowProvider {
     root.getActionMap().put("exitApp", new AbstractAction() {
       @Override
       public void actionPerformed(ActionEvent e) {
-        closeWindow(device);
+        closeWindow(graphicsDevice);
       }
     });
-    if (device.isFullScreenSupported())
-      device.setFullScreenWindow(jFrame);
+    if (graphicsDevice.isFullScreenSupported())
+      graphicsDevice.setFullScreenWindow(jFrame);
     else
       jFrame.setExtendedState(Frame.MAXIMIZED_BOTH);
     return jFrame;
   }
 
-  private void closeWindow(GraphicsDevice device) {
-    if (device.getFullScreenWindow() == jFrame)
-      device.setFullScreenWindow(null);
+  private void closeWindow(GraphicsDevice graphicsDevice) {
+    if (graphicsDevice.getFullScreenWindow() == jFrame)
+      graphicsDevice.setFullScreenWindow(null);
     jFrame.dispose();
   }
 

@@ -29,7 +29,10 @@ import javax.swing.text.StyledDocument;
 
 import ch.alpine.curios.model.Segment.Kind;
 import io.github.ollama4j.exceptions.OllamaException;
+import io.github.ollama4j.models.chat.OllamaChatMessage;
+import io.github.ollama4j.models.chat.OllamaChatResponseModel;
 import io.github.ollama4j.models.chat.OllamaChatResult;
+import io.github.ollama4j.models.chat.OllamaChatTokenHandler;
 
 public class ChatPane {
   private final JTextArea jTextArea = new JTextArea();
@@ -206,7 +209,13 @@ public class ChatPane {
     SwingWorker<OllamaChatResult, Void> current = new SwingWorker<>() {
       @Override
       protected OllamaChatResult doInBackground() throws Exception {
-        return OllamaLocal.INSTANCE.ollama().chat(messageStack().build(model), null);
+        return OllamaLocal.INSTANCE.ollama().chat(messageStack().build(model), new OllamaChatTokenHandler() {
+          @Override
+          public void accept(OllamaChatResponseModel ollamaChatResponseModel) {
+            OllamaChatMessage ollamaChatMessage = ollamaChatResponseModel.getMessage();
+            IO.print(ollamaChatMessage.getResponse());
+          }
+        });
       }
 
       @Override
