@@ -30,7 +30,7 @@ public enum UbongoLoader {
       } catch (Exception exception) {
         System.err.println("fail load ubongo sol: " + path);
       }
-    System.out.println("compute");
+    IO.println("compute");
     List<UbongoSolution> list = ubongoBoards.solve();
     try {
       if (!list.isEmpty())

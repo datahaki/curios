@@ -27,7 +27,7 @@ class Kacz4Demo extends ShowManipulate {
     Tensor matrix = RandomVariate.of(distribution, n, n + 100);
     Tensor b = RandomVariate.of(distribution, n);
     Tensor sol = LeastSquares.of(matrix, b);
-    System.out.println(sol.maps(N.DOUBLE));
+    IO.println(sol.maps(N.DOUBLE));
     Show show = new Show();
     {
       KaczmarzIteration kaczmarzIteration = new KaczmarzIteration(matrix, b);
@@ -37,7 +37,7 @@ class Kacz4Demo extends ShowManipulate {
         Scalar err = Vector2Norm.between(x, sol);
         points.append(Tensors.of(RealScalar.of(i), err));
         if (i == 29)
-          System.out.println(err);
+          IO.println(err);
       }
       points.set(Log10.FUNCTION, Tensor.ALL, 1);
       show.add(ListPlot.of(points)).setLabel("ordered");

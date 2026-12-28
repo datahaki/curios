@@ -144,7 +144,7 @@ class Barberini implements ManipulateProvider {
                 BufferedImage result = ImagePerspective.rectify(bi, ip.tensor, 500_000);
                 try {
                   Jpeg.put(result, HomeDirectory.Pictures.resolve("barberini", "s" + ip.name), 1);
-                  System.out.println("saved");
+                  IO.println("saved");
                 } catch (IOException ioException) {
                   ioException.printStackTrace();
                 }
@@ -156,7 +156,7 @@ class Barberini implements ManipulateProvider {
             e1.printStackTrace();
           }
         } else
-          System.out.println("INCOMPLETE");
+          IO.println("INCOMPLETE");
       }
     });
     jToolBar.add(jButton);
@@ -187,7 +187,7 @@ class Barberini implements ManipulateProvider {
         keyChar -= '1';
         if (0 <= keyChar && keyChar < 4) {
           index = keyChar;
-          System.out.println("index=" + index);
+          IO.println("index=" + index);
         }
       }
     });

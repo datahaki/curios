@@ -26,7 +26,7 @@ enum TestSpeed {
       for (String line : list) {
         int index = line.indexOf("Time elapsed:");
         String rest = line.substring(index + 13);
-        // System.out.println(rest);
+        // IO.println(rest);
         StringTokenizer stringTokenizer = new StringTokenizer(rest);
         Scalar time = Scalars.fromString(stringTokenizer.nextToken());
         String unit = stringTokenizer.nextToken(); // s
@@ -40,7 +40,7 @@ enum TestSpeed {
     }
     List<String> all = map.keySet().stream().sorted((n1, n2) -> Scalars.compare(map.get(n1), map.get(n2))).toList();
     for (String name : all) {
-      System.out.println(name + " " + map.get(name));
+      IO.println(name + " " + map.get(name));
     }
   }
 }

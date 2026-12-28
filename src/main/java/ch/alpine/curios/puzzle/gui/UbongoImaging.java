@@ -23,7 +23,7 @@ enum UbongoImaging {
         .filter(u -> u.ubongoBoards.use() >= 12) //
         .toList();
     for (UbongoPublish ubongoPublish : list2) {
-      System.out.println(ubongoPublish);
+      IO.println(ubongoPublish);
       BufferedImage bufferedImage = new BufferedImage(700, 900, BufferedImage.TYPE_INT_ARGB);
       Graphics2D graphics = bufferedImage.createGraphics();
       graphics.setColor(Color.WHITE);

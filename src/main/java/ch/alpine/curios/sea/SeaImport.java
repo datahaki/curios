@@ -30,7 +30,7 @@ class SeaImport {
       for (Path path : Files.list(folder).toList()) {
         boolean ext = PathName.of(path).hasExtension("xyz");
         if (ext) {
-          System.out.println(path.getFileName());
+          IO.println(path.getFileName());
           List<String> lines = new ArrayList<>();
           try (InputStream inputStream = Files.newInputStream(path)) {
             lines = ReadLine.of(inputStream).toList();
@@ -58,8 +58,8 @@ class SeaImport {
         }
       }
     }
-    System.out.println(sx);
-    System.out.println(sy);
-    System.out.println(sz);
+    IO.println(sx);
+    IO.println(sy);
+    IO.println(sz);
   }
 }

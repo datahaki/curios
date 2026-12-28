@@ -27,7 +27,7 @@ class SeaImage {
       CoordinateBoundingBox cbb = CoordinateBounds.of( //
           Tensors.vector(147075.0, 5901725.0, -68.79), //
           Tensors.vector(521975.0, 6210375.0, 13.96));
-      System.out.println(cbb);
+      IO.println(cbb);
       Scalar factor = Rational.of(1, 50);
       Scalar min_x = cbb.clip(0).min();
       Scalar min_y = cbb.clip(1).min();
@@ -35,7 +35,7 @@ class SeaImage {
       int wy = Ceiling.intValueExact(cbb.clip(1).length().multiply(factor));
       Scalar zbuf = RealScalar.of(255).divide(cbb.clip(2).min().negate());
       Tensor zeros = Array.zeros(wx + 1, wy + 1);
-      System.out.println(wx + " " + wy);
+      IO.println(wx + " " + wy);
       while (true) {
         String line = bufferedReader.readLine();
         if (line == null)

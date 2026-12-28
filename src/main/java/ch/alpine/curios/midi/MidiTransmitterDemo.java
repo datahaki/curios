@@ -28,7 +28,7 @@ enum MidiTransmitterDemo {
       return;
     }
     if (!midiDevice.isOpen()) {
-      System.out.println("open");
+      IO.println("open");
       midiDevice.open();
     }
     midiDevice.getTransmitters().forEach(System.out::println);
@@ -36,7 +36,7 @@ enum MidiTransmitterDemo {
       Transmitter transmitter = midiDevice.getTransmitter(); // returns new instance everytime
       transmitter.setReceiver(ConsoleReceiver.INSTANCE);
       midiDevice.getTransmitters().forEach(System.out::println);
-      System.out.println("---");
+      IO.println("---");
     }
     Thread.sleep(3_000);
     for (Transmitter transmitter : midiDevice.getTransmitters()) {
@@ -46,7 +46,7 @@ enum MidiTransmitterDemo {
     midiDevice.getTransmitters().forEach(System.out::println);
     Thread.sleep(3_000);
     midiDevice.getTransmitters().forEach(System.out::println);
-    System.out.println("close");
+    IO.println("close");
     midiDevice.close();
     midiDevice.getTransmitters().forEach(System.out::println);
     for (Transmitter transmitter : midiDevice.getTransmitters()) {

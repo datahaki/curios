@@ -89,6 +89,6 @@ public class SplitPane1Demo {
   private static void saveDividerLocation(JSplitPane splitPane) {
     int location = splitPane.getDividerLocation();
     StaticHelper.PREFERENCES.putInt(DIVIDER_LOCATION, location);
-    System.out.println("Saved divider location: " + location);
+    IO.println("Saved divider location: " + location);
   }
 }

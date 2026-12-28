@@ -41,7 +41,7 @@ class SimpleBPE implements VoidProvider {
       String mergedToken = bestPair.merged();
       merges.add(bestPair);
       mergePairInCorpus(bestPair, mergedToken);
-      System.out.println("Merge " + (i + 1) + ": " + bestPair + " -> " + mergedToken);
+      IO.println("Merge " + (i + 1) + ": " + bestPair + " -> " + mergedToken);
     }
   }
 
@@ -64,12 +64,12 @@ class SimpleBPE implements VoidProvider {
   }
 
   public void printSummary() {
-    System.out.println("=== SimpleBPE Summary ===");
-    System.out.println("Total corpus entries: " + corpus.size());
-    System.out.println("Learned merges (" + merges.size() + "):");
+    IO.println("=== SimpleBPE Summary ===");
+    IO.println("Total corpus entries: " + corpus.size());
+    IO.println("Learned merges (" + merges.size() + "):");
     for (int i = 0; i < merges.size(); i++) {
       Pair pair = merges.get(i);
-      System.out.println("  " + (i + 1) + ". (" + pair.s1() + ", " + pair.s2() + ") -> \"" + pair.merged() + "\"");
+      IO.println("  " + (i + 1) + ". (" + pair.s1() + ", " + pair.s2() + ") -> \"" + pair.merged() + "\"");
     }
     // Group identical tokenized sequences so the output stays readable
     Map<List<String>, Integer> groupedEntries = new LinkedHashMap<>();
@@ -78,12 +78,12 @@ class SimpleBPE implements VoidProvider {
       groupedEntries.put(tokens, groupedEntries.getOrDefault(tokens, 0) + 1);
       activeTokens.addAll(tokens);
     }
-    System.out.println("Current unique tokens in corpus (" + activeTokens.size() + "): " + activeTokens);
-    System.out.println("Current tokenized corpus:");
+    IO.println("Current unique tokens in corpus (" + activeTokens.size() + "): " + activeTokens);
+    IO.println("Current tokenized corpus:");
     for (Map.Entry<List<String>, Integer> entry : groupedEntries.entrySet()) {
-      System.out.println("  " + entry.getKey() + " x" + entry.getValue());
+      IO.println("  " + entry.getKey() + " x" + entry.getValue());
     }
-    System.out.println("=========================");
+    IO.println("=========================");
   }
 
   private Map<Pair, Integer> getPairCounts() {
@@ -131,10 +131,10 @@ class SimpleBPE implements VoidProvider {
     bpe.addWord("n e w e s t </w>", 2);
     bpe.train(10);
     bpe.printSummary();
-    System.out.println("Encode 'l o w e s t </w>': " + bpe.encode("l o w e s t </w>"));
-    System.out.println("Encode 'n e w e s t </w>': " + bpe.encode("n e w e s t </w>"));
-    System.out.println("Encode 'l o w e r e s t </w>': " + bpe.encode("l o w e r e s t </w>"));
-    System.out.println("Encode 's l o w e r </w>': " + bpe.encode("s l o w e r </w>"));
+    IO.println("Encode 'l o w e s t </w>': " + bpe.encode("l o w e s t </w>"));
+    IO.println("Encode 'n e w e s t </w>': " + bpe.encode("n e w e s t </w>"));
+    IO.println("Encode 'l o w e r e s t </w>': " + bpe.encode("l o w e r e s t </w>"));
+    IO.println("Encode 's l o w e r </w>': " + bpe.encode("s l o w e r </w>"));
     return null;
   }
 

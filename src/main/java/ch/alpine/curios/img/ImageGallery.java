@@ -79,7 +79,7 @@ class ImageGallery {
   }
 
   private boolean isMissing(Path path) {
-    System.out.println(path);
+    IO.println(path);
     try {
       String key = map.get(path) + ".jpg";
       boolean exist = true;
@@ -93,19 +93,19 @@ class ImageGallery {
   }
 
   private void handle(Path path) {
-    System.out.println("\\---");
-    System.out.println("recompute " + path);
+    IO.println("\\---");
+    IO.println("recompute " + path);
     String key = map.get(path) + ".jpg";
-    System.out.println(key);
+    IO.println(key);
     try {
       final boolean rotate = PhotoImport.rotation(path);
-      System.out.println("rotation = " + rotate);
+      IO.println("rotation = " + rotate);
       final BufferedImage bufferedImage = ImageIO.read(path.toFile());
       {
         Path ifile = dst_thumb.resolve(key);
-        System.out.println(ifile);
+        IO.println(ifile);
         if (Files.exists(ifile)) {
-          System.out.println("skip thumb");
+          IO.println("skip thumb");
         } else {
           BufferedImage result = Thumbnail.of(bufferedImage, THUMB_SIZE, rotate);
           if (rotate)
@@ -116,7 +116,7 @@ class ImageGallery {
       {
         Path ifile = dst_image.resolve(key);
         if (Files.exists(ifile)) {
-          System.out.println("skip image");
+          IO.println("skip image");
         } else {
           Scalar pixels = Rational.of( //
               TARGET_PIXELS, //

@@ -48,7 +48,7 @@ public class BikeRoutes {
         String entry = splits[3].substring(1);
         if (entry.startsWith("\"") && entry.endsWith("\""))
           entry = entry.substring(1, entry.length() - 1);
-        // System.out.println(x + "," + y + " " + entry);
+        // IO.println(x + "," + y + " " + entry);
         switch (x) {
         case 1: {
           bikeEntry.date = entry;

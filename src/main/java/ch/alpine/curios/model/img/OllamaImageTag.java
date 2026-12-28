@@ -74,7 +74,7 @@ class OllamaImageTag implements ManipulateProvider {
             .withImages(List.of(file)) //
             .build();
         Timing timing = Timing.started();
-        System.out.print("starting... ");
+        IO.print("starting... ");
         OllamaResult result = OllamaLocal.INSTANCE.ollama().generate(request, null);
         IO.println(timing.seconds().maps(DecimalForm._1));
         jTextArea.setText(result.getResponse());

@@ -26,10 +26,10 @@ public enum BarberiniRun {
       Path dst = Barberini.DST.resolve("s" + key);
       if (Files.isRegularFile(src) && !Files.isRegularFile(dst)) {
         try {
-          System.out.println(key);
+          IO.println(key);
           Tensor points = Tensors.fromString(properties.getProperty(key));
           BufferedImage bufferedImage = PhotoImport.of(src);
-          System.out.println("IMPORT " + bufferedImage.getHeight() + " " + bufferedImage.getWidth());
+          IO.println("IMPORT " + bufferedImage.getHeight() + " " + bufferedImage.getWidth());
           BufferedImage result = ImagePerspective.rectify(bufferedImage, points, PIXELS);
           Jpeg.put(result, dst, 1);
         } catch (Exception e) {

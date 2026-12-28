@@ -15,16 +15,16 @@ enum GpuTest {
     System.setProperty("PYTORCH_FLAVOR", "cu128");
     System.setProperty("ai.djl.pytorch.num_interop_threads", "4");
     System.setProperty("ai.djl.pytorch.num_threads", "8");
-    System.out.println("Engine: " + Engine.getInstance().getEngineName());
-    System.out.println("Available devices: " + Engine.getInstance().getDevices());
+    IO.println("Engine: " + Engine.getInstance().getEngineName());
+    IO.println("Available devices: " + Engine.getInstance().getDevices());
     try (NDManager manager = NDManager.newBaseManager(Device.gpu(0))) {
       NDArray matrixA = manager.create(new float[] { 1, 2, 3, 4 }, new Shape(2, 2));
       NDArray matrixB = manager.create(new float[] { 5, 6, 7, 8 }, new Shape(2, 2));
-      System.out.println("Matrix A device: " + matrixA.getDevice());
-      System.out.println("Matrix B device: " + matrixB.getDevice());
+      IO.println("Matrix A device: " + matrixA.getDevice());
+      IO.println("Matrix B device: " + matrixB.getDevice());
       NDArray result = matrixA.matMul(matrixB);
-      System.out.println("Result device: " + result.getDevice());
-      // System.out.println("Result: " + result.toDebugString(100, 100, 100, 100));
+      IO.println("Result device: " + result.getDevice());
+      // IO.println("Result: " + result.toDebugString(100, 100, 100, 100));
     } catch (Exception e) {
       e.printStackTrace();
     }

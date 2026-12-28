@@ -33,8 +33,8 @@ enum BSpline4SplitComparisonShow {
         d0.hi(Tensors.vector(1), Tensors.vector(0), Tensors.vector(0)), //
         d0.hi(Tensors.vector(0), Tensors.vector(1), Tensors.vector(0)), //
         d0.hi(Tensors.vector(0), Tensors.vector(0), Tensors.vector(1)));
-    // System.out.println(weights_lo);
-    // System.out.println(hi);
+    // IO.println(weights_lo);
+    // IO.println(hi);
     Dual3PointCurveSubdivision d1 = //
         (Dual3PointCurveSubdivision) BSpline4CurveSubdivision.split2lo(Se2CoveringGroup.INSTANCE);
     Dual3PointCurveSubdivision d2 = //
@@ -90,10 +90,10 @@ enum BSpline4SplitComparisonShow {
         ++wint[ArgMin.of(err)];
       }
     }
-    System.out.println("---");
-    System.out.println("wins             =" + Tensors.vectorInt(wint));
-    System.out.println("translation error=" + ert.maps(DecimalForm._3));
-    System.out.println("wins             =" + Tensors.vectorInt(winm));
-    System.out.println("mean defect error=" + erm.maps(DecimalForm._3));
+    IO.println("---");
+    IO.println("wins             =" + Tensors.vectorInt(wint));
+    IO.println("translation error=" + ert.maps(DecimalForm._3));
+    IO.println("wins             =" + Tensors.vectorInt(winm));
+    IO.println("mean defect error=" + erm.maps(DecimalForm._3));
   }
 }

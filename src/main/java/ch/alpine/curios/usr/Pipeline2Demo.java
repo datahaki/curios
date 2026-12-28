@@ -9,7 +9,7 @@ import ch.alpine.bridge.pro.VoidProvider;
 class Pipeline2Demo implements VoidProvider {
   @Override
   public Void runStandalone() {
-    System.out.println("Main thread starts: " + Thread.currentThread().getName());
+    IO.println("Main thread starts: " + Thread.currentThread().getName());
     CompletableFuture<String> completableFuture = CompletableFuture.supplyAsync(() -> {
       // Stage 1: Fetch User ID
       StaticHelper.sleep(2000);

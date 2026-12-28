@@ -23,18 +23,18 @@ class PoissonBinomialDemo implements VoidProvider {
       Timing timing = Timing.started();
       samples = RandomVariate.of(distribution, 1000);
       Scalar seconds = timing.seconds();
-      System.out.println("sec  pbin = " + seconds);
+      IO.println("sec  pbin = " + seconds);
     }
     Distribution histogram = HistogramDistribution.of(samples);
-    System.out.println("mean hist = " + Mean.of(histogram));
-    System.out.println("mean pbin = " + Mean.of(distribution));
-    System.out.println("var  hist = " + Variance.of(histogram));
-    System.out.println("var  pbin = " + Variance.of(distribution));
+    IO.println("mean hist = " + Mean.of(histogram));
+    IO.println("mean pbin = " + Mean.of(distribution));
+    IO.println("var  hist = " + Variance.of(histogram));
+    IO.println("var  pbin = " + Variance.of(distribution));
     {
       Timing timing = Timing.started();
       RandomVariate.of(histogram, 1000);
       Scalar seconds = timing.seconds();
-      System.out.println("sec  hist = " + seconds);
+      IO.println("sec  hist = " + seconds);
     }
     return null;
   }

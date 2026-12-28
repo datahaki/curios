@@ -24,9 +24,9 @@ enum DialogFieldsEditorBlock2Demo {
     JLabel jLabel = new JLabel();
     DoneCheck doneNest = new DoneCheck();
     Optional<DoneCheck> optional = DialogFieldsEditor.block(jLabel, doneNest, "here");
-    System.out.println("HERE");
+    IO.println("HERE");
     optional.ifPresent(object -> ObjectProperties.list(object).forEach(System.out::println));
-    // WindowClosed.runs(dialogFieldsEditor, () -> System.out.println(dialogFieldsEditor.getSelection()));
+    // WindowClosed.runs(dialogFieldsEditor, () -> IO.println(dialogFieldsEditor.getSelection()));
     ObjectProperties.list(doneNest).forEach(System.out::println);
   }
 }

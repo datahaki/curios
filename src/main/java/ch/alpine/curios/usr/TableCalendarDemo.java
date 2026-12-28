@@ -30,11 +30,11 @@ class TableCalendarDemo implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    System.out.println("from");
-    System.out.println(beg);
-    System.out.println("until");
-    System.out.println(end);
-    System.out.println("Su Mo Tu We Th Fr Sa");
+    IO.println("from");
+    IO.println(beg);
+    IO.println("until");
+    IO.println(end);
+    IO.println("Su Mo Tu We Th Fr Sa");
     Tensor table = Tensors.empty();
     {
       Tensor row = Tensors.empty();

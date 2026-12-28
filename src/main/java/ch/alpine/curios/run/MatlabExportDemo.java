@@ -38,7 +38,7 @@ enum MatlabExportDemo implements VoidProvider {
 
   static void matrix1() throws IOException {
     Tensor tensor = Tensors.matrix((i, j) -> Rational.of(i * 5 + j, 1), 6, 5);
-    System.out.println(Pretty.of(tensor));
+    IO.println(Pretty.of(tensor));
     Export.of(PATH.resolve("me_matrix1.m"), tensor);
   }
 
@@ -49,7 +49,7 @@ enum MatlabExportDemo implements VoidProvider {
 
   static void form1() throws IOException {
     Tensor tensor = ArrayReshape.of(Range.of(0, 2 * 3 * 5), 2, 3, 5);
-    System.out.println(Dimensions.of(tensor));
+    IO.println(Dimensions.of(tensor));
     Pretty.of(tensor);
     Export.of(PATH.resolve("me_form1.m"), tensor);
     // in matlab this is imported as 2x3x5 array

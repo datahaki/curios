@@ -72,9 +72,9 @@ class MidiPlaySequenceDemo implements ManipulateProvider {
         }
       } else {
         sequencer.stop();
-        System.out.println("sequencer.stop ok");
+        IO.println("sequencer.stop ok");
         sequencer.close();
-        System.out.println("sequencer.close ok"); // THIS IS IMPORTANT!
+        IO.println("sequencer.close ok"); // THIS IS IMPORTANT!
         sequencer = null;
       }
     }
@@ -84,9 +84,9 @@ class MidiPlaySequenceDemo implements ManipulateProvider {
   @Override
   public void windowClosed() {
     receiver.close();
-    System.out.println("receiver.close ok");
+    IO.println("receiver.close ok");
     midiDevice.close();
-    System.out.println("midiDevice.close ok");
+    IO.println("midiDevice.close ok");
   }
 
   static void main() throws Exception {

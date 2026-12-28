@@ -48,9 +48,9 @@ class UbongoPrintable implements Printable {
       for (int scale : new int[] { 45 }) { // , 46, 47, 48
         PrinterJob printerJob = PrinterJob.getPrinterJob();
         PageFormat pageFormat = printerJob.defaultPage();
-        System.out.println(pageFormat);
+        IO.println(pageFormat);
         Paper paper = pageFormat.getPaper();
-        System.out.println(paper);
+        IO.println(paper);
         paper.setImageableArea(0.5 * 72, 0.5 * 72, 7 * 72, 10.5 * 72);
         // paper.setSize(11.7 * 72, 8.3 * 72);
         pageFormat.setPaper(paper);

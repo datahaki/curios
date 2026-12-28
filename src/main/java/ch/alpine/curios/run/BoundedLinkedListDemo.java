@@ -26,7 +26,7 @@ enum BoundedLinkedListDemo implements VoidProvider {
     RandomGenerator randomGenerator = ThreadLocalRandom.current();
     {
       Thread thread = new Thread(() -> {
-        System.out.println("runA1");
+        IO.println("runA1");
         while (Scalars.lessThan(timing.seconds(), timeout))
           synchronized (boundedLinkedList) {
             boundedLinkedList.add(randomGenerator.nextInt());
@@ -37,7 +37,7 @@ enum BoundedLinkedListDemo implements VoidProvider {
     }
     {
       Thread thread = new Thread(() -> {
-        System.out.println("runA2");
+        IO.println("runA2");
         while (Scalars.lessThan(timing.seconds(), timeout)) {
           synchronized (boundedLinkedList) {
             boundedLinkedList.add(randomGenerator.nextInt());
@@ -49,7 +49,7 @@ enum BoundedLinkedListDemo implements VoidProvider {
     }
     {
       Thread thread = new Thread(() -> {
-        System.out.println("runR");
+        IO.println("runR");
         while (Scalars.lessThan(timing.seconds(), timeout)) {
           synchronized (boundedLinkedList) {
             if (!boundedLinkedList.isEmpty())

@@ -29,7 +29,7 @@ enum GpuComputationDemo implements VoidProvider {
       NDArray matrixA = manager.create(floatArrayA, new Shape(3, 2));
       NDArray matrixB = manager.create(floatArrayB, new Shape(2, 2));
       NDArray result = matrixA.matMul(matrixB);
-      System.out.println("Result: " + result);
+      IO.println("Result: " + result);
       IO.println(MatrixForm.of(tensorA.dot(tensorB)));
     }
     return null;

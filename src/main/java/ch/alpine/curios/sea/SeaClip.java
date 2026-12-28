@@ -20,7 +20,7 @@ public class SeaClip {
     Tensor tensor = Import.of(HomeDirectory.Public.resolve("xyz_data_utm32N_Baltic_sea.csv"));
     {
       CoordinateBoundingBox cbb = CoordinateBounds.of(tensor);
-      System.out.println(cbb);
+      IO.println(cbb);
       Scalar factor = Rational.of(1, 50);
       Scalar min_x = cbb.clip(0).min();
       Scalar min_y = cbb.clip(1).min();

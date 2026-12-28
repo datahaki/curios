@@ -49,9 +49,9 @@ class TableauImpl {
     int n = Unprotect.dimension1(tab) - 1;
     // int count = 0;
     while (true) {
-      // System.out.println("********************************");
-      // System.out.println("current tableau");
-      // System.out.println(Pretty.of(tab));
+      // IO.println("********************************");
+      // IO.println("current tableau");
+      // IO.println(Pretty.of(tab));
       Tensor c = tab.get(m).extract(0, n);
       int j = ArgMin.of(c);
       if (Sign.isNegative(c.Get(j))) {
@@ -68,19 +68,19 @@ class TableauImpl {
               pivot = i;
             }
           }
-        // System.out.println("pivot row is " + pivot_row);
+        // IO.println("pivot row is " + pivot_row);
         // normalize
         tab.set(tab.get(pivot).divide(tab.Get(pivot, j)), pivot);
         for (int i = 0; i < m + 1; ++i)
           if (i != pivot)
             tab.set(tab.get(i).subtract(tab.get(pivot).multiply(tab.Get(i, j))), i);
-        // System.out.println("current basic feasible sol");
-        // System.out.println(get_current_x(tab));
+        // IO.println("current basic feasible sol");
+        // IO.println(get_current_x(tab));
         // ++count;
       } else
         break;
     }
-    // System.out.println(count);
+    // IO.println(count);
     return tab;
   }
 

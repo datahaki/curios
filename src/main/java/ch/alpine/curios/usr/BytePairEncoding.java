@@ -205,14 +205,14 @@ class BytePairEncoding implements VoidProvider {
     List<String> trainingData = List.of("low lower newest widest", "low lower newest widest", "newer widest low", "lowest newer widest");
     BytePairEncoding bpe = new BytePairEncoding();
     bpe.train(trainingData, 30);
-    System.out.println("Learned merges (" + bpe.getMerges().size() + "):");
+    IO.println("Learned merges (" + bpe.getMerges().size() + "):");
     for (int i = 0; i < bpe.getMerges().size(); i++) {
-      System.out.println("  " + i + ": " + bpe.getMerges().get(i));
+      IO.println("  " + i + ": " + bpe.getMerges().get(i));
     }
     String unseen = "lower newest lowest";
-    System.out.println("\nInput:  " + unseen);
-    System.out.println("Tokens: " + bpe.encodeTokens(unseen));
-    System.out.println("IDs:    " + bpe.encodeIds(unseen));
+    IO.println("\nInput:  " + unseen);
+    IO.println("Tokens: " + bpe.encodeTokens(unseen));
+    IO.println("IDs:    " + bpe.encodeIds(unseen));
     return null;
   }
 

@@ -36,8 +36,8 @@ class SbfParser {
         if (sbfItem != null) {
           int size = sbfItem.answers.size();
           if (size != 4) {
-            System.out.println(s);
-            System.out.println(size);
+            IO.println(s);
+            IO.println(size);
           }
         }
         sbfItem = new SbfItem();

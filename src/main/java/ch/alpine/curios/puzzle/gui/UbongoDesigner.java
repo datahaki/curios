@@ -156,7 +156,7 @@ class UbongoDesigner implements ManipulateProvider, RenderInterface {
       if (_solveThread.isAlive()) {
         graphics.drawString("computing: " + _solveThread.getMessage(), 0, 80);
       } else {
-        // System.out.println("finished thread");
+        // IO.println("finished thread");
         solveThread = null;
       }
     }
@@ -180,11 +180,11 @@ class UbongoDesigner implements ManipulateProvider, RenderInterface {
         solveThread = new SolveThread(UbongoBoard.of(result), param.num);
       } else {
         solveThread.cancel();
-        System.out.println("cancel issued");
+        IO.println("cancel issued");
       }
     }
     if (param.print.getAndClear()) {
-      System.out.println("=".repeat(32));
+      IO.println("=".repeat(32));
       int use = param.num;
       Tensor result = ImageCrop.eq(RealScalar.ZERO).apply(template);
       String collect = result.stream().map(UbongoDesigner::rowToString).collect(EMBRACE2);

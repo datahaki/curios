@@ -15,7 +15,7 @@ class UbongoBoardTest {
     List<UbongoSolution> list = UbongoBoards.STANDARD.solve();
     assertEquals(list.size(), 13);
     // list.stream().mapToInt(s -> s.search()).forEach(System.out::println);
-    // System.out.println(list);
+    // IO.println(list);
     UbongoSolution ubongoSolution = list.get(0);
     Integers.requireLessEquals(ubongoSolution.search(), 13);
   }

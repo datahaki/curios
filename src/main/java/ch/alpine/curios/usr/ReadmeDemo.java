@@ -34,22 +34,22 @@ enum ReadmeDemo {
   ;
   static void demoInverse() {
     Tensor matrix = Tensors.matrixInt(new int[][] { { 2, -3, 2 }, { 4, 9, -3 }, { -1, 3, 2 } });
-    System.out.println(Pretty.of(matrix));
-    System.out.println(Pretty.of(Inverse.of(matrix)));
+    IO.println(Pretty.of(matrix));
+    IO.println(Pretty.of(Inverse.of(matrix)));
   }
 
   static void demoPseudoInverse() {
     Tensor matrix = Tensors.fromString("{{-1 + I, 0}, {-I, 2}, {2 - I, 2 * I}}");
-    System.out.println(Pretty.of(PseudoInverse.of(matrix)));
+    IO.println(Pretty.of(PseudoInverse.of(matrix)));
   }
 
   static void demoNullspace() {
-    System.out.println(Pretty.of(NullSpace.of(Tensors.fromString("{{-1/3, 0, I}}"))));
+    IO.println(Pretty.of(NullSpace.of(Tensors.fromString("{{-1/3, 0, I}}"))));
   }
 
   static void demoSVD() {
     Tensor matrix = Tensors.matrixInt(new int[][] { { 2, -3, 2 }, { 4, 9, -3 }, { -1, 3, 2 } });
-    System.out.println(Pretty.of(SingularValueDecomposition.of(matrix).getU().maps(Round._4)));
+    IO.println(Pretty.of(SingularValueDecomposition.of(matrix).getU().maps(Round._4)));
   }
 
   static void demoLP() {
@@ -57,43 +57,43 @@ enum ReadmeDemo {
         Tensors.fromString("{{4, -1},{2, 1},{-5, 2}}"), //
         Tensors.vector(8, 7, 2), Variables.NON_NEGATIVE);
     Tensor x = LinearOptimization.of(linearProgram);
-    System.out.println(x);
+    IO.println(x);
   }
 
   static void demoSqrt() {
     Scalar fraction = Rational.of(-9, 16);
-    System.out.println(Sqrt.FUNCTION.apply(fraction));
+    IO.println(Sqrt.FUNCTION.apply(fraction));
   }
 
   static void demoPDF() {
     Distribution distribution = HypergeometricDistribution.of(10, 50, 100);
-    System.out.println(RandomVariate.of(distribution, 20));
+    IO.println(RandomVariate.of(distribution, 20));
     // ---
     PDF pdf = PDF.of(distribution);
-    System.out.println("P(X=3)=" + pdf.at(RealScalar.of(3)));
+    IO.println("P(X=3)=" + pdf.at(RealScalar.of(3)));
   }
 
   static void demoCross() {
     Tensor ad = LeviCivitaTensor.of(3);
     Tensor x = Tensors.vector(7, 2, -4);
     Tensor y = Tensors.vector(-3, 5, 2);
-    System.out.println(ad);
-    System.out.println(ad.dot(x).dot(y));
+    IO.println(ad);
+    IO.println(ad.dot(x).dot(y));
   }
 
   static void demoAssign() {
     Tensor matrix = Array.zeros(3, 4);
     matrix.set(Tensors.vector(9, 8, 4, 5), 2);
     matrix.set(Tensors.vector(6, 7, 8), Tensor.ALL, 1);
-    System.out.println(Pretty.of(matrix));
-    System.out.println(matrix.get(Tensor.ALL, 3));
+    IO.println(Pretty.of(matrix));
+    IO.println(matrix.get(Tensor.ALL, 3));
   }
 
   static void demoDecimal() {
-    System.out.println(Exp.FUNCTION.apply(DecimalScalar.of(new BigDecimal("10"))));
-    System.out.println(Sqrt.FUNCTION.apply(DecimalScalar.of(new BigDecimal("2"))));
+    IO.println(Exp.FUNCTION.apply(DecimalScalar.of(new BigDecimal("10"))));
+    IO.println(Sqrt.FUNCTION.apply(DecimalScalar.of(new BigDecimal("2"))));
     Scalar a = N.in(100).apply(RealScalar.of(2));
-    System.out.println(Sqrt.FUNCTION.apply(a));
+    IO.println(Sqrt.FUNCTION.apply(a));
   }
 
   static void main() {

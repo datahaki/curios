@@ -23,12 +23,12 @@ enum PixelCount {
       Tensor points = Tensors.fromString(properties.getProperty(key));
       Format format = new Format(points, BarberiniRun.PIXELS);
       int total = format.w() * format.h();
-      System.out.println(total);
+      IO.println(total);
     }
-    System.out.println("---");
+    IO.println("---");
     for (Path path : Files.list(Barberini.DST).toList()) {
       BufferedImage image = ImageIO.read(path.toFile());
-      System.out.println(image.getHeight() * image.getWidth());
+      IO.println(image.getHeight() * image.getWidth());
     }
   }
 }

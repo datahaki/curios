@@ -29,20 +29,20 @@ enum HistogramDistributionShow implements VoidProvider {
     Tensor samples = RandomVariate.of(gndtruth, 10000);
     for (BinningMethods binningMethod : BinningMethods.values()) {
       Scalar width = binningMethod.apply(samples);
-      System.out.println("width = " + width.maps(Round._4));
+      IO.println("width = " + width.maps(Round._4));
       Distribution distribution = HistogramDistribution.of(samples, width);
-      System.out.println("mean = " + Expectation.mean(distribution).maps(Round._4));
-      System.out.println("variance = " + Expectation.variance(distribution).maps(Round._4));
+      IO.println("mean = " + Expectation.mean(distribution).maps(Round._4));
+      IO.println("variance = " + Expectation.variance(distribution).maps(Round._4));
       InverseCDF inverseCDF = InverseCDF.of(distribution);
       Scalar q50 = inverseCDF.quantile(Rational.of(1, 2));
-      System.out.println("q50 = " + q50);
+      IO.println("q50 = " + q50);
       CDF cdf = CDF.of(distribution);
       Scalar p = cdf.p_lessThan(RealScalar.of(0));
-      System.out.println("P[X<0] = " + p + " = " + N.DOUBLE.apply(p));
+      IO.println("P[X<0] = " + p + " = " + N.DOUBLE.apply(p));
       PDF pdf = PDF.of(distribution);
       Scalar p0 = pdf.at(RealScalar.ZERO);
-      System.out.println("P[0<=X<w] = " + p0 + " = " + N.DOUBLE.apply(p0));
-      System.out.println("---");
+      IO.println("P[0<=X<w] = " + p0 + " = " + N.DOUBLE.apply(p0));
+      IO.println("---");
     }
     return null;
   }

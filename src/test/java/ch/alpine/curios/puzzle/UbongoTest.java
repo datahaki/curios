@@ -28,6 +28,6 @@ class UbongoTest {
   @Disabled
   void testStamps() {
     for (UbongoPieces ubongo : UbongoPieces.values())
-      System.out.println(ubongo + " " + ubongo.puzzlePiece.stamps().size());
+      IO.println(ubongo + " " + ubongo.puzzlePiece.stamps().size());
   }
 }

@@ -247,14 +247,14 @@ class HuKahngTest {
         Tensors.vector(3, 5), Variables.NON_NEGATIVE);
     Tensor x = LinearOptimization.of(lpd);
     lpd.requireFeasible(x);
-    // System.out.println(x);
-    // System.out.println(x.dot(lpd.c));
+    // IO.println(x);
+    // IO.println(x.dot(lpd.c));
     Tensor sd = SimplexCorners.of(lpd);
     lpd.requireFeasible(sd.get(0));
     // Tensor sp = SimplexCorners.of(lpd.toggle());
-    // System.out.println(sd);
-    // System.out.println(sd.dot(lpd.c));
-    // System.out.println(sp);
+    // IO.println(sd);
+    // IO.println(sd.dot(lpd.c));
+    // IO.println(sp);
     // LinearProgramQ.check(lpd.toggle(), lpd);
   }
 }

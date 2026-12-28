@@ -18,7 +18,7 @@ public enum PhotoImport {
   ;
   public static BufferedImage of(Path path) throws IOException {
     final boolean rotate = PhotoImport.rotation(path);
-    System.out.println("rotation = " + rotate);
+    IO.println("rotation = " + rotate);
     BufferedImage result = ImageIO.read(path.toFile());
     if (rotate)
       result = ImageRotate.cw(result);
@@ -30,11 +30,11 @@ public enum PhotoImport {
       Metadata metadata = ImageMetadataReader.readMetadata(path.toFile());
       for (Directory d : metadata.getDirectories())
         if (d.getName().equals("Exif IFD0")) {
-          System.out.println(d);
+          IO.println(d);
           for (Tag tag : d.getTags())
             if (tag.getTagName().equals("Orientation")) {
               String description = tag.getDescription();
-              System.out.println(description);
+              IO.println(description);
               // Top, left side (Horizontal / normal)
               return description.equals("Right side, top (Rotate 90 CW)");
             }

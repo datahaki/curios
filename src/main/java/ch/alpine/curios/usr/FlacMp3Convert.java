@@ -19,7 +19,7 @@ enum FlacMp3Convert {
       if (PathName.of(path).hasExtension("FLAC")) {
         // String fi = file.getAbsolutePath();
         Path fo = dst.resolve(path.getFileName() + ".mp3");
-        System.out.println(fo);
+        IO.println(fo);
         List<String> list = List.of("ffmpeg", "-i", path.toString(), "-q:a", "0", "-map", "a", fo.toString());
         ProcessBuilder processBuilder = new ProcessBuilder(list);
         Process process = processBuilder.start();

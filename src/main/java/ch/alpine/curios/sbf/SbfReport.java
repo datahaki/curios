@@ -23,9 +23,9 @@ public class SbfReport {
     int[] indices = Ordering.DECREASING.of(totals);
     for (int c = 0; c < 10; ++c) {
       int index = indices[c];
-      System.out.println(totals.get(index));
-      System.out.println(sbfItems.get(index).question);
-      System.out.println("---");
+      IO.println(totals.get(index));
+      IO.println(sbfItems.get(index).question);
+      IO.println("---");
     }
   }
 

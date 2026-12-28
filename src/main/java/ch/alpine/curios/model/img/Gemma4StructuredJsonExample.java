@@ -23,6 +23,6 @@ class Gemma4StructuredJsonExample {
         .withOptions(new OptionsBuilder().setTemperature(0.0f).build()).withFormat(format).build();
     OllamaChatResult result = ollama.chat(request, null);
     String json = result.getResponseModel().getMessage().getResponse();
-    System.out.println(json);
+    IO.println(json);
   }
 }

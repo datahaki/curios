@@ -38,7 +38,7 @@ public enum ImagePerspective {
       boolean s1 = Scalars.lessEquals(box.clip(0).length(), box.clip(1).length());
       boolean s2 = Scalars.lessEquals(values.Get(0), values.Get(1));
       if (s1 != s2) {
-        System.out.println(" SWAP !!!");
+        IO.println(" SWAP !!!");
         values = Reverse.of(values);
       }
       Scalar scalar = values.Get(0).multiply(values.Get(1));

@@ -28,7 +28,7 @@ public class UbongoBoard {
   public static final int EXACTLY_ONE = 1;
 
   public static UbongoBoard of(String... strings) {
-    // System.out.println("---");
+    // IO.println("---");
     Tensor prep = PuzzleFree.fromString(strings);
     return new UbongoBoard(prep, UbongoPieces.list());
   }
@@ -112,7 +112,7 @@ public class UbongoBoard {
       }
       case 1: {
         solutions.add(new UbongoSolution(solve.solutions.getFirst(), solve.search));
-        // System.out.println("discard=" + solve.discard);
+        // IO.println("discard=" + solve.discard);
         message = _list + " FOUND!";
         break;
       }

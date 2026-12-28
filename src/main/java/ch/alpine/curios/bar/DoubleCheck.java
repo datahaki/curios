@@ -14,10 +14,10 @@ enum DoubleCheck {
     Set<String> s2 = Files.list(Barberini.DST).map(Path::getFileName).map(Object::toString).collect(Collectors.toSet());
     for (String f1 : s1) {
       if (s2.contains("s" + f1)) {
-        // System.out.println("HERE");
+        // IO.println("HERE");
       } else {
-        System.out.println(f1);
-        System.out.println("NO");
+        IO.println(f1);
+        IO.println("NO");
       }
     }
   }

@@ -67,11 +67,11 @@ public class WindowPersistenceDemo {
       prefs.putInt("windowWidth", bounds.width);
       prefs.putInt("windowHeight", bounds.height);
     }
-    System.out.println("Window state saved!");
+    IO.println("Window state saved!");
     // Force persistence to storage
     try {
       prefs.flush();
-      System.out.println("Window state saved!");
+      IO.println("Window state saved!");
     } catch (java.util.prefs.BackingStoreException e) {
       e.printStackTrace();
     }

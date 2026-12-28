@@ -17,7 +17,7 @@ enum RootsBoundsDemo {
       Distribution distribution = UniformDistribution.of(-10, +10);
       Tensor coeffs = RandomVariate.of(distribution, deg + 1);
       int index = ArgMin.of(Tensor.of(Arrays.stream(RootsBounds.values()).map(s -> s.of(coeffs))));
-      System.out.println(deg + " " + RootsBounds.values()[index]);
+      IO.println(deg + " " + RootsBounds.values()[index]);
     }
   }
 }

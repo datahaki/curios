@@ -24,7 +24,7 @@ class SbfTrack {
   public void store() {
     try {
       MathematicaFormat.Put.of(local, tensor);
-      System.out.println("stored");
+      IO.println("stored");
     } catch (IOException ioException) {
       ioException.printStackTrace();
     }

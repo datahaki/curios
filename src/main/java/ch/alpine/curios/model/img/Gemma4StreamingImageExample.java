@@ -19,11 +19,11 @@ class Gemma4StreamingImageExample {
     // Check Ollama.chat(...) overloads in 1.1.7 for the exact token-callback type
     // (e.g., a Consumer<String> / stream handler / boolean stream flag).
     OllamaChatResult result = ollama.chat(request, token -> {
-      System.out.print(token);
+      IO.print(token);
       System.out.flush();
     });
-    System.out.println();
+    IO.println();
     if (result != null && result.getResponseModel() != null)
-      System.out.println("\n[Final length: " + result.getResponseModel().getMessage().getResponse().length() + "]");
+      IO.println("\n[Final length: " + result.getResponseModel().getMessage().getResponse().length() + "]");
   }
 }

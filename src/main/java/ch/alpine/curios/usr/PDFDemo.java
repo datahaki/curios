@@ -20,21 +20,21 @@ class PDFDemo implements VoidProvider {
   public Void runStandalone() {
     { // random variate from a distribution
       Distribution distribution = NormalDistribution.of(RealScalar.of(-2), RealScalar.of(3));
-      System.out.println(distribution.getClass().getSimpleName());
+      IO.println(distribution.getClass().getSimpleName());
       Tensor array = RandomVariate.of(distribution, 2, 3);
-      System.out.println(Pretty.of(array.maps(Round._4)));
+      IO.println(Pretty.of(array.maps(Round._4)));
     }
     { // probability
       Distribution distribution = BinomialDistribution.of(20, Rational.of(1, 3));
-      System.out.println(distribution.getClass().getSimpleName());
+      IO.println(distribution.getClass().getSimpleName());
       PDF pdf = PDF.of(distribution);
-      System.out.println("P(X=14) = " + pdf.at(RealScalar.of(14)));
+      IO.println("P(X=14) = " + pdf.at(RealScalar.of(14)));
     }
     { // cumulative density
       Distribution distribution = GeometricDistribution.of(Rational.of(1, 8));
-      System.out.println(distribution.getClass().getSimpleName());
+      IO.println(distribution.getClass().getSimpleName());
       CDF cdf = CDF.of(distribution);
-      System.out.println("P(X<14) = " + cdf.p_lessThan(RealScalar.of(14)));
+      IO.println("P(X<14) = " + cdf.p_lessThan(RealScalar.of(14)));
     }
     return null;
   }

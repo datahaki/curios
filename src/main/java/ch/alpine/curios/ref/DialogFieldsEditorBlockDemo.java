@@ -31,7 +31,7 @@ enum DialogFieldsEditorBlockDemo {
     DoneNest doneNest = new DoneNest();
     Optional<DoneNest> optional = DialogFieldsEditor.block(null, doneNest, "here");
     optional.ifPresent(object -> ObjectProperties.list(object).forEach(System.out::println));
-    // WindowClosed.runs(dialogFieldsEditor, () -> System.out.println(dialogFieldsEditor.getSelection()));
+    // WindowClosed.runs(dialogFieldsEditor, () -> IO.println(dialogFieldsEditor.getSelection()));
     IO.println("====");
     ObjectProperties.list(doneNest).forEach(System.out::println);
     Thread.sleep(100);

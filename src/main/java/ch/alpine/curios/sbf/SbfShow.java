@@ -128,7 +128,7 @@ class SbfShow implements WindowProvider {
       public void actionPerformed(ActionEvent e) {
         Tensor tensor = sbfTrack.tensor.maps(s -> Boole.of(Scalars.isZero(s)));
         Tensor totals = TensorMap.of(Total::ofVector, tensor, 1);
-        System.out.println(Tally.of(totals));
+        IO.println(Tally.of(totals));
         for (int c = 0; c < totals.length(); ++c)
           if (Sign.isPositive(totals.Get(c)))
             sbfTrack.tensor.set(Tensors.empty(), c);
@@ -160,7 +160,7 @@ class SbfShow implements WindowProvider {
       INDEX %= sbfItems.size();
     } else {
       Tensor unscaledPDF = TensorMap.of(this::prob, sbfTrack.tensor, 1);
-      // System.out.println(Total.of(unscaledPDF));
+      // IO.println(Total.of(unscaledPDF));
       Distribution distribution = CategoricalDistribution.fromUnscaledPDF(unscaledPDF);
       INDEX = RandomVariate.of(distribution).number().intValue();
     }

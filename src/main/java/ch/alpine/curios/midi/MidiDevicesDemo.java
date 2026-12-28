@@ -12,20 +12,20 @@ enum MidiDevicesDemo implements VoidProvider {
   INSTANCE;
 
   private static void print(Info info) {
-    System.out.println(" == " + info.getName()); // eX [hw:2,0,0]
-    System.out.println(" \\- " + info.getDescription()); // ESI MIDIMATE eX, USB MIDI, ESI MIDIMATE eX
-    System.out.println(" \\- " + info.getVendor());
-    System.out.println(" \\- " + info.getVersion());
-    System.out.println();
+    IO.println(" == " + info.getName()); // eX [hw:2,0,0]
+    IO.println(" \\- " + info.getDescription()); // ESI MIDIMATE eX, USB MIDI, ESI MIDIMATE eX
+    IO.println(" \\- " + info.getVendor());
+    IO.println(" \\- " + info.getVersion());
+    IO.println();
   }
 
   @Override
   public Void runStandalone() {
-    System.out.println("OUT");
+    IO.println("OUT");
     for (Info info : MidiDevices.getList(MidiPutPredicate.INSTANCE, 100)) {
       print(info);
     }
-    System.out.println("IN");
+    IO.println("IN");
     for (Info info : MidiDevices.getList(MidiGetPredicate.INSTANCE, 100)) {
       print(info);
     }

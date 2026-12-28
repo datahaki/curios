@@ -31,7 +31,7 @@ public enum LinearOptimization {
     for (int i = 0; i < x_extract.length(); ++i)
       if (x_extract.Get(i).equals(RealScalar.ZERO))
         x_extract.set(Unprotect.zero_negateUnit(linearProgram.A.Get(0, i)).multiply(linearProgram.b.Get(0)), i);
-    // System.out.println("x_extract=" + x_extract);
+    // IO.println("x_extract=" + x_extract);
     return linearProgram.requireFeasible(x_extract);
   }
 

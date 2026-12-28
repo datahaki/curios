@@ -21,18 +21,18 @@ enum HttpsFetch {
     TrustManager[] trustAllCerts = new TrustManager[] { new X509TrustManager() {
       @Override
       public java.security.cert.X509Certificate[] getAcceptedIssuers() {
-        System.out.println("ISSUERS");
+        IO.println("ISSUERS");
         return null;
       }
 
       @Override
       public void checkClientTrusted(java.security.cert.X509Certificate[] certs, String authType) {
-        System.out.println("CLIENT");
+        IO.println("CLIENT");
       }
 
       @Override
       public void checkServerTrusted(java.security.cert.X509Certificate[] certs, String authType) {
-        System.out.println("SERVER");
+        IO.println("SERVER");
       }
     } };
     // Activate the new trust manager
@@ -48,9 +48,9 @@ enum HttpsFetch {
     URLConnection connection = url.openConnection();
     try (InputStream is = connection.getInputStream()) {
       Thread.sleep(Duration.ofSeconds(1));
-      System.out.println(is.available());
+      IO.println(is.available());
       byte[] data = is.readAllBytes();
-      System.out.println(new String(data));
+      IO.println(new String(data));
     }
   }
 }

@@ -46,7 +46,7 @@ class SynchronizationDemo implements VoidProvider {
             sum = sum.add(scalar);
           ++iterations;
         }
-      System.out.println("iterations=" + iterations);
+      IO.println("iterations=" + iterations);
     });
     thread.setUncaughtExceptionHandler(uncaughtExceptionHandler);
     thread.start();
@@ -66,7 +66,7 @@ class SynchronizationDemo implements VoidProvider {
         timeSeries.insert(spawn(), spawn());
       }
     }
-    System.out.println("element count=" + timeSeries.size());
+    IO.println("element count=" + timeSeries.size());
     return null;
   }
 

@@ -77,16 +77,16 @@ public class JpgBlenderDemo implements ManipulateProvider, RenderInterface {
     try {
       byte[] d1 = Files.readAllBytes(new File(ROOT, s1).toPath());
       byte[] d2 = Files.readAllBytes(new File(ROOT, s2).toPath());
-      System.out.println("===");
-      System.out.println(d1.length);
-      System.out.println(d2.length);
+      IO.println("===");
+      IO.println(d1.length);
+      IO.println(d2.length);
       RandomGenerator random = new Random(seed);
       int min = Math.min(d1.length, d2.length);
       double exp = Math.exp(-exp2);
       double fac = exp / min;
       byte mask = (byte) (1 << bit);
       int half = (int) (min * ratio.number().doubleValue());
-      System.out.println(half);
+      IO.println(half);
       for (int count = 1000; count < min; ++count) {
         double p = count * fac;
         if (random.nextDouble() < p) {

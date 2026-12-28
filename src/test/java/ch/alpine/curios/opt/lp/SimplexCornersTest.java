@@ -52,7 +52,7 @@ class SimplexCornersTest {
     NavigableMap<Scalar, Tensor> map = SimplexCorners.of(c, m, b, false);
     map.clear();
     // assertTrue(map.containsKey(Rational.of(-10, 9)));
-    // System.out.println("dual");
+    // IO.println("dual");
     // SimplexCorners.show(map);
   }
 
@@ -68,6 +68,6 @@ class SimplexCornersTest {
     NavigableMap<Scalar, Tensor> map = SimplexCorners.of(c, m, b, true);
     assertTrue(map.containsKey(Rational.of(-2, 3)));
     // assertEquals(x.extract(0, 2), Tensors.vector(0, 2));
-    // System.out.println(map);
+    // IO.println(map);
   }
 }

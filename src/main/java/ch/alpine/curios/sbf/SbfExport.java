@@ -25,7 +25,7 @@ class SbfExport {
           if (!sbfItem.withoutImages()) {
             htmlUtf8.appendln("<td>");
             String locale = sbfItem.gfx.getParent().getFileName() + "/" + sbfItem.gfx.getFileName();
-            // System.out.println(locale);
+            // IO.println(locale);
             htmlUtf8.appendln("<img src='" + locale + "'/>");
           }
           htmlUtf8.appendln("</tr>");

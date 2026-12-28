@@ -52,7 +52,7 @@ enum MidiForwardEventDemo {
         if (cmd == ShortMessage.NOTE_ON || cmd == ShortMessage.NOTE_OFF) {
           if (cmd == ShortMessage.NOTE_ON) {
             Duration duration = Duration.of(timeStamp, ChronoUnit.MICROS);
-            System.out.println(duration + " " + cmd);
+            IO.println(duration + " " + cmd);
           }
           try {
             for (int tonic : chord) {
