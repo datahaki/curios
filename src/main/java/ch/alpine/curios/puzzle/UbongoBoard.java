@@ -22,7 +22,7 @@ import ch.alpine.tensor.io.Primitives;
 import ch.alpine.tensor.mat.MatrixQ;
 
 public class UbongoBoard {
-  public static final Scalar FREE = RealScalar.ONE.negate();
+  public static final Scalar FREE = RealScalar.MINUS_ONE;
   public static final int free = -1;
   public static final int ANY = -1;
   public static final int EXACTLY_ONE = 1;
