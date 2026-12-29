@@ -6,6 +6,7 @@ import java.awt.image.BufferedImage;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowManipulate;
+import ch.alpine.bridge.fig.ShowOption;
 import ch.alpine.bridge.fig.grd.AxisOption;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.geo.TileServers;
@@ -48,6 +49,7 @@ class GlobeShow extends ShowManipulate {
     GlobePixel globePixel = new GlobePixel(tile_z, lon_ofs, lat_ofs);
     BufferedImage bufferedImage = meshgrid.image(globePixel::rgbaAt);
     Show show = new Show();
+    show.showOptions.flags.set(ShowOption.FRAMED, false);
     show.showOptions.axisOptionsX.flags.set(AxisOption.GRID, false);
     show.showOptions.axisOptionsY.flags.set(AxisOption.GRID, false);
     ImagePlot imagePlot = ImagePlot.of(bufferedImage, cbb);
