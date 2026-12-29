@@ -26,7 +26,10 @@ public class GeoPath {
       pathSeq = Drop.TAIL.of(pathSeq, 1);
   }
 
-  public Scalar distance() {
+  /** GeoLength
+   * 
+   * @return */
+  public Scalar length() {
     TensorUnaryOperator tuo = GeoPosition::of;
     Tensor tensor = TensorMap.of(tuo, pathSeq);
     SnManifold snManifold = SnManifold.INSTANCE;
@@ -34,5 +37,10 @@ public class GeoPath {
         new AdjacentReduce((p, q) -> snManifold.bilinearForm(p).norm(snManifold.tangentSpace(p).log(q)));
     Tensor parts = adjacentReduce.apply(tensor);
     return Total.ofVector(parts).multiply(GeoPosition.EARTH_RADIUS);
+  }
+
+  public Scalar area() {
+    // TODO
+    return null;
   }
 }

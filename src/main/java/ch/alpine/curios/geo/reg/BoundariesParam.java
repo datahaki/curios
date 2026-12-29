@@ -36,6 +36,7 @@ class BoundariesParam {
     return Exp.FUNCTION.apply(RealScalar.of(epsilon));
   }
 
+  // TODO function name is misleading
   public Tensor cache_apply() {
     return adm.geometries(name);
   }

@@ -109,7 +109,7 @@ class MapCycling implements ManipulateProvider {
         showable.setColor(insert);
         show.add(ListPlot.of(routeEntry.pathSeq));
         show.showRender(graphics, showableConfig);
-        Scalar distance = SI.KILOMETERS.unitConvert(routeEntry.distance());
+        Scalar distance = SI.KILOMETERS.unitConvert(routeEntry.length());
         TextContour textContour = TextContour.of(graphics);
         textContour.draw("" + distance.maps(DecimalForm._1), TileComponent.Z_INDENT_X, 100);
       }

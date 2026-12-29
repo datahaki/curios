@@ -15,15 +15,10 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.col.ColorFormat;
-import ch.alpine.tensor.num.Pi;
-import ch.alpine.tensor.sca.Mod;
 import ch.alpine.tensor.sca.pow.Sqrt;
-import ch.alpine.tensor.sca.tri.ArcSin;
-import ch.alpine.tensor.sca.tri.ArcTan;
 
 class GlobePixel {
   private static final int TRANSPARENT = 0;
-  private static final Mod MOD_LON = Mod.function(Pi.TWO, Pi.VALUE.negate());
   private final TileImageCache tileImageCache = TileServers.OpenStreetMap.tileImageCache();
   private final int tile_z;
   private Tensor rotate;
@@ -41,12 +36,7 @@ class GlobePixel {
       Scalar pz = Sqrt.FUNCTION.apply(RealScalar.ONE.subtract(n2));
       Tensor xyz = Tensors.of(px, py, pz);
       Tensor res = rotate.dot(xyz);
-      Scalar x = res.Get(0);
-      Scalar y = res.Get(1);
-      Scalar z = res.Get(2);
-      Scalar lon = MOD_LON.apply(ArcTan.of(z, x));
-      Scalar lat = ArcSin.FUNCTION.apply(y);
-      return Optional.of(Tensors.of(lon, lat));
+      return Optional.of(GeoPosition.toLonLat(res));
     }
     return Optional.empty();
   }

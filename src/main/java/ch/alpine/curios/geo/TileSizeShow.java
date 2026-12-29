@@ -21,10 +21,9 @@ class TileSizeShow extends ShowManipulate {
   public Integer z = 3;
   public transient Fuse export = Fuse.init();
 
-
   @Override
   protected Show getShow() {
-    NavigableMap<Long, List<Tile>> map = StaticHelper.CACHE.apply(z).navigableMap(); 
+    NavigableMap<Long, List<Tile>> map = StaticHelper.CACHE.apply(z).navigableMap();
     Show show = new Show();
     Tensor points = Tensor.of(map.entrySet().stream() //
         .filter(e -> 200 <= e.getKey()) //
