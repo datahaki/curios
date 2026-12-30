@@ -1,7 +1,6 @@
 // code by jph
 package ch.alpine.curios.gal;
 
-import java.util.List;
 import java.util.Random;
 
 import ch.alpine.bridge.fig.Show;
@@ -49,10 +48,10 @@ class NdTreeMapShow extends ShowManipulate {
     ColorDataIndexed cyclic = cdl.cyclic();
     if (discrete) {
       sbo = (x, y) -> //
-      NdCollectNearest.of(ndMap, NdCenters.VECTOR_2_NORM.apply(Tensor.wrap(List.of(x, y)))).value();
+      NdCollectNearest.of(ndMap, NdCenters.VECTOR_2_NORM.apply(Tensor.wrap(x, y))).value();
     } else {
       sbo = (x, y) -> //
-      NdCollectNearest.of(ndMap, NdCenters.VECTOR_2_NORM.apply(Tensor.wrap(List.of(x, y)))).distance();
+      NdCollectNearest.of(ndMap, NdCenters.VECTOR_2_NORM.apply(Tensor.wrap(x, y))).distance();
     }
     show.add(DensityPlot.of(sbo, CBB, discrete ? cyclic : cdg));
     return show;

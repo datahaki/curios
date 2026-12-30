@@ -8,6 +8,7 @@ import java.util.stream.Stream;
 import ch.alpine.tensor.Parallelize;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.lie.Symmetrize;
 import ch.alpine.tensor.mat.MatrixDotTranspose;
@@ -193,6 +194,27 @@ enum TensorContests implements ComputeContest {
       return List.of( //
           () -> a.add(a), //
           () -> a.multiply(RealScalar.of(2.0)));
+    }
+
+    @Override
+    public boolean validate(Object... objects) {
+      return Chop._08.isClose((Tensor) objects[0], (Tensor) objects[1]);
+    }
+  },
+  LIST_STREAM {
+    final Distribution distribution = UniformDistribution.of(Clips.absoluteOne());
+
+    @Override
+    public String[] labels() {
+      return new String[] { "stream", "list" };
+    }
+
+    @Override
+    public List<Supplier<?>> list(int n) {
+      Tensor[] tensors = RandomVariate.of(distribution, n, 2).stream().toArray(Tensor[]::new);
+      return List.of( //
+          () -> Tensors.byRef(tensors), //
+          () -> Tensor.wrap(tensors));
     }
 
     @Override

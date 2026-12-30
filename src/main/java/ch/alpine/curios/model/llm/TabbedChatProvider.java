@@ -24,7 +24,7 @@ import ch.alpine.tensor.io.Import;
 
 @ReflectionMarker
 class TabbedChatProvider implements ManipulateProvider {
-  private static final int CHATS = 3;
+  private static final int CHATS = 4;
   public Font font = new Font(Font.DIALOG, Font.PLAIN, 14);
   public final OptModel optModel = new OptModel();
   public transient Fuse clear = Fuse.init();

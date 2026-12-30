@@ -11,7 +11,7 @@ import ch.alpine.tensor.qty.Timing;
 
 /** 4810649 */
 class MonoColored {
-  public final boolean DELETE_MONOCHROMATIC = true;
+  public final boolean DELETE_MONOCHROMATIC = false;
   // ---
   public TileServers tileServers = TileServers.OpenStreetMap;
   private long count = 0;

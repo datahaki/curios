@@ -51,7 +51,7 @@ enum BSpline4SplitComparisonShow {
       final Tensor p = RandomVariate.of(distribution, 3);
       final Tensor q = RandomVariate.of(distribution, 3);
       final Tensor r = RandomVariate.of(distribution, 3);
-      final Tensor sequence = Tensors.byRef(p, q, r);
+      final Tensor sequence = Tensor.wrap(p, q, r);
       {
         Tensor m = biinvariantMean.mean(sequence, weights_lo);
         Tensor m1 = d1.lo(p, q, r);
