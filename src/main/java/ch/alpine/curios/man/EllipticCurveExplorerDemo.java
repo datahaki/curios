@@ -19,7 +19,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.Subdivide;
-import ch.alpine.tensor.jet.EllipticCurve;
+import ch.alpine.tensor.grp.EllipticCurve;
 import ch.alpine.tensor.mat.UpperEvaluation;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Clip;
