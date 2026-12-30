@@ -1,3 +1,4 @@
+// code by gemini
 package ch.alpine.curios.model.pane;
 
 import java.awt.Color;
@@ -30,6 +31,10 @@ public class TranscriptView {
   private final Style code;
   private int streamStart = -1;
   private Role streamRole;
+  private boolean inCodeFence;
+  private boolean atLineStart = true;
+  private final StringBuilder fenceBuffer = new StringBuilder(4);
+  private final StringBuilder streamedText = new StringBuilder();
 
   public TranscriptView() {
     textPane.setEditable(false);
@@ -70,8 +75,7 @@ public class TranscriptView {
   }
 
   public void clear() {
-    streamStart = -1;
-    streamRole = null;
+    resetStreamState();
     try {
       doc.remove(0, doc.getLength());
     } catch (BadLocationException e) {
@@ -83,13 +87,47 @@ public class TranscriptView {
     abortStreaming();
     streamRole = role;
     streamStart = doc.getLength();
+    inCodeFence = false;
+    atLineStart = true;
+    fenceBuffer.setLength(0);
+    streamedText.setLength(0);
   }
 
   public void appendStreamingToken(String token) {
     if (streamStart < 0 || token == null || token.isEmpty())
       return;
-    insert(token, styles.get(streamRole));
+    streamedText.append(token);
+    Style baseStyle = styles.get(streamRole);
+    for (int i = 0; i < token.length(); i++)
+      consumeStreamChar(token.charAt(i), baseStyle);
     scrollToEnd();
+  }
+
+  private void consumeStreamChar(char ch, Style baseStyle) {
+    if (ch == '`' && (fenceBuffer.length() > 0 || atLineStart)) {
+      fenceBuffer.append(ch);
+      if (fenceBuffer.length() == 3) {
+        Style fenceStyle = inCodeFence ? code : baseStyle;
+        insert(fenceBuffer.toString(), fenceStyle);
+        inCodeFence = !inCodeFence;
+        fenceBuffer.setLength(0);
+        atLineStart = false;
+      }
+      return;
+    }
+    if (fenceBuffer.length() > 0) {
+      insert(fenceBuffer.toString(), activeStreamStyle(baseStyle));
+      fenceBuffer.setLength(0);
+    }
+    insert(String.valueOf(ch), activeStreamStyle(baseStyle));
+    if (ch == '\n')
+      atLineStart = true;
+    else if (ch != ' ' && ch != '\t')
+      atLineStart = false;
+  }
+
+  private Style activeStreamStyle(Style baseStyle) {
+    return streamRole == Role.ASSISTANT && inCodeFence ? code : baseStyle;
   }
 
   public void commitStreaming(ChatMessage finalMessage) {
@@ -97,10 +135,35 @@ public class TranscriptView {
       append(finalMessage);
       return;
     }
+    String streamed = streamedText.toString();
+    boolean exactMatch = !inCodeFence && fenceBuffer.length() == 0 && streamed.equals(finalMessage.message());
+    if (exactMatch) {
+      resetStreamState();
+      insert("\n", activeStreamStyle(styles.get(finalMessage.role())));
+      scrollToEnd();
+      return;
+    }
+    replaceStreamSpanWith(finalMessage);
+  }
+
+  public void abortStreaming() {
+    if (streamStart < 0)
+      return;
     int start = streamStart;
     int length = doc.getLength() - start;
-    streamStart = -1;
-    streamRole = null;
+    resetStreamState();
+    try {
+      if (length > 0)
+        doc.remove(start, length);
+    } catch (BadLocationException e) {
+      e.printStackTrace();
+    }
+  }
+
+  private void replaceStreamSpanWith(ChatMessage finalMessage) {
+    int start = streamStart;
+    int length = doc.getLength() - start;
+    resetStreamState();
     try {
       if (length > 0)
         doc.remove(start, length);
@@ -110,19 +173,13 @@ public class TranscriptView {
     append(finalMessage);
   }
 
-  public void abortStreaming() {
-    if (streamStart < 0)
-      return;
-    int start = streamStart;
-    int length = doc.getLength() - start;
+  private void resetStreamState() {
     streamStart = -1;
     streamRole = null;
-    try {
-      if (length > 0)
-        doc.remove(start, length);
-    } catch (BadLocationException e) {
-      e.printStackTrace();
-    }
+    inCodeFence = false;
+    atLineStart = true;
+    fenceBuffer.setLength(0);
+    streamedText.setLength(0);
   }
 
   public void append(ChatMessage message) {

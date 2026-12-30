@@ -1,3 +1,4 @@
+// code by gemini
 package ch.alpine.curios.model.pane;
 
 import java.awt.KeyboardFocusManager;
