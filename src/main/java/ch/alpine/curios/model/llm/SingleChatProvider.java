@@ -12,10 +12,10 @@ import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
 import ch.alpine.bridge.util.Text;
-import ch.alpine.curios.model.ChatPane;
 import ch.alpine.curios.model.MessageStack;
 import ch.alpine.curios.model.OptModel;
 import ch.alpine.curios.model.Role;
+import ch.alpine.curios.model.pane.ChatPane;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.Import;
 

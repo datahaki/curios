@@ -34,7 +34,7 @@ import io.github.ollama4j.models.chat.OllamaChatResponseModel;
 import io.github.ollama4j.models.chat.OllamaChatResult;
 import io.github.ollama4j.models.chat.OllamaChatTokenHandler;
 
-public class ChatPane {
+class ChatPane2 {
   private final JTextArea jTextArea = new JTextArea();
   private final JTextPane jTextPane = new JTextPane();
   private final JScrollPane jScrollPane;
@@ -48,7 +48,7 @@ public class ChatPane {
   // private final Style info;
   private String model = null;
 
-  public ChatPane(MessageStack messageStack) {
+  public ChatPane2(MessageStack messageStack) {
     this.messageStack = messageStack;
     {
       Optional<String> optional = messageStack.getSystemMessage();
