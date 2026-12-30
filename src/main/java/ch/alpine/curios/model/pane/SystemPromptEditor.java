@@ -8,31 +8,31 @@ import java.awt.event.KeyEvent;
 import javax.swing.JTextArea;
 
 public class SystemPromptEditor {
-  private final JTextArea textArea = new JTextArea();
+  private final JTextArea jTextArea = new JTextArea();
 
   public SystemPromptEditor(String initialPrompt, Runnable onRestartRequested) {
     if (initialPrompt != null)
-      textArea.setText(initialPrompt);
-    textArea.setLineWrap(true);
-    textArea.setWrapStyleWord(true);
-    textArea.setFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS, null);
-    textArea.setFocusTraversalKeys(KeyboardFocusManager.BACKWARD_TRAVERSAL_KEYS, null);
-    textArea.addKeyListener(new KeyAdapter() {
+      jTextArea.setText(initialPrompt);
+    jTextArea.setLineWrap(true);
+    jTextArea.setWrapStyleWord(true);
+    jTextArea.setFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS, null);
+    jTextArea.setFocusTraversalKeys(KeyboardFocusManager.BACKWARD_TRAVERSAL_KEYS, null);
+    jTextArea.addKeyListener(new KeyAdapter() {
       @Override
-      public void keyPressed(KeyEvent event) {
-        if (event.getKeyCode() == KeyEvent.VK_ENTER && event.getModifiersEx() == 0) {
-          event.consume();
+      public void keyPressed(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == KeyEvent.VK_ENTER && keyEvent.getModifiersEx() == 0) {
+          keyEvent.consume();
           onRestartRequested.run();
         }
       }
     });
   }
 
-  public JTextArea textArea() {
-    return textArea;
+  public JTextArea jTextArea() {
+    return jTextArea;
   }
 
   public String text() {
-    return textArea.getText();
+    return jTextArea.getText();
   }
 }

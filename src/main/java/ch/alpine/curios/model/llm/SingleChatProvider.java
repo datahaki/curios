@@ -19,7 +19,6 @@ import ch.alpine.curios.model.pane.ChatPane;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.Import;
 
-// TODO smooth scrolling
 @ReflectionMarker
 class SingleChatProvider implements ManipulateProvider {
   public Font font = new Font(Font.DIALOG, Font.PLAIN, 14);

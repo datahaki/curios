@@ -15,20 +15,9 @@ import io.github.ollama4j.models.chat.OllamaChatResult;
 public class OllamaChatRunner {
   private SwingWorker<OllamaChatResult, String> worker;
 
-  public interface StreamCallbacks {
-    void onStart();
-
-    void onToken(String token);
-
-    void onComplete(String answer);
-
-    void onCancel();
-
-    void onError(Throwable error);
-  }
-
   public boolean isBusy() {
-    return worker != null && !worker.isDone();
+    return worker != null //
+        && !worker.isDone();
   }
 
   public void cancel() {

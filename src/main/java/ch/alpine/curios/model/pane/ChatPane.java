@@ -15,20 +15,20 @@ import io.github.ollama4j.exceptions.OllamaException;
 public class ChatPane {
   private final MessageStack messageStack;
   private final SystemPromptEditor promptEditor;
-  private final TranscriptView transcript = new TranscriptView();
-  private final OllamaChatRunner runner = new OllamaChatRunner();
-  private final JSplitPane splitPane;
+  private final TranscriptView transcriptView = new TranscriptView();
+  private final OllamaChatRunner ollamaChatRunner = new OllamaChatRunner();
+  private final JSplitPane jSplitPane;
   private String model;
 
   public ChatPane(MessageStack messageStack) {
     this.messageStack = messageStack;
     String initial = messageStack.getSystemMessage().orElse(null);
     promptEditor = new SystemPromptEditor(initial, this::restartIfChanged);
-    splitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT, promptEditor.textArea(), transcript.component());
-    splitPane.setContinuousLayout(true);
-    splitPane.setMinimumSize(new Dimension(100, 100));
-    splitPane.setDividerLocation(100);
-    messageStack.forEach(transcript::append);
+    jSplitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT, promptEditor.jTextArea(), transcriptView.component());
+    jSplitPane.setContinuousLayout(true);
+    jSplitPane.setMinimumSize(new Dimension(100, 100));
+    jSplitPane.setDividerLocation(100);
+    messageStack.forEach(transcriptView::append);
   }
 
   private void restartIfChanged() {
@@ -49,23 +49,23 @@ public class ChatPane {
   }
 
   public void cancelActiveRequest() {
-    runner.cancel();
+    ollamaChatRunner.cancel();
   }
 
   public boolean isBusy() {
-    return runner.isBusy();
+    return ollamaChatRunner.isBusy();
   }
 
   public void setFontText(Font font) {
-    transcript.setFontText(font);
+    transcriptView.setFontText(font);
   }
 
   public void setFontCode(Font font) {
-    transcript.setFontCode(font);
+    transcriptView.setFontCode(font);
   }
 
   public JComponent jComponent() {
-    return splitPane;
+    return jSplitPane;
   }
 
   public MessageStack messageStack() {
@@ -74,49 +74,49 @@ public class ChatPane {
 
   public void clear() {
     messageStack.clear();
-    transcript.clear();
+    transcriptView.clear();
   }
 
   public void add(Role role, String message) {
     if (!message.isEmpty())
-      transcript.append(messageStack.add(role, message));
+      transcriptView.append(messageStack.add(role, message));
   }
 
   public void buildNow() {
     try {
-      add(Role.ASSISTANT, runner.buildNow(messageStack, model));
+      add(Role.ASSISTANT, ollamaChatRunner.buildNow(messageStack, model));
     } catch (OllamaException e) {
       e.printStackTrace();
     }
   }
 
   public void buildNext() {
-    runner.buildNext(messageStack, model, new OllamaChatRunner.StreamCallbacks() {
+    ollamaChatRunner.buildNext(messageStack, model, new StreamCallbacks() {
       @Override
       public void onStart() {
-        transcript.beginStreaming(Role.ASSISTANT);
+        transcriptView.beginStreaming(Role.ASSISTANT);
       }
 
       @Override
       public void onToken(String token) {
-        transcript.appendStreamingToken(token);
+        transcriptView.appendStreamingToken(token);
       }
 
       @Override
       public void onComplete(String answer) {
         ChatMessage message = messageStack.add(Role.ASSISTANT, answer);
-        transcript.commitStreaming(message);
+        transcriptView.commitStreaming(message);
       }
 
       @Override
       public void onCancel() {
-        transcript.abortStreaming();
+        transcriptView.abortStreaming();
       }
 
       @Override
-      public void onError(Throwable error) {
-        transcript.abortStreaming();
-        error.printStackTrace();
+      public void onError(Throwable throwable) {
+        transcriptView.abortStreaming();
+        throwable.printStackTrace();
       }
     });
   }

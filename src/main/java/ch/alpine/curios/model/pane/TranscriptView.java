@@ -22,9 +22,9 @@ import ch.alpine.curios.model.Segment;
 import ch.alpine.curios.model.Segment.Kind;
 
 public class TranscriptView {
-  private final JTextPane textPane = new JTextPane();
-  private final JScrollPane scrollPane;
-  private final StyledDocument doc = textPane.getStyledDocument();
+  private final JTextPane jTextPane = new JTextPane();
+  private final JScrollPane jScrollPane;
+  private final StyledDocument doc = jTextPane.getStyledDocument();
   private final Style master;
   private final Map<Role, Style> styles = new EnumMap<>(Role.class);
   private final Style codeBase;
@@ -37,8 +37,8 @@ public class TranscriptView {
   private final StringBuilder streamedText = new StringBuilder();
 
   public TranscriptView() {
-    textPane.setEditable(false);
-    scrollPane = new JScrollPane(textPane, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+    jTextPane.setEditable(false);
+    jScrollPane = new JScrollPane(jTextPane, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
     master = doc.addStyle("master", null);
     for (Role role : Role.values())
       styles.put(role, doc.addStyle(role.toString(), master));
@@ -61,7 +61,7 @@ public class TranscriptView {
   }
 
   public JComponent component() {
-    return scrollPane;
+    return jScrollPane;
   }
 
   public void setFontText(Font font) {
@@ -206,6 +206,6 @@ public class TranscriptView {
   }
 
   private void scrollToEnd() {
-    textPane.setCaretPosition(doc.getLength());
+    jTextPane.setCaretPosition(doc.getLength());
   }
 }
