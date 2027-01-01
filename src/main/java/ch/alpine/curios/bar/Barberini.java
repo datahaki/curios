@@ -80,7 +80,7 @@ class Barberini implements ManipulateProvider {
     protected void paintComponent(Graphics graphics) {
       graphics.drawImage(bufferedImage, 0, 0, null);
       graphics.setColor(Color.WHITE);
-      GeometricLayer gl = new GeometricLayer(Tensors.fromString("{{0,1,0},{1,0,0},{0,0,1}}"));
+      GeometricLayer gl = GeometricLayer.of(Tensors.fromString("{{0,1,0},{1,0,0},{0,0,1}}"));
       Path2D path2d = gl.toPath2D(imagePoly.tensor, true);
       Graphics2D g2d = (Graphics2D) graphics;
       g2d.draw(path2d);
