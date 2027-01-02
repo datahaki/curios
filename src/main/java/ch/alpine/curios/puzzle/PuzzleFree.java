@@ -10,7 +10,7 @@ import ch.alpine.tensor.alg.Array;
 
 public enum PuzzleFree {
   ;
-  public static final Scalar FREE = RealScalar.MINUS_ONE;
+  public static final Scalar FREE = RealScalar.NEGATIVE_ONE;
 
   public static Tensor fromString(String... strings) {
     final int n = Arrays.stream(strings).mapToInt(String::length).max().orElseThrow();

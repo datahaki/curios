@@ -50,7 +50,7 @@ import ch.alpine.tensor.sca.Sign;
 class MapViewer implements ManipulateProvider {
   public final TileServers tileServers = TileServers.OpenStreetMap;
   @FieldSlider
-  @FieldClip(min = "0", max = "5")
+  @FieldClip(min = "0", max = "7")
   public Integer minizoom = 3;
   @FieldSelectionArray({ "128", "256", "384", "512" })
   public Integer minilen = 256;

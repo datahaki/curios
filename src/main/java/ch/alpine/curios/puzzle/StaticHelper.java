@@ -10,7 +10,7 @@ import ch.alpine.tensor.alg.Dimensions;
 
 enum StaticHelper {
   ;
-  public static final Scalar FREE = RealScalar.MINUS_ONE;
+  public static final Scalar FREE = RealScalar.NEGATIVE_ONE;
 
   public static boolean isSingleFree(Tensor board) {
     List<Integer> size = Dimensions.of(board);

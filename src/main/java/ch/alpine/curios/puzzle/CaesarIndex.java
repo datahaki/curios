@@ -16,7 +16,7 @@ import ch.alpine.tensor.api.ScalarUnaryOperator;
 
 public class CaesarIndex {
   private static final ScalarUnaryOperator OCCUPY = s -> {
-    Throw.unless(s.equals(RealScalar.MINUS_ONE));
+    Throw.unless(s.equals(RealScalar.NEGATIVE_ONE));
     return s.zero();
   };
   final List<Pnt> months = new ArrayList<>();
